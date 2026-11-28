@@ -355,7 +355,7 @@
           "image": "tavi.webp",
           "blurb": "An interactive wristwatch movement you can wind, slow down and take apart.",
           "more": "A personal site about clocks and watches, in English. Seven steps follow the energy from the mainspring to the balance, and a workbench lets you take the movement apart.",
-          "docs": null,
+          "docs": "/tavi/docs/",
           "source": "https://github.com/gandolh/presentation-sites"
         }
       ]
