@@ -19,12 +19,12 @@ machine-made writing: puffery, AI vocabulary, em dashes, colons used as connecto
 quotes, chatbot phrases, filler, hedging, passive voice, and lines that say how a thing feels instead of what it does.
 The estate has applied it to docs and corpus pages so far. The text the apps show has never been through it.
 
-Only the words are in scope. The owner approved Gatehouse's design on 2026-11-24, with all three looks; the look is not
-part of this brief.
+Only the words are in scope. On 2026-11-24 the owner approved brief 06's screens (the look switcher, the owner part's
+states, the stacked footer), as `corpus/log.md` records. The look is not part of this brief.
 
 Gatehouse is the page at the root of the owner's domain: every app, site and docs page as grouped cards, with an
 owner-only part. Its UI text lives in `web/src/` (features and components), in the cards' titles and descriptions in
-`content/cards.json`, and in `web/index.html` and the manifest in `web/vite.config.ts`. The owner part counts too.
+`content/cards.json`, and in `web/index.html`. The owner part counts too.
 
 ## Decisions
 
@@ -35,8 +35,8 @@ All settled. None of them is open.
   the screen too), `aria-label`, `alt` and `title` text, the page title and meta description, and the web manifest's
   names. The cards' titles and descriptions count too. Not UI text: code comments, log lines, test titles, docs, the
   corpus, seed and demo data, and anything a person types in.
-- **Where to look.** `web/src/`, `web/index.html`, `web/vite.config.ts`, `content/cards.json`, and
-  `server/src/features/` for errors that reach the page.
+- **Where to look.** `web/src/`, `web/index.html`, `content/cards.json`, and `server/src/features/` for errors that
+  reach the page.
 - **Which patterns apply where.** Every pattern applies to sentences: intros, help text, empty states, errors,
   confirmations, about pages. Labels and buttons are too short for most of them, so for those check only title case
   (17), decorative emoji (18), curly quotes (19), AI vocabulary and fancy verbs (7, 8, 31), chatbot phrases (20) and
