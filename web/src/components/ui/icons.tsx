@@ -2,7 +2,6 @@ import type { ComponentProps } from "react";
 
 type IconProps = ComponentProps<"svg">;
 
-/** A 24-unit stroke icon at 16 px, drawn in the text's colour and hidden from screen readers: words carry the meaning. */
 function Icon({ children, ...props }: IconProps) {
   return (
     <svg
@@ -123,7 +122,6 @@ export function ChevronDownIcon(props: IconProps) {
   );
 }
 
-/** The Cards view: two columns of tall cards, as a card with its picture stands. */
 export function CardsIcon(props: IconProps) {
   return (
     <Icon {...props}>
@@ -135,7 +133,6 @@ export function CardsIcon(props: IconProps) {
   );
 }
 
-/** The Compact view: the same two columns, each card a short one with no picture. */
 export function CompactIcon(props: IconProps) {
   return (
     <Icon {...props}>

@@ -5,12 +5,9 @@ import { fileURLToPath } from "node:url";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { ConfigError, loadConfig, readEnvFile } from "./config.js";
 
-/** `data/` at the repo root, found from this file the way config.ts finds it. */
 const DEFAULT_DATA_DIR = fileURLToPath(new URL("../../data", import.meta.url));
-/** The card list at the repo root. */
 const DEFAULT_CARDS_FILE = fileURLToPath(new URL("../../content/cards.json", import.meta.url));
 
-/** Sign in with Ward's five settings, as a dev `.env` would set them. The key is a placeholder: config only reads it. */
 const WARD_ENV = {
   WARD_OIDC_ISSUER: "http://localhost:8792/ward-api/oidc",
   WARD_OIDC_CLIENT_ID: "gatehouse",
@@ -19,7 +16,6 @@ const WARD_ENV = {
   WARD_OIDC_POST_LOGOUT_REDIRECT_URI: "http://localhost:5182/",
 };
 
-/** The message of the ConfigError `env` throws. */
 function problemsWith(env: NodeJS.ProcessEnv): string {
   try {
     loadConfig(env);

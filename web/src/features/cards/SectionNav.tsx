@@ -7,22 +7,13 @@ import type { PageSection } from "./types";
 
 export interface SectionNavProps {
   sections: PageSection[];
-  /** How many cards each section shows under the filter, in the same order. */
   counts: number[];
   filter: Filter;
   onFilterChange: (filter: Filter) => void;
-  /** The three filters' words: All, Open to anyone, Needs sign-in. */
   filterLabels: readonly [string, string, string];
-  /** The View control, after the filters, when the page has one. */
   view?: ReactNode;
 }
 
-/**
- * The section row: a link to each section with its count on the first line, then the filters and the View control on
- * the second, View at its end, or on a line of its own where the two don't fit. It sticks on a desktop. On a phone only
- * the links stick, flush to the top, and the filters and View scroll away (the critique's R2). A section the filter
- * empties loses its link. The filters and View hide without scripts, since they can't work there.
- */
 export function SectionNav({ sections, counts, filter, onFilterChange, filterLabels, view }: SectionNavProps) {
   const [all, open, signIn] = filterLabels;
   const options = [

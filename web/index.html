@@ -5,17 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#e5e8ee" />
     <script>
-      // The stored look and mode, set on <html> before the first paint so a stored dark never flashes light. Profile
-      // and light on a first visit, as the HTML says. ?look= and ?mode= override the stored pick for this load without
-      // storing it. The stored view sets data-view="compact" only for Compact, so every section draws compact from the
-      // first frame; Cards, the first visit's view, leaves it off, as the HTML does. data-scripted tells the
-      // stylesheet scripts run: See more's text hides until opened, and the controls that need scripts show. The page
-      // reads these attributes only after mount.
       (function () {
         var root = document.documentElement;
         var looks = ["profile", "terminal", "ninety-six"];
         var modes = ["light", "dark", "system"];
-        // Each look's page colour, light then dark, for the browser bar. src/features/mode/mode.ts holds the same.
         var grounds = {
           profile: ["#e5e8ee", "#0d0f13"],
           terminal: ["#f4eee0", "#0e0905"],

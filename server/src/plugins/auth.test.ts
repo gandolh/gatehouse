@@ -9,13 +9,11 @@ const ISSUER = "https://ward.example.com/ward-api/oidc";
 const ORIGIN = "http://localhost:5182";
 const CALLBACK = `${ORIGIN}/gatehouse-api/auth/ward/callback`;
 
-/** A client key Ward would have issued: an Ed25519 private JWK, base64url. */
 function clientKey(): string {
   const jwk = { ...generateKeyPairSync("ed25519").privateKey.export({ format: "jwk" }), kid: "test-key" };
   return Buffer.from(JSON.stringify(jwk)).toString("base64url");
 }
 
-/** Ward's discovery document, the only thing a sign-in start asks of Ward. */
 const fakeWard: typeof fetch = (input) => {
   const url = String(input instanceof Request ? input.url : input);
   if (!url.endsWith("/.well-known/openid-configuration")) return Promise.resolve(new Response("{}", { status: 404 }));
@@ -50,7 +48,6 @@ afterEach(async () => {
   await app.close();
 });
 
-/** A first Sign in with Ward for a grant with `role`, through the library's own path, and a session for that user. */
 async function signedInThroughWard(role: string, subject: string): Promise<string> {
   const identities = createWardIdentities({ accounts });
   const { user, created } = await identities.userForSignIn(
@@ -147,7 +144,6 @@ describe("Sign in with Ward and nothing else", () => {
         expect(res.json()).toEqual({ error: "cross_site" });
       }
     }
-    // The refused logout ended nothing.
     const still = await app.inject({ method: "GET", url: "/gatehouse-api/v1/owner/cards", headers: { cookie } });
     expect(still.statusCode).toBe(200);
   });

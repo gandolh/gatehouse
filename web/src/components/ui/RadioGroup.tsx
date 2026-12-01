@@ -11,18 +11,11 @@ interface RadioOption<Value extends string> {
 }
 
 export interface RadioGroupProps<Value extends string> {
-  /** Names the group for a screen reader; never shown. */
   label: string;
   options: readonly RadioOption<Value>[];
   value: Value;
   onValueChange: (value: Value) => void;
-  /** `track` draws the options as buttons in a track (the mode); `chips` as a row of pills (the filters); `row` as a row of the page's secondary buttons (the look). */
   look: "track" | "chips" | "row";
-  /**
-   * A setting the head script restores before the first paint: its options carry `data-<setting>-option`, so the chosen
-   * one is drawn pressed from the first frame, before React hydrates (the stylesheet's `pressed` variant). A filter
-   * has no such setting.
-   */
   setting?: "mode" | "look" | "view";
   className?: string;
 }
@@ -35,7 +28,6 @@ const groupLooks = {
 } as const;
 
 const optionLooks = {
-  // On a phone a track shows only the icons, at 44 px; the label stays for a screen reader.
   track: [
     "inline-flex size-11 items-center justify-center gap-2 rounded-segment border border-transparent font-ui text-control",
     "font-medium text-ink-body hover:text-ink active:bg-line sm:h-9.5 sm:w-auto sm:px-3",
@@ -67,11 +59,6 @@ const optionLooks = {
   ].join(" "),
 } as const;
 
-/**
- * One choice from a few, drawn as buttons, the chosen one pressed (`data-checked`). Tab enters the group and arrow keys
- * move and choose (base-ui rule 16): for a filter, and for a setting kept on the device. Each option carries a check
- * icon that a look may show on the chosen one; Profile doesn't.
- */
 export function RadioGroup<Value extends string>({
   label,
   options,

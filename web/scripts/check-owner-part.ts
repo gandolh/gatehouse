@@ -1,24 +1,11 @@
-// The build guard, after the path check in `npm run build -w @gatehouse/web`: no file in web/dist/ may hold an owner
-// card. The owner part (the vault, Grafana, the mail admin, brief-board) comes only from the API after the owner signs
-// in; a card of it in the HTML or a script would show every visitor what the split keeps off the page.
-//
-// For each owner card it looks for the link as written (`host:vault`) and as resolved against GATEHOUSE_ORIGIN, the
-// blurb, the See more text, and the id as the Card component writes it in HTML (`id="c-vault"`, `id="more-vault"`) and
-// as an object literal holds it in a script (`id:"vault"`, `"id":"vault"`, the minifier's `` id:`vault` ``). Not the
-// bare word: "mail" is in Postern's blurb. Text is matched as written and as HTML or a script escapes it (React writes
-// an apostrophe as `&#x27;`).
-//
-//   GATEHOUSE_ORIGIN=https://example.org node scripts/check-owner-part.ts [dist folder]
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ownerCards, resolveLink, type Card } from "@gatehouse/shared";
 import { loadCards } from "@gatehouse/shared/load";
 
-/** Files that hold no text: pictures and fonts. Everything else in dist/ is read, source maps included. */
 const BINARY = /\.(webp|avif|png|jpe?g|gif|ico|woff2?|ttf|otf)$/i;
 
-/** One thing an owner card must never leave in the build, and the card it belongs to. */
 interface Needle {
   card: string;
   what: string;
@@ -27,7 +14,6 @@ interface Needle {
 
 const literal = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** What to look for, per owner card. */
 export function needlesFor(cards: readonly Card[], origin: string): Needle[] {
   return cards.flatMap((card) => {
     const id = literal(card.id);
@@ -47,7 +33,6 @@ export function needlesFor(cards: readonly Card[], origin: string): Needle[] {
   });
 }
 
-/** HTML's escapes undone: the named five and every numeric one. */
 function unescapeHtml(text: string): string {
   return text
     .replace(/&#x([0-9a-f]+);/gi, (_match, hex: string) => String.fromCodePoint(Number.parseInt(hex, 16)))
@@ -59,7 +44,6 @@ function unescapeHtml(text: string): string {
     .replaceAll("&amp;", "&");
 }
 
-/** A script's string escapes undone: `\uXXXX`, `\u{…}`, `\xXX` and a backslash before any other character. */
 function unescapeScript(text: string): string {
   return text
     .replace(/\\u\{([0-9a-f]+)\}/gi, (_match, hex: string) => String.fromCodePoint(Number.parseInt(hex, 16)))
@@ -68,7 +52,6 @@ function unescapeScript(text: string): string {
     .replace(/\\(.)/g, "$1");
 }
 
-/** Every leak in the build output at `dist`, one line each, starting with the file it was found in. */
 export function findOwnerLeaks(dist: string, needles: readonly Needle[]): string[] {
   const leaks: string[] = [];
   const files = readdirSync(dist, { recursive: true, encoding: "utf8" })

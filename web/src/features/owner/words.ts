@@ -1,9 +1,5 @@
 import type { OwnerNotice, OwnerStatus } from "./owner";
 
-/**
- * The owner part's words. Plain, and never a code from Ward or the API: a refusal reads the same whatever Ward said,
- * and an expired round trip reads as a refusal too. A cancel at Ward is not a refusal: it gets a quiet line.
- */
 export const words = {
   signIn: "Owner sign-in",
   starting: "Opening Ward…",
@@ -22,10 +18,6 @@ const NOTICES: Record<OwnerNotice, string> = {
   "sign-out-failed": "The sign-out didn't reach the server. Try again.",
 };
 
-/**
- * The footer's line for the owner part: a notice when there is one, else where the sign-in stands. `section` is the
- * title of the section the owner's cards join.
- */
 export function ownerLine(status: OwnerStatus, notice: OwnerNotice | null, count: number, section: string): string {
   if (notice !== null) return NOTICES[notice];
   switch (status) {

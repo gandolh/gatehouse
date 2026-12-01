@@ -9,7 +9,6 @@ describe("the browser bar's colours", () => {
     const script = read("../../../index.html");
     const table = /var grounds = (\{[^;]*\});/.exec(script)?.[1];
     expect(table).toBeDefined();
-    // The head script's table is an object literal: quote its keys and drop the trailing comma to read it as JSON.
     const json = (table ?? "").replace(/(\w+):/g, '"$1":').replace(/,(\s*})/, "$1");
     expect(JSON.parse(json)).toEqual(GROUNDS);
   });

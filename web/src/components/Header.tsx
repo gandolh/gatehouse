@@ -4,11 +4,6 @@ import { cn } from "../lib/cn";
 import { GitHubIcon } from "./ui/icons";
 import { button, pageWidth } from "./ui/looks";
 
-/**
- * The header: the wordmark, the card list's two lines, the GitHub link and the controls passed in (the mode control).
- * No hero: at 1280 x 800 the first row of cards shows below it. Terminal draws a cursor after the wordmark; the markup
- * carries it, hidden in Profile.
- */
 export function Header({ site, children }: { site: CardList["site"]; children?: ReactNode }) {
   return (
     <header className="pt-4 pb-3 max-sm:pb-4 lg:pt-5 terminal:max-sm:pt-2 terminal:lg:pt-4 ninety-six:max-sm:pt-3 ninety-six:max-sm:pb-2 ninety-six:lg:pt-3.5">

@@ -1,4 +1,3 @@
-/** Turns a card link into an address: a path stays, `host:<name>` becomes `https://<name>.<origin host>/`. */
 export function resolveLink(link: string, origin: string): string {
   if (/^\/[^\s]*$/.test(link)) return link;
   const host = /^host:([a-z0-9-]+)$/.exec(link);
@@ -10,7 +9,6 @@ export function resolveLink(link: string, origin: string): string {
   throw new Error(`not a card link: ${link}`);
 }
 
-/** How a link shows on the card: `/path/`, `<name>.` or the address without `https://`. */
 export function displayAddress(link: string): string {
   if (/^\/[^\s]*$/.test(link)) return link;
   const host = /^host:([a-z0-9-]+)$/.exec(link);

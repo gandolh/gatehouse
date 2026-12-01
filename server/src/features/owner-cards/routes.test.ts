@@ -7,11 +7,9 @@ import type { Accounts } from "../../../vendor/ward/ward-auth.js";
 import { OWNER_ROLE } from "../../plugins/auth.js";
 import { buildTestApp, sessionCookie } from "../../testing/buildTestApp.js";
 
-/** The card list the route reads by default, found from this file. */
 const CARD_LIST = loadCards(fileURLToPath(new URL("../../../../content/cards.json", import.meta.url)));
 const URL_PATH = "/gatehouse-api/v1/owner/cards";
 
-/** The apps the tests opened, closed after each test. */
 const opened: FastifyInstance[] = [];
 afterEach(async () => {
   for (const app of opened.splice(0)) await app.close();
@@ -44,7 +42,6 @@ describe("GET /v1/owner/cards", () => {
   it("answers the owner the three owner cards, links resolved against PUBLIC_ORIGIN, and no public card", async () => {
     const { app, accounts } = await build();
     const cookie = await sessionCookie(accounts, OWNER_ROLE);
-    // Bare, as Caddy passes it, and under the prefix, as the dev proxy does.
     for (const url of [URL_PATH, "/v1/owner/cards"]) {
       const res = await app.inject({ method: "GET", url, headers: { cookie } });
       expect(res.statusCode, url).toBe(200);

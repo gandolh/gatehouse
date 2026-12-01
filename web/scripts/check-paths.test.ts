@@ -4,7 +4,6 @@ import { dirname, join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { checkPaths } from "./check-paths.ts";
 
-/** A build output shaped like Vite's: the page, a script with a lazy chunk, a stylesheet with a font, two pictures. */
 const GOOD: Record<string, string> = {
   "index.html": [
     "<!doctype html><html><head>",
@@ -38,7 +37,6 @@ afterEach(() => {
   rmSync(dist, { recursive: true, force: true });
 });
 
-/** Writes the good build output, with `changes` laid over it (a file set to undefined is left out). */
 function buildOutput(changes: Record<string, string | undefined> = {}): string {
   dist = mkdtempSync(join(tmpdir(), "gatehouse-dist-"));
   for (const [file, text] of Object.entries({ ...GOOD, ...changes })) {

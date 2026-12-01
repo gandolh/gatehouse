@@ -8,7 +8,6 @@ const partSchema = z.enum(parts);
 
 const kebab = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-/** A link in one of the three forms: `/path/`, `host:<name>` or an `https://` address. */
 export const linkSchema = z
   .string()
   .refine(
@@ -90,14 +89,12 @@ export type Card = z.infer<typeof cardSchema>;
 export type Section = z.infer<typeof sectionSchema>;
 export type CardList = z.infer<typeof cardListSchema>;
 
-/** The sections with only the cards in the public part; a section left empty is dropped. */
 export function publicCards(list: CardList): Section[] {
   return list.sections
     .map((section) => ({ ...section, cards: section.cards.filter((card) => card.part === "public") }))
     .filter((section) => section.cards.length > 0);
 }
 
-/** Only the cards in the owner part, flat, in page order. */
 export function ownerCards(list: CardList): Card[] {
   return list.sections.flatMap((section) => section.cards.filter((card) => card.part === "owner"));
 }

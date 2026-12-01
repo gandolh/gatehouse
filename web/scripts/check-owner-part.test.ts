@@ -7,7 +7,6 @@ import { findOwnerLeaks, needlesFor } from "./check-owner-part.ts";
 
 const ORIGIN = "https://example.org";
 
-/** Two owner cards shaped like the real ones: a host link, and a blurb with an apostrophe React escapes. */
 const OWNER: Card[] = [
   {
     id: "vault",
@@ -35,7 +34,6 @@ const OWNER: Card[] = [
   },
 ];
 
-/** A clean build: a public card that says "mail" and links a host, in the HTML and in a minified script. */
 const CLEAN: Record<string, string> = {
   "index.html":
     '<!doctype html><html><body><div id="root"><article id="c-postern"><h3>Postern</h3><p>Gmail-style webmail for this server&#x27;s own mail.</p><a href="https://postern.example.org/">Open</a></article></div></body></html>',

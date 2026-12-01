@@ -2,10 +2,6 @@ import { HourglassIcon } from "../../components/ui/icons";
 import type { OwnerStatus } from "./owner";
 import { words } from "./words";
 
-/**
- * The note in the owner part's section while the owner route is slow: the API sleeps when idle and takes a few
- * seconds to wake. It stands where the owner's cards will arrive. Nothing moves: the words say it is waiting.
- */
 export function OwnerNote({ status }: { status: OwnerStatus }) {
   if (status !== "waking") return null;
   return (

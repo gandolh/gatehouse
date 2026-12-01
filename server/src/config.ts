@@ -4,45 +4,25 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { parseTrustedProxies, wardClientOptionsFromEnv, type WardClientOptions } from "../vendor/ward/ward-auth.js";
 
-/** The repo root. `src/` (tsx) and `dist/` (built) sit at the same depth under `server/`, so this holds for both. */
 const REPO_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
-/** The repo's `.env`, found from this file, never from the working directory. */
 const ENV_FILE = resolve(REPO_ROOT, ".env");
 
-/** Where Ward's library mounts its routes, as Fastify sees them; the browser reaches them under the API prefix. */
 export const AUTH_ROUTE_PREFIX = "/auth";
 
-/** The Ward callback under the API prefix: `WARD_OIDC_REDIRECT_URI` is the page's origin, the prefix, then this. */
 const WARD_CALLBACK_PATH = `${AUTH_ROUTE_PREFIX}/ward/callback`;
 
-/** The API's settings, parsed once at start. No other file reads the environment. */
 export interface Config {
-  /** `HOST`, default `127.0.0.1`. A container sets `0.0.0.0`, where the proxy reaches the API over the network. */
   host: string;
-  /** `PORT`, default 8815. */
   port: number;
-  /** `PUBLIC_ORIGIN`: the page's origin as the browser sees it, bare. Default `http://localhost:5182`, the dev page. */
   publicOrigin: string;
-  /** `GATEHOUSE_API_PREFIX`: where the browser reaches the API. Default `/gatehouse-api`. */
   apiPrefix: string;
-  /** `GATEHOUSE_DATA_DIR`, absolute (a relative value is taken from the repo root). Default `data/` at the repo root. */
   dataDir: string;
-  /**
-   * `GATEHOUSE_CARDS_FILE`, absolute (a relative value is taken from the repo root): the card list the owner route reads
-   * once at start. Default `content/cards.json` at the repo root, which is `/app/content/cards.json` in the image.
-   */
   cardsFile: string;
-  /**
-   * Sign in with Ward, from the five `WARD_OIDC_*` variables, or undefined while `WARD_OIDC_ISSUER` is empty. Gatehouse
-   * has no local accounts, so without it nobody can sign in. `clientKey` is a secret: never log it.
-   */
   ward: WardClientOptions | undefined;
-  /** `AUTH_TRUSTED_PROXIES`: peers besides loopback whose `X-Forwarded-For` the sign-in lockout believes. */
   trustedProxies: string[];
 }
 
-/** The environment can't run the API. The message names every variable at fault, never a value. */
 export class ConfigError extends Error {
   constructor(message: string) {
     super(message);
@@ -50,7 +30,6 @@ export class ConfigError extends Error {
   }
 }
 
-/** `KEY=` copied from `.env.example` counts as unset, so the default applies rather than an empty string. */
 function unset(value: unknown): unknown {
   return typeof value === "string" && value.trim() === "" ? undefined : value;
 }
@@ -97,7 +76,6 @@ const envSchema = z.object({
   ),
 });
 
-/** Whether the library takes `value` as its trusted proxies: each entry an address or a CIDR range, and no `/0`. */
 function isProxyList(value: string): boolean {
   try {
     parseTrustedProxies(value);
@@ -107,7 +85,6 @@ function isProxyList(value: string): boolean {
   }
 }
 
-/** `AUTH_TRUSTED_PROXIES` as a list, blanks dropped. */
 function proxyList(value: string | undefined): string[] {
   return (value ?? "")
     .split(",")
@@ -115,17 +92,10 @@ function proxyList(value: string | undefined): string[] {
     .filter((entry) => entry !== "");
 }
 
-/** A path from the environment, absolute; a relative one is taken from the repo root. */
 function fromRoot(path: string): string {
   return isAbsolute(path) ? path : resolve(REPO_ROOT, path);
 }
 
-/**
- * Sign in with Ward's settings, read by the library's own reader so its rules hold (an empty `WARD_OIDC_ISSUER` means
- * off; with it set, the client id, the key and the redirect URI must be set too). On top: the redirect URI must be the
- * callback as the browser reaches it, on the page's origin and under the API prefix, where the session cookie lives.
- * The messages name variables, never a value.
- */
 function wardSettings(
   env: NodeJS.ProcessEnv,
   where: { publicOrigin: string; apiPrefix: string } | undefined,
@@ -150,13 +120,11 @@ function wardSettings(
   return ward;
 }
 
-/** One line per problem, starting with the variable's name. Never the value. */
 function describeIssue(issue: z.core.$ZodIssue): string {
   const key = String(issue.path[0] ?? "");
   return issue.message.startsWith(key) ? issue.message : `${key}: ${issue.message}`;
 }
 
-/** The settings from `env`, or a `ConfigError` naming every variable that is wrong. Tests pass their own `env`. */
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const problems: string[] = [];
   const parsed = envSchema.safeParse(env);
@@ -179,11 +147,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   };
 }
 
-/**
- * Reads the repo's `.env` into the environment when there is one, and returns its path. A variable the environment
- * already has keeps its value, so `.env` fills only what the environment leaves unset. A container has no `.env`: the
- * deploy sets its environment.
- */
 export function readEnvFile(path: string = ENV_FILE): string | undefined {
   if (!existsSync(path)) return undefined;
   process.loadEnvFile(path);

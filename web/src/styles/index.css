@@ -1,17 +1,9 @@
-/* Hallmark · theme: profile (by request; DESIGN.md is the locked system) · genre: modern-minimal · modes: light+dark · posture: restrained · surface: tinted · data: the card list */
-/* Hallmark · pre-emit critique: P3 H4 E4 S3 R5 V3 · weakest: S, a profile README grown into a page is familiar by design; the pictures are the signature, so they get the full card width and nothing decorates them */
-
-/* The page's one stylesheet (base-ui rule 5). The layer order comes first: the first @layer statement fixes the order
-   for the whole page. */
 @layer theme, base, vendor, components, utilities;
 
 @import "tailwindcss";
 
-/* Profile's fonts, self-hosted from @fontsource, in the vendor layer (after base, so the page's own rules win). A
-   browser downloads a face only when rendered text uses it, so a look's fonts load only in that look. */
 @import "@fontsource-variable/geist/wght.css" layer(vendor);
 @import "@fontsource-variable/geist-mono/wght.css" layer(vendor);
-/* Terminal's fonts, the same way: IBM Plex Mono for names, labels and buttons, IBM Plex Sans for the text. */
 @import "@fontsource/ibm-plex-mono/latin-400.css" layer(vendor);
 @import "@fontsource/ibm-plex-mono/latin-ext-400.css" layer(vendor);
 @import "@fontsource/ibm-plex-mono/latin-600.css" layer(vendor);
@@ -22,8 +14,6 @@
 @import "@fontsource/ibm-plex-sans/latin-ext-400.css" layer(vendor);
 @import "@fontsource/ibm-plex-sans/latin-600.css" layer(vendor);
 @import "@fontsource/ibm-plex-sans/latin-ext-600.css" layer(vendor);
-/* Ninety-six's fonts: Pixelify Sans for the wordmark and the section bars only, Arimo for the text, Cousine for
-   addresses. */
 @import "@fontsource/pixelify-sans/latin-600.css" layer(vendor);
 @import "@fontsource/pixelify-sans/latin-ext-600.css" layer(vendor);
 @import "@fontsource/pixelify-sans/latin-700.css" layer(vendor);
@@ -35,11 +25,8 @@
 @import "@fontsource/cousine/latin-400.css" layer(vendor);
 @import "@fontsource/cousine/latin-ext-400.css" layer(vendor);
 
-/* Tailwind scans the repo for class names; the vendored house-style copy holds none of the page's. */
 @source not "../../../vendor";
 
-/* dark: follows the mode control (base-ui rule 14), never the system alone: Dark always, System only while the system
-   is dark. data-theme holds the mode; the page says "mode". */
 @custom-variant dark {
   &:where([data-theme="dark"], [data-theme="dark"] *) {
     @slot;
@@ -51,27 +38,14 @@
   }
 }
 
-/* One variant per look, from data-look on <html>. A look's skin is these variants on the components' classes; an
-   element only one look draws is `hidden` with that look's variant showing it. */
 @custom-variant profile (&:where([data-look="profile"], [data-look="profile"] *));
 @custom-variant terminal (&:where([data-look="terminal"], [data-look="terminal"] *));
 @custom-variant ninety-six (&:where([data-look="ninety-six"], [data-look="ninety-six"] *));
 
-/* compact: inside a section drawn compact, smaller cards with no picture. A compact section (Behind the scenes, On
-   GitHub) carries data-compact; in the Compact view (data-view="compact" on <html>, set by the head script or the View
-   control) every section draws that way. The weight is one attribute over a plain class whichever matched, so a
-   compact rule beats the card's own and the 44 px targets stay with `sm:not-pointer-coarse:`. */
 @custom-variant compact (&:is(:where(section)[data-compact] *, :where([data-view="compact"] section) *));
 
-/* scripted: the head script ran. What works only with scripts (the mode control, the filters, See more's button) shows
-   under it, and what must show without them (See more's text) hides under it until opened. */
 @custom-variant scripted (&:where([data-scripted], [data-scripted] *));
 
-/* pressed: the chosen option of a RadioGroup. Once React has hydrated (main's mark, data-hydrated on <html>) it is Base
-   UI's data-checked. Before that, a setting's option (data-mode-option, data-look-option, data-view-option) is pressed
-   when <html> holds its value, which the head script set before the first paint, so a stored Dark never shows Light
-   pressed while the scripts load; Cards is the view without data-view. A filter has no stored value, so its
-   data-checked from the HTML stands. */
 @custom-variant pressed {
   &:is(
     :root[data-hydrated] [data-checked],
@@ -88,7 +62,6 @@
     @slot;
   }
 }
-/* not-pressed, for the rules that apply to an option that isn't chosen. */
 @custom-variant not-pressed {
   &:not(
     :is(
@@ -108,10 +81,7 @@
   }
 }
 
-/* Profile's tokens are the defaults (DESIGN.md has every look's). Names say a role, never a value (base-ui rule 6).
-   light-dark() holds both modes; color-scheme on <html> (the base layer below) picks one. */
 @theme {
-  /* Tailwind's own scales are cleared, so a stray bg-red-500 or text-sm produces nothing. */
   --color-*: initial;
   --font-*: initial;
   --text-*: initial;
@@ -121,91 +91,84 @@
   --container-*: initial;
 
   --color-ground: light-dark(#e5e8ee, #0d0f13);
-  --color-edge: light-dark(#c4cad4, #2f3540); /* the border of a card, the section row and the footer */
-  --color-glow: transparent; /* Terminal's dark glow on headings */
-  --color-offset: transparent; /* Terminal's hard shadow */
-  --color-surface: light-dark(#fbfbfd, #181b21); /* cards, the section row, the pressed mode */
-  --color-surface-2: light-dark(#eef0f4, #20242c); /* hover, the mode track */
-  --color-line: light-dark(#c4cad4, #2f3540); /* card and row hairlines */
-  --color-line-ui: light-dark(#737c8b, #7e8797); /* button, label and filter outlines */
-  --color-ink: light-dark(#14171c, #eceef2); /* names, headings */
-  --color-ink-body: light-dark(#3a414c, #c5cad3); /* blurbs, See more text */
-  --color-ink-muted: light-dark(#566070, #9aa3b1); /* lines under titles, fact labels, counts */
-  --color-accent: light-dark(#1b57c9, #7fb0ff); /* links, the focus ring */
-  --color-button: light-dark(#171a20, #eceef2); /* the primary button, the chosen filter */
+  --color-edge: light-dark(#c4cad4, #2f3540);
+  --color-glow: transparent;
+  --color-offset: transparent;
+  --color-surface: light-dark(#fbfbfd, #181b21);
+  --color-surface-2: light-dark(#eef0f4, #20242c);
+  --color-line: light-dark(#c4cad4, #2f3540);
+  --color-line-ui: light-dark(#737c8b, #7e8797);
+  --color-ink: light-dark(#14171c, #eceef2);
+  --color-ink-body: light-dark(#3a414c, #c5cad3);
+  --color-ink-muted: light-dark(#566070, #9aa3b1);
+  --color-accent: light-dark(#1b57c9, #7fb0ff);
+  --color-button: light-dark(#171a20, #eceef2);
   --color-on-button: light-dark(#f6f7f9, #12151a);
-  --color-ok: light-dark(#135c2d, #7bd9a0); /* the Public label */
+  --color-ok: light-dark(#135c2d, #7bd9a0);
   --color-ok-line: light-dark(#2f8553, #43a06c);
-  /* Ninety-six's roles. Profile and Terminal never use them, so they stay transparent there. */
-  --color-on-ground: transparent; /* text on the page's ground (the panels keep ink) */
-  --color-face: transparent; /* a button's face */
-  --color-bevel-1: transparent; /* the bevel: outer light, outer dark, inner light, inner dark */
+  --color-on-ground: transparent;
+  --color-face: transparent;
+  --color-bevel-1: transparent;
   --color-bevel-2: transparent;
   --color-bevel-3: transparent;
   --color-bevel-4: transparent;
-  --color-drop: transparent; /* the panels' hard drop shadow */
-  --color-bar: transparent; /* a section's bar */
+  --color-drop: transparent;
+  --color-bar: transparent;
   --color-on-bar: transparent;
-  --color-frame: transparent; /* a picture's inset frame */
-  --color-field: transparent; /* a count's face */
+  --color-frame: transparent;
+  --color-field: transparent;
   --color-on-field: transparent;
-  --color-ok-face: transparent; /* the Public label's face */
+  --color-ok-face: transparent;
   --color-on-ok: transparent;
   --color-wordmark-shadow: transparent;
-  --color-visited: var(--color-accent); /* a visited text link */
-  --color-focus: var(--color-accent); /* the focus ring */
+  --color-visited: var(--color-accent);
+  --color-focus: var(--color-accent);
   --color-shade-1: light-dark(rgb(20 28 44 / 0.1), rgb(0 0 0 / 0.4));
   --color-shade-2: light-dark(rgb(20 28 44 / 0.04), rgb(0 0 0 / 0.25));
 
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  /* Names, labels, buttons and headings: the look's display face. Profile's is its text face. */
   --font-ui: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* The wordmark and the section titles. Profile's is its text face; Ninety-six's is Pixelify Sans. */
   --font-display: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-strong: 700;
   --font-weight-bold: 700;
 
-  /* The type scale, each size with its line height; the page's base is 15 px on body, html keeps the reader's own. */
-  --text-wordmark: 1.5rem; /* 24 */
+  --text-wordmark: 1.5rem;
   --text-wordmark--line-height: 1.2;
-  --text-section: 1.3125rem; /* 21, a section's title */
+  --text-section: 1.3125rem;
   --text-section--line-height: 1.25;
-  --text-lead: 1.0625rem; /* 17, the header's line */
+  --text-lead: 1.0625rem;
   --text-lead--line-height: 1.45;
-  --text-lead-phone: 1rem; /* 16, the header's line on a phone */
+  --text-lead-phone: 1rem;
   --text-lead-phone--line-height: 1.45;
-  --text-name: 1.0625rem; /* 17, a card's name */
+  --text-name: 1.0625rem;
   --text-name--line-height: 1.3;
-  --text-body: 0.9375rem; /* 15 */
+  --text-body: 0.9375rem;
   --text-body--line-height: 1.5;
-  --text-sub: 0.90625rem; /* 14.5, the sub line and a section's line */
+  --text-sub: 0.90625rem;
   --text-sub--line-height: 1.5;
-  --text-control: 0.875rem; /* 14, buttons, links in the section row, filters */
+  --text-control: 0.875rem;
   --text-control--line-height: 1;
-  --text-fact: 0.84375rem; /* 13.5, See more's fact labels */
+  --text-fact: 0.84375rem;
   --text-fact--line-height: 1.5;
-  --text-label: 0.78125rem; /* 12.5, the access label */
+  --text-label: 0.78125rem;
   --text-label--line-height: 1;
-  --text-code: 0.9em; /* an address inside text */
+  --text-code: 0.9em;
 
   --tracking-wordmark: -0.02em;
   --tracking-section: -0.015em;
   --tracking-name: -0.01em;
 
-  --radius-control: 0.5rem; /* buttons, section links */
-  --radius-card: 0.75rem; /* cards, the section row */
-  --radius-picture: 0.6875rem; /* a picture's top corners, inside the card's hairline */
-  --radius-track: 0.625rem; /* the mode control's track */
-  --radius-segment: 0.4375rem; /* a mode button */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-picture: 0.6875rem;
+  --radius-track: 0.625rem;
+  --radius-segment: 0.4375rem;
 
   --shadow-card: 0 1px 2px var(--color-shade-1), 0 2px 8px var(--color-shade-2);
-  --shadow-hard: 3px 3px 0 var(--color-offset); /* Terminal's card: no blur, the offset in its own colour */
-  /* Ninety-six's bevels, each from the colour tokens above (a theme shadow is inlined, so it names tokens): raised
-     (a button), sunken (a pressed button, a picture's frame), panel (raised and a hard drop shadow), and the two
-     one-pixel fields (an access label, Public's). */
+  --shadow-hard: 3px 3px 0 var(--color-offset);
   --shadow-raised:
     inset -1px -1px var(--color-bevel-2), inset 1px 1px var(--color-bevel-1), inset -2px -2px var(--color-bevel-4),
     inset 2px 2px var(--color-bevel-3);
@@ -218,25 +181,23 @@
   --shadow-field: inset 1px 1px var(--color-bevel-4), inset -1px -1px var(--color-bevel-1);
   --shadow-field-ok: inset 1px 1px var(--color-bevel-2), inset -1px -1px var(--color-bevel-3);
 
-  /* The sketch's widths: 2 columns from 640, the row sticks from 900, 3 columns from 1000, one row from 1240. */
   --breakpoint-sm: 40rem;
   --breakpoint-md: 56.25rem;
   --breakpoint-lg: 62.5rem;
   --breakpoint-xl: 77.5rem;
 
-  --container-page: 77rem; /* 1232 */
-  --container-measure: 58rem; /* the header's lines */
-  --container-prose: 68ch; /* the footer's line */
+  --container-page: 77rem;
+  --container-measure: 58rem;
+  --container-prose: 68ch;
 
   --text-shadow-glow: 0 0 10px var(--color-glow);
-  --text-shadow-wordmark: 3px 3px 0 var(--color-wordmark-shadow); /* Ninety-six's wordmark */
+  --text-shadow-wordmark: 3px 3px 0 var(--color-wordmark-shadow);
 
-  --z-index-sticky: 10; /* the section row */
-  --z-index-skip: 20; /* the skip link, above the row */
+  --z-index-sticky: 10;
+  --z-index-skip: 20;
 }
 
 @layer base {
-  /* Light on a first visit; the mode control sets data-theme (base-ui rule 14). */
   :root {
     color-scheme: light;
   }
@@ -247,15 +208,13 @@
     color-scheme: light dark;
   }
 
-  /* Terminal's tokens (DESIGN.md): the same roles in paper and ink, light, and amber phosphor, dark. Its skin on the
-     components is the terminal: variant; the rest follows from these. */
   :root[data-look="terminal"] {
     --color-ground: light-dark(#f4eee0, #0e0905);
     --color-surface: light-dark(#fffcf5, #1d1509);
-    --color-surface-2: light-dark(#ece4cf, #2a1e0d); /* the picture's backing, hover */
+    --color-surface-2: light-dark(#ece4cf, #2a1e0d);
     --color-edge: light-dark(#1c1912, #b3832a);
-    --color-line: light-dark(#857b60, #8f6a24); /* dashed rules and the picture frame */
-    --color-line-ui: light-dark(#857b60, #8f6a24); /* the secondary button's border */
+    --color-line: light-dark(#857b60, #8f6a24);
+    --color-line-ui: light-dark(#857b60, #8f6a24);
     --color-ink: light-dark(#1c1912, #ffb53d);
     --color-ink-body: light-dark(#1c1912, #ffb53d);
     --color-ink-muted: light-dark(#5a5242, #cc9835);
@@ -273,7 +232,6 @@
 
     --color-offset: light-dark(#1c1912, #5f4614);
 
-    /* Square corners; the hard 3 px offset shadow is --shadow-hard. */
     --radius-control: 0;
     --radius-card: 0;
     --radius-picture: 0;
@@ -282,14 +240,12 @@
     --container-page: 75rem;
   }
 
-  /* Ninety-six's tokens (DESIGN.md): the teal ground and grey bevelled panels, navy at night; the type scale follows the
-     sketch's sizes. Its skin on the components is the ninety-six: variant. */
   :root[data-look="ninety-six"] {
     --color-ground: light-dark(#008080, #0a1033);
     --color-on-ground: light-dark(#ffffff, #eef1ff);
     --color-wordmark-shadow: light-dark(#003f5c, #02040f);
-    --color-surface: light-dark(#c8c8c8, #243066); /* the panel: cards, the section row, the footer */
-    --color-surface-2: light-dark(#e4e4e4, #141c47); /* a button's hover and pressed face */
+    --color-surface: light-dark(#c8c8c8, #243066);
+    --color-surface-2: light-dark(#e4e4e4, #141c47);
     --color-face: light-dark(#c8c8c8, #2e3b7a);
     --color-edge: transparent;
     --color-line: light-dark(#808080, #121a45);
@@ -297,9 +253,9 @@
     --color-ink: light-dark(#000000, #f2f4ff);
     --color-ink-body: light-dark(#000000, #f2f4ff);
     --color-ink-muted: light-dark(#262626, #d3d9f5);
-    --color-accent: light-dark(#0000d0, #9bc0ff); /* links */
+    --color-accent: light-dark(#0000d0, #9bc0ff);
     --color-visited: light-dark(#551a8b, #d9b3ff);
-    --color-button: light-dark(#000080, #3347c4); /* the primary button */
+    --color-button: light-dark(#000080, #3347c4);
     --color-on-button: #f6f8ff;
     --color-ok: light-dark(#000000, #f2f4ff);
     --color-ok-line: transparent;
@@ -346,7 +302,6 @@
     --tracking-section: 0;
     --tracking-name: 0;
 
-    /* Square everything. */
     --radius-control: 0;
     --radius-card: 0;
     --radius-picture: 0;
@@ -371,7 +326,6 @@
     }
   }
 
-  /* The page's base size lives on body; html keeps the reader's own. */
   body {
     background-color: var(--color-ground);
     color: var(--color-ink-body);
@@ -387,7 +341,6 @@
     text-wrap: balance;
   }
 
-  /* Every control shows focus at once, in the focus colour (the accent, except in Ninety-six). */
   :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;

@@ -8,11 +8,6 @@ const VIEWS = [
   { value: "compact", label: "Compact", icon: <CompactIcon /> },
 ] as const satisfies readonly { value: View; label: string; icon: ReactNode }[];
 
-/**
- * Cards or Compact, kept on this device: a RadioGroup, since nothing goes to the server (base-ui rule 16), drawn like
- * the filters it follows in the section row, and padded as they are so the two line up. The row hides it without
- * scripts, which keep the page in Cards.
- */
 export function ViewControl() {
   const view = useView();
   return (

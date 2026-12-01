@@ -11,21 +11,12 @@ export interface CardListingProps {
   sections: PageSection[];
   access: CardList["access"];
   filterLabels: readonly [string, string, string];
-  /** The id of the section the owner part joins, or `null` when the list has none. */
   ownerSection: string | null;
-  /** The owner's cards, once the API has answered; they follow that section's public cards. */
   ownerCards: readonly PageCard[];
-  /** A note in that section while the owner's cards are on their way; shown where owner cards would show. */
   ownerNote: ReactNode;
-  /** The View control, which the section row shows after the filters. */
   view?: ReactNode;
 }
 
-/**
- * The section row and the sections, with the filter they share. A change of filter is announced in a live region
- * ("Showing 22 cards"), which stays empty until the first change, so the HTML and the first render agree. The owner's
- * cards join their section after its public cards, so its count, the filters and that announcement count them too.
- */
 export function CardListing({
   sections: publicSections,
   access,

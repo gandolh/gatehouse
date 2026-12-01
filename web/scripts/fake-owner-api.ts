@@ -1,19 +1,3 @@
-// A stand-in for Gatehouse's API, for drawing the owner part in development: the four routes the page calls, each
-// answering as the real API will, with the scenario picked by GATEHOUSE_FAKE. It listens where the API does
-// (127.0.0.1:8815), so the dev server's and the preview's proxies reach it. It never ships: nothing in src/ imports it.
-//
-//   GATEHOUSE_FAKE=<scenario> npm run dev:fake -w @gatehouse/web    (the fake and the dev server)
-//   GATEHOUSE_FAKE=<scenario> npm run fake-api -w @gatehouse/web    (the fake alone, beside the preview)
-//
-// Scenarios:
-//   owner      the owner route answers the owner part's cards (the default)
-//   slow       the same after 4 s, as when the API is waking
-//   none       the owner route answers 401: no session
-//   not-owner  the owner route answers 403: a session that isn't the owner's
-//   ward-down  the sign-in start answers 503 ward_unavailable
-//   refused    the sign-in start sends the browser back with ?ward_error=access_denied
-//
-// The sign-in start sends the browser back to the page it was pressed on, where the real one goes to Ward first.
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { fileURLToPath } from "node:url";
 import { ownerCardsAnswer } from "@gatehouse/shared";
@@ -25,7 +9,6 @@ type Scenario = (typeof SCENARIOS)[number];
 const HOST = "127.0.0.1";
 const PORT = 8815;
 const PREFIX = "/gatehouse-api";
-/** How long the `slow` scenario's owner route takes: longer than the page waits before it shows the waking note. */
 const SLOW_MS = 4000;
 
 function isScenario(value: string): value is Scenario {
@@ -39,8 +22,6 @@ if (!isScenario(picked)) {
 }
 const scenario: Scenario = picked;
 
-// The answer the real route will give: the owner part of the one card list, links resolved against the origin the
-// dev server stands in with (or GATEHOUSE_ORIGIN, as a build would).
 const origin = process.env.GATEHOUSE_ORIGIN?.trim() || "https://example.org";
 const list = loadCards(fileURLToPath(new URL("../../content/cards.json", import.meta.url)));
 const answer = ownerCardsAnswer(list, origin);
@@ -56,7 +37,6 @@ function send(response: ServerResponse, status: number, body?: unknown): void {
   response.end(JSON.stringify(body));
 }
 
-/** The page the sign-in was pressed on, from the request's Referer: Ward's callback lands the browser back there. */
 function landing(request: IncomingMessage, wardError?: string): string {
   const referer = request.headers.referer;
   const page = referer !== undefined && URL.canParse(referer) ? new URL(referer) : new URL("http://localhost:5182/");

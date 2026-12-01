@@ -5,7 +5,6 @@ import { cn } from "../../lib/cn";
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
-/** Each label's icon in Profile, and Ninety-six's where it draws another. Terminal draws none. */
 const ICONS: Record<Access, { profile: Icon; ninetySix?: Icon }> = {
   open: { profile: UnlockIcon, ninetySix: GlobeIcon },
   "sign-in": { profile: LockIcon },
@@ -14,10 +13,6 @@ const ICONS: Record<Access, { profile: Icon; ninetySix?: Icon }> = {
   repo: { profile: GitHubIcon },
 };
 
-/**
- * Who can open the card, in words and an icon, never colour alone: Public, Sign-in, Owner only, Docs only, On GitHub.
- * Only Public carries the access colour. Terminal writes the words in brackets, which the markup carries hidden.
- */
 export function AccessLabel({ access, label }: { access: Access; label: string }) {
   const { profile: ProfileIcon, ninetySix: NinetySixIcon } = ICONS[access];
   return (

@@ -5,7 +5,6 @@ import { z } from "zod";
 import { ApiError } from "../lib/api-error.js";
 import { buildTestApp, sessionCookie } from "../testing/buildTestApp.js";
 
-/** Routes that fail each way the error handler tells apart, added to the real app. */
 function failingRoutes(built: FastifyInstance): void {
   const app = built.withTypeProvider<ZodTypeProvider>();
   app.get(
@@ -14,7 +13,6 @@ function failingRoutes(built: FastifyInstance): void {
     () => ({}),
   );
   app.get("/v1/test/wrong-shape", { schema: { response: { 200: z.object({ ok: z.literal(true) }) } } }, () =>
-    // A reply that breaks its own schema, as a handler bug would.
     JSON.parse('{ "nope": 1 }'),
   );
   app.get("/v1/test/forbidden", { schema: { response: { 200: z.object({}) } } }, () => {
@@ -31,7 +29,6 @@ function failingRoutes(built: FastifyInstance): void {
 }
 
 let app: FastifyInstance;
-/** A signed-in session's cookie: every route under /v1 but health is behind the session guard. */
 let cookie: string;
 async function build(extend?: (app: FastifyInstance) => void): Promise<void> {
   const built = await buildTestApp(extend === undefined ? {} : { extend });

@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { cardListSchema, type CardList } from "./cards.js";
 
-/** Reads and validates the card list. An invalid file throws, naming the card id and the field. */
 export function loadCards(path: string): CardList {
   const raw: unknown = JSON.parse(readFileSync(path, "utf8"));
   const result = cardListSchema.safeParse(raw);

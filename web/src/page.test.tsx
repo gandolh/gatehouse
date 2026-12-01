@@ -9,7 +9,6 @@ import type { OwnerCards } from "@gatehouse/shared";
 import type { PageData } from "./features/cards";
 import { page } from "./page";
 
-/** A small page: a section with a picture, a compact one with a host link and a sign-in card. */
 const DATA: PageData = {
   site: {
     wordmark: "home",
@@ -67,7 +66,6 @@ const DATA: PageData = {
   ownerSection: "estate",
 };
 
-/** The owner route's answer: two owner cards for the compact section. */
 const OWNER: OwnerCards = {
   cards: [
     {
@@ -99,7 +97,6 @@ const OWNER: OwnerCards = {
   ],
 };
 
-/** The head script from index.html, as the browser runs it before the first paint. */
 function headScript(): string {
   const html = readFileSync(join(import.meta.dirname, "../index.html"), "utf8");
   const script = /<script>([\s\S]*?)<\/script>/.exec(html)?.[1];
@@ -107,7 +104,6 @@ function headScript(): string {
   return script;
 }
 
-/** Hydrates the page with the owner hint set and the owner route answering `body` with `status`; the page's root. */
 async function hydrateWithHint(body: unknown, status: number): Promise<HTMLElement> {
   document.head.innerHTML = '<meta name="theme-color" content="#e5e8ee">';
   document.body.innerHTML = `<div id="root">${renderToString(page(DATA))}</div>`;
@@ -134,10 +130,6 @@ async function hydrateWithHint(body: unknown, status: number): Promise<HTMLEleme
   return container;
 }
 
-/**
- * Hydrates the page as Ward's callback lands it after a failed sign-in: the hint set (the sign-in was pressed) and
- * `?ward_error=<code>` in the address. Any request fails the test's expectations: the page makes none on the way back.
- */
 async function hydrateBackFromWard(
   code: string,
 ): Promise<{ container: HTMLElement; fetched: ReturnType<typeof vi.fn> }> {
@@ -158,7 +150,6 @@ async function hydrateBackFromWard(
   return { container, fetched };
 }
 
-/** The footer's line for the owner part. */
 function ownerLine(container: HTMLElement): HTMLElement {
   const line = container.querySelector<HTMLElement>('footer p[role="status"]');
   if (line === null) throw new Error("no owner line");
@@ -181,7 +172,6 @@ describe("the page", () => {
   it("hydrates a stored dark mode and Terminal look without a mismatch, then shows Dark chosen", async () => {
     const html = renderToString(page(DATA));
 
-    // The document as the build serves it, with a stored pick the head script applies before the first paint.
     const root = document.documentElement;
     root.setAttribute("data-look", "profile");
     root.setAttribute("data-theme", "light");
@@ -189,7 +179,6 @@ describe("the page", () => {
     document.body.innerHTML = `<div id="root">${html}</div>`;
     localStorage.setItem("gatehouse.mode", "dark");
     localStorage.setItem("gatehouse.look", "terminal");
-    // index.html's own head script, run as the browser runs it before the first paint.
     new Function(headScript())();
     expect(root.dataset.theme).toBe("dark");
     expect(root.dataset.look).toBe("terminal");
@@ -220,7 +209,6 @@ describe("the page", () => {
     localStorage.setItem("gatehouse.mode", "dark");
     new Function(headScript())();
 
-    // The stylesheet's `pressed` variant, as the selector it writes.
     const css = readFileSync(join(import.meta.dirname, "styles/index.css"), "utf8");
     const block = /@custom-variant pressed \{\s*&:is\(([\s\S]*?)\n\s*\) \{/.exec(css)?.[1];
     if (block === undefined) throw new Error("the stylesheet has no pressed variant");
@@ -231,11 +219,9 @@ describe("the page", () => {
       return found;
     };
 
-    // The HTML was rendered in light, so Base UI marks Light checked; the first frame must still show Dark pressed.
     expect(option("Light").hasAttribute("data-checked")).toBe(true);
     expect(option("Dark").matches(pressed)).toBe(true);
     expect(option("Light").matches(pressed)).toBe(false);
-    // A filter has no stored value: its checked option from the HTML stands.
     const all = [...document.querySelectorAll("[data-checked]")].find((node) => node.textContent?.startsWith("All"));
     expect(all?.matches(pressed)).toBe(true);
 
@@ -277,8 +263,6 @@ describe("the page", () => {
       hydrateRoot(container, page(DATA), { onRecoverableError: (error) => recoverable.push(error) });
       await Promise.resolve();
     });
-    // The first render matched the HTML; the owner part then loads its calls and asks the API. React applies the
-    // answer when this act ends.
     await act(async () => {
       await vi.waitFor(
         () => {
@@ -293,14 +277,12 @@ describe("the page", () => {
     expect(logged).not.toHaveBeenCalled();
     expect(fetched).toHaveBeenCalledTimes(1);
     expect(String(fetched.mock.calls[0]?.[0])).toBe("/gatehouse-api/v1/owner/cards");
-    // Drawn by the Card component in Behind the scenes, after its public card, with the secondary Open.
     const estate = container.querySelector("#estate");
     const cards = [...(estate?.querySelectorAll("article") ?? [])].map((card) => card.id);
     expect(cards).toEqual(["c-ward", "c-board", "c-safe"]);
     const open = container.querySelector("#c-safe a[href='https://safe.example.org/']:not([tabindex])");
     expect(open?.textContent).toContain("Open");
     expect(container.querySelector("#c-safe")?.textContent).toContain("Owner only");
-    // The section's count follows, and the footer says the owner is signed in.
     const link = [...container.querySelectorAll("nav a")].find((a) => a.getAttribute("href") === "#estate");
     expect(link?.textContent).toBe("Behind the scenes3");
     const status = [...container.querySelectorAll('footer [role="status"]')].map((node) => node.textContent);
@@ -390,7 +372,6 @@ describe("the page", () => {
     expect(run("list")).toBeNull();
     expect(run("Compact")).toBeNull();
 
-    // Storage blocked, as a private window or a sandbox does: the getter throws, and the page stays in Cards.
     root.removeAttribute("data-view");
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
       throw new Error("blocked");
@@ -409,7 +390,6 @@ describe("the page", () => {
 
     expect(compact).toBe(cards);
     expect(cards).not.toMatch(/\sdata-view=/);
-    // The View control is in the HTML, Cards chosen, for the head script's view to press before hydration.
     expect(cards).toMatch(/aria-label="View"/);
     expect(cards).toMatch(/data-view-option="cards"/);
   });
@@ -431,7 +411,6 @@ describe("the page", () => {
     document.documentElement.setAttribute("data-view", "compact");
     expect(name("games").matches(compact)).toBe(true);
     expect(name("ward").matches(compact)).toBe(true);
-    // Only the sections follow the view: the section row and the header keep their size.
     const header = document.querySelector("header a");
     expect(header?.matches(compact)).toBe(false);
   });
@@ -457,7 +436,6 @@ describe("the page", () => {
       if (found === undefined) throw new Error(`no ${name} option`);
       return found;
     };
-    // The HTML says Cards; the first frame shows Compact pressed all the same.
     expect(option("Cards").getAttribute("aria-checked")).toBe("true");
     expect(option("Compact").matches(pressed)).toBe(true);
     expect(option("Cards").matches(pressed)).toBe(false);
@@ -522,7 +500,6 @@ describe("the page", () => {
     expect(html).toContain("Each opens on its own page.");
     expect(html).toContain("An OpenID Connect provider.");
     expect(html).toMatch(/role="status"[^>]*><\/p>/);
-    // The owner part's live regions are empty too: the note's in its section, the footer's line.
     expect(html).toMatch(/<div role="status"[^>]*><\/div>/);
     expect(html).toMatch(/<p role="status" tabindex="-1"[^>]*><\/p>/);
   });

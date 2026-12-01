@@ -7,11 +7,6 @@ const LOOKS = [
   { value: "ninety-six", label: "Ninety-six" },
 ] as const satisfies readonly { value: Look; label: string }[];
 
-/**
- * Profile, Terminal or Ninety-six, kept on this device: a RadioGroup, since nothing goes to the server (base-ui rule
- * 16). Drawn plainly, as a row of the page's secondary buttons, each in the look's own button style. Hidden without
- * scripts, which keep the page in Profile.
- */
 export function LookSwitcher() {
   const look = useLook();
   return (

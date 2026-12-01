@@ -9,14 +9,9 @@ const MODES = [
   { value: "system", label: "System", icon: <MonitorIcon /> },
 ] as const satisfies readonly { value: Mode; label: string; icon: ReactNode }[];
 
-/**
- * Light, Dark or System, kept on this device. A RadioGroup: nothing goes to the server (base-ui rule 16). Hidden
- * without scripts, since it can't work there; the page is light then.
- */
 export function ModeControl() {
   const mode = useMode();
 
-  // System follows the device live: the page's colours do so through color-scheme, the browser bar through this.
   useEffect(() => {
     if (mode !== "system") return undefined;
     const query = matchMedia("(prefers-color-scheme: dark)");

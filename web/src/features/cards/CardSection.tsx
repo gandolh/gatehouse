@@ -4,27 +4,16 @@ import { Card } from "./Card";
 import { shows, type Filter } from "./filters";
 import type { PageSection } from "./types";
 
-/** The cards in the first row on a wide screen, whose pictures a visitor sees before scrolling. */
 const FIRST_ROW = 3;
 
 export interface CardSectionProps {
   section: PageSection;
   access: CardList["access"];
   filter: Filter;
-  /** The first section: its first row's pictures load at once. */
   first: boolean;
-  /**
-   * The owner part's section only: a live region after its cards, where a note stands while the owner's cards are on
-   * their way. `null` keeps the region empty; `undefined` (any other section) leaves it out.
-   */
   note?: ReactNode;
 }
 
-/**
- * A section: its title and line, then its cards in a grid of 1, 2 or 3 columns. A filter that hides every card hides
- * the section too. Terminal writes the head as a command and its output (`$ ls ~/play`, `6 items`); the markup carries
- * that line, hidden in Profile and from screen readers.
- */
 export function CardSection({ section, access, filter, first, note }: CardSectionProps) {
   const shown = section.cards.filter((card) => shows(filter, card.access)).length;
   return (

@@ -7,22 +7,17 @@ import type { PageCard } from "./types";
 
 export interface CardProps {
   card: PageCard;
-  /** The words of the card's access label. */
   accessLabel: string;
-  /** Hidden by a filter. */
   hidden?: boolean;
-  /** Load the picture at once: the first row's, which a visitor sees first. The rest load as they near the screen. */
   eager?: boolean;
 }
 
-/** What the primary button says: the card's link is the app, its docs, or its repo. */
 function openLabel(card: PageCard): string {
   if (card.access === "docs") return "Read the docs";
   if (card.access === "repo") return "View on GitHub";
   return "Open";
 }
 
-/** One line of See more's facts: a label and its value. */
 function Fact({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
   return (
     <div className={cn("grid grid-cols-[76px_minmax(0,1fr)] items-baseline gap-2", className)}>
@@ -36,14 +31,6 @@ const factLink =
   "inline-flex min-h-11 items-center text-accent underline underline-offset-3 sm:min-h-0 ninety-six:visited:text-visited";
 const code = "font-mono text-code wrap-anywhere text-ink";
 
-/**
- * A card: the picture (a link, outside the tab order), the name, the access label, one sentence, and the actions.
- * The filled Open is for cards anyone can use; behind a sign-in it is the outlined button, so a visitor isn't invited
- * into a sign-in wall. In a compact section, or any section in the Compact view, the stylesheet's `compact` variant
- * draws it smaller and hides the picture; the markup is the same, so the HTML doesn't depend on the view. See more
- * opens inside the card: its text is in the HTML and shows without scripts; with them it stays hidden until opened.
- * The owner part's cards come from the API in this same shape.
- */
 export function Card({ card, accessLabel, hidden = false, eager = false }: CardProps) {
   const [open, setOpen] = useState(false);
   const moreId = `more-${card.id}`;

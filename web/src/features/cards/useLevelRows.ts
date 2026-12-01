@@ -1,13 +1,7 @@
 import { useEffect, type RefObject } from "react";
 
-/** The parts of a card levelled across its row, each marked `data-level` on the card. */
 const PARTS = ["head", "blurb", "actions"] as const;
 
-/**
- * Gives each part the height of the tallest of its kind in the row, so the names, blurbs and buttons line up across a
- * row of cards. A card's See more text sits below the levelled parts, so an opened card grows alone and never
- * stretches its neighbours. Parts out of sight (a filtered card) are left alone.
- */
 function level(root: HTMLElement): void {
   for (const grid of root.querySelectorAll<HTMLElement>("[data-grid]")) {
     for (const part of PARTS) {
@@ -29,12 +23,6 @@ function level(root: HTMLElement): void {
   }
 }
 
-/**
- * Levels the rows of cards under `root` after mount, again when `cards` changes (it names what is shown: the filter,
- * and the owner's cards arriving or leaving), when the width changes (the columns may change with it), when the view
- * changes (`data-view` on `<html>`: Compact draws every card smaller) and when the fonts have loaded. Without scripts
- * the rows are simply unlevelled.
- */
 export function useLevelRows(root: RefObject<HTMLElement | null>, cards: string): void {
   useEffect(() => {
     const element = root.current;
