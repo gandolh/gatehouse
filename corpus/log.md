@@ -223,3 +223,7 @@ for deploy. Findings in [wiki/page.md](wiki/page.md) and [wiki/looks.md](wiki/lo
 ## [2026-12-01] todo | Task 14: Find the AI tells in Gatehouse's UI text
 
 Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/todo/14-find-the-ai-tells-in-the-ui-text.md](briefs/todo/14-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-01] todo | Task 14 widened to the look
+
+The owner asked for the look as well as the words. The brief now also runs impeccable's detector over the UI source and reads the main screens against its product slop test; a change to an approved look is an Owner call. Its output moves to `wiki/ai-tells.md` and `todos/unslop-the-ui.md`. See [briefs/todo/14-find-the-ai-tells-in-the-ui-text.md](briefs/todo/14-find-the-ai-tells-in-the-ui-text.md).
