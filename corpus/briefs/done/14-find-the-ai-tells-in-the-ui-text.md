@@ -169,3 +169,17 @@ rule. The owner calls stay on the wiki page.
 - Widened 2026-12-01 (owner, choosing "Add the look first"): the briefs cover the look too. The controller made these
   calls: impeccable's detector on the source, its product slop test as the judged half, and the rule that a change to
   the approved look is an Owner call.
+
+## Outcome (2026-12-01)
+
+Researched; nothing outside `corpus/` changed. The findings are on [ai-tells.md](../../wiki/ai-tells.md) and the Change
+rows in [the todo](../../todos/unslop-the-ui.md), which waits for the owner's go.
+
+- Words: 189 strings read, 26 findings: 9 Change (five colons used as connectors, two passives, a false range, an
+  adverb), 2 Owner (Terminal's "items" against the glossary; the filter names against the access labels), 15 Keep.
+  One more, found while reading, has no pattern number: the intro line says everything below runs on this server, and
+  the On GitHub section says its projects do not.
+- Look: the detector found 0 hits on 41 files, with and without the design record; 14 judged findings, all Keep.
+- Card texts were judged on the patterns, not kept because the sketches carried them; the owner part's lines, approved
+  on 2026-11-24, take mechanical fixes only.
+- Checks: `bash corpus/lint.sh` passes. `npm run check` was not run: no code changed.

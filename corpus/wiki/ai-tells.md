@@ -5,7 +5,7 @@ updated: 2026-12-01
 
 # AI tells in Gatehouse's text and look
 
-Research for [brief 14](../briefs/todo/14-find-the-ai-tells-in-the-ui-text.md). Nothing outside `corpus/` changed. The nine
+Research for [brief 14](../briefs/done/14-find-the-ai-tells-in-the-ui-text.md). Nothing outside `corpus/` changed. The nine
 Change findings and one found while reading are in [the todo](../todos/unslop-the-ui.md), which waits for the owner's go.
 Quoted strings are copied from the source as of 2026-12-01.
 

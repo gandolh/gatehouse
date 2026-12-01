@@ -222,8 +222,17 @@ for deploy. Findings in [wiki/page.md](wiki/page.md) and [wiki/looks.md](wiki/lo
 
 ## [2026-12-01] todo | Task 14: Find the AI tells in Gatehouse's UI text
 
-Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/todo/14-find-the-ai-tells-in-the-ui-text.md](briefs/todo/14-find-the-ai-tells-in-the-ui-text.md).
+Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/done/14-find-the-ai-tells-in-the-ui-text.md](briefs/done/14-find-the-ai-tells-in-the-ui-text.md).
 
 ## [2026-12-01] todo | Task 14 widened to the look
 
-The owner asked for the look as well as the words. The brief now also runs impeccable's detector over the UI source and reads the main screens against its product slop test; a change to an approved look is an Owner call. Its output moves to `wiki/ai-tells.md` and `todos/unslop-the-ui.md`. See [briefs/todo/14-find-the-ai-tells-in-the-ui-text.md](briefs/todo/14-find-the-ai-tells-in-the-ui-text.md).
+The owner asked for the look as well as the words. The brief now also runs impeccable's detector over the UI source and reads the main screens against its product slop test; a change to an approved look is an Owner call. Its output moves to `wiki/ai-tells.md` and `todos/unslop-the-ui.md`. See [briefs/done/14-find-the-ai-tells-in-the-ui-text.md](briefs/done/14-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-01] research | Task 14: the AI tells in Gatehouse's UI text and look
+
+Read every UI string (139 in the card list, 50 in the page's code) against the unslop skill's 31 patterns, and ran the
+impeccable detector over the page's source. Words: 26 findings, 9 Change, 2 Owner, 15 Keep, plus one intro claim the
+page contradicts. Look: 0 detector hits on 41 files, 14 judged findings, all Keep. Card texts were judged on the
+patterns; the owner part's lines take punctuation fixes only. Nothing changed outside the corpus. See
+[wiki/ai-tells.md](wiki/ai-tells.md), [todos/unslop-the-ui.md](todos/unslop-the-ui.md) and
+[briefs/done/14-find-the-ai-tells-in-the-ui-text.md](briefs/done/14-find-the-ai-tells-in-the-ui-text.md).
