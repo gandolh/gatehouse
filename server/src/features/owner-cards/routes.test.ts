@@ -39,7 +39,7 @@ describe("GET /v1/owner/cards", () => {
     expect(res.json()).toEqual({ error: "forbidden" });
   });
 
-  it("answers the owner the three owner cards, links resolved against PUBLIC_ORIGIN, and no public card", async () => {
+  it("answers the owner the two owner cards, links resolved against PUBLIC_ORIGIN, and no public card", async () => {
     const { app, accounts } = await build();
     const cookie = await sessionCookie(accounts, OWNER_ROLE);
     for (const url of [URL_PATH, "/v1/owner/cards"]) {
@@ -47,7 +47,7 @@ describe("GET /v1/owner/cards", () => {
       expect(res.statusCode, url).toBe(200);
       expect(res.headers["cache-control"], url).toBe("no-store");
       const body = ownerCardsSchema.parse(res.json());
-      expect(body.cards.map((card) => card.id)).toEqual(["brief-board", "vault", "mail"]);
+      expect(body.cards.map((card) => card.id)).toEqual(["brief-board", "vault"]);
       expect(body.cards.map((card) => card.id)).toEqual(ownerCards(CARD_LIST).map((card) => card.id));
 
       const byId = new Map(body.cards.map((card) => [card.id, card]));
@@ -56,7 +56,6 @@ describe("GET /v1/owner/cards", () => {
         address: "vault.",
         ownAddress: true,
       });
-      expect(byId.get("mail")).toMatchObject({ href: "https://mail.example.org/", address: "mail.", ownAddress: true });
       expect(byId.get("brief-board")).toMatchObject({ href: "/brief-board/", ownAddress: false });
       for (const card of body.cards) expect(card.image).toBeNull();
 
@@ -70,11 +69,7 @@ describe("GET /v1/owner/cards", () => {
     const cookie = await sessionCookie(accounts, OWNER_ROLE);
     const res = await app.inject({ method: "GET", url: URL_PATH, headers: { cookie } });
     const hrefs = ownerCardsSchema.parse(res.json()).cards.map((card) => card.href);
-    expect(hrefs).toEqual([
-      "/brief-board/",
-      "https://vault.elsewhere.example.net/",
-      "https://mail.elsewhere.example.net/",
-    ]);
+    expect(hrefs).toEqual(["/brief-board/", "https://vault.elsewhere.example.net/"]);
   });
 
   it("sends only the fields the schema names", async () => {

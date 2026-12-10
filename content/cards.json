@@ -184,18 +184,6 @@
           "source": "https://github.com/gandolh/Satchel"
         },
         {
-          "id": "postern",
-          "name": "Postern",
-          "href": "host:postern",
-          "access": "sign-in",
-          "part": "public",
-          "image": "postern.webp",
-          "blurb": "Gmail-style webmail for this server's own mail.",
-          "more": "It talks JMAP to the Stalwart mail server. Conversations, labels and folders work the way they do in Gmail.",
-          "docs": null,
-          "source": "https://github.com/gandolh/postern"
-        },
-        {
           "id": "newspapper",
           "name": "newspapper",
           "href": "/newspapper/",
@@ -435,18 +423,6 @@
           "image": null,
           "blurb": "The password vault, a Vaultwarden server.",
           "more": "Bitwarden apps on the phone and laptop sync to it.",
-          "docs": null,
-          "source": null
-        },
-        {
-          "id": "mail",
-          "name": "Mail",
-          "href": "host:mail",
-          "access": "owner",
-          "part": "owner",
-          "image": null,
-          "blurb": "The mail server's admin, a Stalwart server.",
-          "more": "Postern reads the mail. This is where the accounts and domains are set up.",
           "docs": null,
           "source": null
         }

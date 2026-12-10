@@ -9,7 +9,7 @@ describe("the owner answer", () => {
   const answer = ownerCardsAnswer(list, "https://example.org");
 
   it("holds the owner part only, in page order, and passes its own schema", () => {
-    expect(answer.cards.map((card) => card.id)).toEqual(["brief-board", "vault", "mail"]);
+    expect(answer.cards.map((card) => card.id)).toEqual(["brief-board", "vault"]);
     expect(ownerCardsSchema.safeParse(answer).success).toBe(true);
   });
 
