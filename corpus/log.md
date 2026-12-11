@@ -240,3 +240,7 @@ patterns; the owner part's lines take punctuation fixes only. Nothing changed ou
 ## 2026-12-11
 
 Brief 15 built: the unslop findings from brief 14 applied to the owner footer, six card texts and the intro line (also the meta description). One row skipped, its card is gone. See [briefs/done/15-unslop-the-ui-text.md](briefs/done/15-unslop-the-ui-text.md).
+
+## [2026-12-11] done | Task 16: dependency install scripts run only when approved
+
+0ec4071. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: denied `better-sqlite3`, `esbuild`. See [the brief](briefs/done/16-house-style-1-7-0-install-scripts-run-only-when-approved.md).
