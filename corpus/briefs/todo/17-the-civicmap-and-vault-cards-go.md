@@ -1,0 +1,67 @@
+# Task 17: The CivicMap and Vault cards go, and the text stops naming the mail admin and the VPS
+
+**Depends on:** nothing.
+**Runs before:** the next `node cli.ts gatehouse deploy`, and brief 18.
+**Builder:** Sonnet: a card-list edit, the tests that pin it, and text.
+**Before you start:** run `brief-board guide`.
+
+Filed 2026-12-12. Since the estate moved to the home server on 2026-12-10, two cards point at
+services that no longer run there: CivicMap (`/prm/`) and the vault (`host:vault`). Asked on
+2026-12-11, the owner chose to remove both rather than reword the site line or add an "off for now"
+marker. Bringing either back later is one entry in `content/cards.json`.
+
+## Context
+
+`content/cards.json` is the one card list for the page, the API and vps-deploy's check
+([decisions.md](../../wiki/decisions.md), "One card list"). With both cards gone, the site line
+("Everything outside the On GitHub section runs on this server") is true again, so it stays as it
+is. The mail admin card went earlier, but the README and the wiki still name it, and a few pages
+still say "the VPS".
+
+## Files you OWN
+
+- `content/cards.json` (the `prm` and `vault` entries), the CivicMap picture if nothing else uses
+  it
+- The tests that pin the list: `shared/src/cards.test.ts`, `shared/src/api.test.ts`,
+  `server/src/features/owner-cards/routes.test.ts`, `web/scripts/check-owner-part.test.ts` (keep
+  its own fixture card if it only tests the checker), and any other test that counts cards
+- `README.md`, `docs/README.md`, `docs/owner-setup.md`
+- `corpus/wiki/overview.md`, `corpus/wiki/card-list.md`, `corpus/wiki/sign-in.md`,
+  `corpus/wiki/decisions.md` (a dated line only, see step 4), `corpus/wiki/status.md`,
+  `corpus/log.md`
+
+## Files you must NOT touch
+
+- The looks, the page's components, the API's code (the owner part already copes with any number
+  of cards)
+
+## Steps
+
+1. Remove the `prm` (CivicMap) and `vault` entries from `content/cards.json`, and the CivicMap
+   picture if no card uses it any more.
+2. Update the tests to the new list: 35 cards, 34 public, the owner part only `brief-board`. Where
+   a test needs a `host:` owner card to exercise `host:` links, give it its own fixture instead of
+   the real list.
+3. Text: the README's owner-card line, `overview.md`'s "The owner part", `card-list.md`'s rows for
+   `vault` and `mail`, and `sign-in.md`'s walk notes name only brief-board, with one line saying
+   the vault and the mail admin left with the move on 2026-12-10. "The VPS" becomes "the server"
+   in the README, `docs/` and the wiki, except where a sentence is about the old VPS as history.
+4. `decisions.md`: leave the entry "The owner's hosts show only after Sign in with Ward" as it is
+   and add one dated line under it: 2026-12-12, the vault and the mail admin are gone, the rule
+   holds for brief-board and any owner card that comes back.
+
+## Acceptance
+
+- `npm run check` passes.
+- `grep -rn -i "civicmap\|mail admin" content README.md docs corpus/wiki` finds only the dated
+  history lines; `grep -rn "VPS" README.md docs` finds nothing that describes today.
+- A browser walk of the built page: CivicMap isn't listed; signed in as the owner, Behind the
+  scenes gains brief-board alone and the footer counts one card.
+
+## Owner steps
+
+- Deploy gatehouse; the API restarts with the new list.
+
+## Owner decisions
+
+- Settled 2026-12-11: remove both cards (rejected: rewording the site line, an "off for now" marker).
