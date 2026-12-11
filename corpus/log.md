@@ -236,3 +236,7 @@ page contradicts. Look: 0 detector hits on 41 files, 14 judged findings, all Kee
 patterns; the owner part's lines take punctuation fixes only. Nothing changed outside the corpus. See
 [wiki/ai-tells.md](wiki/ai-tells.md), [todos/unslop-the-ui.md](todos/unslop-the-ui.md) and
 [briefs/done/14-find-the-ai-tells-in-the-ui-text.md](briefs/done/14-find-the-ai-tells-in-the-ui-text.md).
+
+## 2026-12-11
+
+Brief 15 built: the unslop findings from brief 14 applied to the owner footer, six card texts and the intro line (also the meta description). One row skipped, its card is gone. See [briefs/done/15-unslop-the-ui-text.md](briefs/done/15-unslop-the-ui-text.md).

@@ -52,3 +52,12 @@ All settled, none open.
 ## Owner steps
 
 Deploy: `node cli.ts gatehouse deploy` from the vps-deploy checkout.
+
+## Outcome (2026-12-11)
+
+Built. The owner footer's two lines, six card texts (roguelike, Solstice, flat hunt, Gazette, Design study, the proof of
+concept) and the intro line, which now reads "Everything outside the On GitHub section runs on this server." and is the
+rendered meta description (checked in `web/dist/index.html`). The one pinned string in `web/src/page.test.tsx` moved with
+it; it failed on the old code first. Skipped: "This is where the accounts and domains are set up." (the card is gone).
+`npm run check` and `npm run build` pass. For the owner: the cards for retired apps (mail, Postern) are gone, but the
+home-server move may leave other card texts, such as the "this server" wording, worth a look.

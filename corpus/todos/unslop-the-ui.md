@@ -4,7 +4,7 @@ created: 2026-12-01
 status: promoted
 ---
 
-Promoted 2026-12-11 to [brief 15](../briefs/todo/15-unslop-the-ui-text.md); the owner said "Go with recommended for all of them" on 2026-12-09. One row is skipped: its card is gone.
+Promoted 2026-12-11 to [brief 15](../briefs/done/15-unslop-the-ui-text.md); the owner said "Go with recommended for all of them" on 2026-12-09. One row is skipped: its card is gone.
 
 The findings and the reasons are in [the wiki page](../wiki/ai-tells.md). This todo waits for the owner's go on it
 and on its two owner calls. Every row quotes the source as it is on 2026-12-01.
