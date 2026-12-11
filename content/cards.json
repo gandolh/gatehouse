@@ -1,7 +1,7 @@
 {
   "site": {
     "wordmark": "gandolh",
-    "line": "Web apps I build for myself and a few people around me. Everything below runs on this server.",
+    "line": "Web apps I build for myself and a few people around me. Everything outside the On GitHub section runs on this server.",
     "sub": "Public ones work for anyone. Sign-in ones show a sign-in screen to visitors.",
     "github": "https://github.com/gandolh",
     "filters": ["All", "Open to anyone", "Needs sign-in"],
@@ -75,7 +75,7 @@
           "access": "open",
           "part": "public",
           "image": "mathquest.webp",
-          "blurb": "A math roguelike: answer the sum and your knight lands the hit.",
+          "blurb": "A math roguelike. Answer the sum and your knight lands the hit.",
           "more": "Pick a fight on the map and solve arithmetic to attack. The problems and buttons are in Romanian.",
           "docs": "/game-engine/docs/",
           "source": "https://github.com/gandolh/game-engine"
@@ -88,7 +88,7 @@
           "part": "public",
           "image": "solstice.webp",
           "blurb": "Model a house and its plot, then see it under the real sun on any date.",
-          "more": "A browser editor and path tracer. Set a place and a date and the light falls where it really would. This copy has no server, so Save downloads the scene file.",
+          "more": "A browser editor and path tracer. Set a place and a date and the light falls where the sun would put it. This copy has no server, so Save downloads the scene file.",
           "docs": null,
           "source": "https://github.com/gandolh/3D-sandbox"
         }
@@ -202,7 +202,7 @@
           "access": "sign-in",
           "part": "public",
           "image": "ro-housing.webp",
-          "blurb": "A flat hunt in Timișoara: nine listing sites in one table.",
+          "blurb": "A flat hunt in Timișoara. Nine listing sites in one table.",
           "more": "Listings arrive with their price history, prices per square metre sit beside them, and a shortlist keeps the ones worth a visit.",
           "docs": null,
           "source": "https://github.com/gandolh/ro-housing"
@@ -215,7 +215,7 @@
           "part": "public",
           "image": "gazette.webp",
           "blurb": "A monthly social-media report for a friend: edit the slides in the browser, download a PDF or a PowerPoint file.",
-          "more": "A gallery of reports and a slide editor where you click a text or a picture to change it. The PDF and PowerPoint files are made on demand. The page is in Romanian.",
+          "more": "A gallery of reports and a slide editor where you click a text or a picture to change it. Gazette makes the PDF and PowerPoint files on demand. The page is in Romanian.",
           "docs": null,
           "source": null
         }
@@ -306,7 +306,7 @@
           "part": "public",
           "image": "design-study.webp",
           "blurb": "One blog drawn in 14 different design styles.",
-          "more": "The same blog, rendered fourteen times, from Minimalism and Swiss Design to Brutalism, to compare how type, colour and layout change one page.",
+          "more": "The same blog, rendered fourteen times in styles such as Minimalism, Swiss Design and Brutalism, to compare how type, colour and layout change one page.",
           "docs": "/design-study/docs/",
           "source": "https://github.com/gandolh/presentation-sites"
         },
@@ -318,7 +318,7 @@
           "part": "public",
           "image": "public-resource-map.webp",
           "blurb": "Parks, libraries, clinics and museums in Timișoara and București, with what is on.",
-          "more": "A proof of concept: the places are real and the events are made up. Filter by kind of place and see the week's listings.",
+          "more": "A proof of concept. The places are real and the events are made up. Filter by kind of place and see the week's listings.",
           "docs": "/prm/docs/",
           "source": "https://github.com/gandolh/public-resource-map"
         },

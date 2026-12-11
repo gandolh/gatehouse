@@ -25,9 +25,9 @@ export function ownerLine(status: OwnerStatus, notice: OwnerNotice | null, count
     case "waking":
       return "Checking the owner sign-in…";
     case "owner":
-      return `Signed in as the owner: ${count} ${count === 1 ? "card" : "cards"} added to ${section}.`;
+      return `Signed in as the owner. ${count} ${count === 1 ? "card" : "cards"} added to ${section}.`;
     case "not-owner":
-      return "You're signed in, but not as the owner: the cards behind this sign-in are only for the owner.";
+      return "You're signed in, but not as the owner. The cards behind this sign-in are only for the owner.";
     case "failed":
       return "The owner's cards didn't load.";
     default:

@@ -286,7 +286,7 @@ describe("the page", () => {
     const link = [...container.querySelectorAll("nav a")].find((a) => a.getAttribute("href") === "#estate");
     expect(link?.textContent).toBe("Behind the scenes3");
     const status = [...container.querySelectorAll('footer [role="status"]')].map((node) => node.textContent);
-    expect(status).toEqual(["Signed in as the owner: 2 cards added to Behind the scenes."]);
+    expect(status).toEqual(["Signed in as the owner. 2 cards added to Behind the scenes."]);
     expect([...container.querySelectorAll("footer button")].map((node) => node.textContent)).toContain("Sign out");
   });
 

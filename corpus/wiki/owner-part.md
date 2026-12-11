@@ -60,7 +60,7 @@ stays empty under Open to anyone.
 | starting | sign-in pressed | the button reads "Opening Ward…" | unchanged |
 | checking | the hint set, the owner route called | "Checking the owner sign-in…", no button | unchanged |
 | waking | the owner route past 1 s | the same | a note where the cards will go |
-| signed in | 200 | "Signed in as the owner: 3 cards added to Behind the scenes." and Sign out | the owner's cards |
+| signed in | 200 | "Signed in as the owner. 3 cards added to Behind the scenes." and Sign out | the owner's cards |
 | not the owner | 403 | a message that the cards are the owner's, and Sign out | unchanged |
 | failed | no answer in 30 s, a 5xx, a refused answer | "The owner's cards didn't load." Try again, Sign out | unchanged |
 | Ward can't vouch | 401 with `reason` `ward_unavailable` / `ward_misconfigured` | "Ward can't be reached right now. Try again later." Try again, Sign out | unchanged |

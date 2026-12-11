@@ -155,7 +155,7 @@ matched brief 06's screens, word for word and in place; the one difference found
 - **The owner.** Owner sign-in posts the start (200) and the browser goes to Ward's `/oidc/auth` with
   `client_id=gatehouse`, the callback under `/gatehouse-api` and PKCE, then to Ward's "Continue to Gatehouse" form.
   After the password, Ward calls back and the browser lands on `/`; the owner route answers 200 and Behind the
-  scenes gains brief-board, the vault and the mail admin (7 cards), the footer reading "Signed in as the owner: 3
+  scenes gains brief-board, the vault and the mail admin (7 cards), the footer reading "Signed in as the owner. 3
   cards added to Behind the scenes." with Sign out.
 - **Reload.** The session holds. On the dev server the owner route is called about 0.2 s after the first
   contentful paint and answers in 10 to 25 ms, so the checking line shows for a blink and the waking note never does
@@ -164,8 +164,8 @@ matched brief 06's screens, word for word and in place; the one difference found
 - **Sign out** answers 204: "Signed out. The owner's cards are off the page.", hint dropped, the section back to 4
   cards; a later call with the hint answers 401. Ward's session stays, so the next Owner sign-in meets Ward's chooser
   ("Continue as …" or "Use another account"), and Continue lands back with the cards.
-- **Not the owner** (`member`): back on `/`, the owner route answers 403: "You're signed in, but not as the owner:
-  …" with Sign out, which works.
+- **Not the owner** (`member`): back on `/`, the owner route answers 403: "You're signed in, but not as the owner.
+  The cards…" with Sign out, which works.
 - **No grant**: Ward refuses after the password and calls back with `error=access_denied` ("the account holds no
   grant for this app"); the browser lands on `/?ward_error=access_denied`: "Ward didn't sign you in. This sign-in is
   only for the owner of this site.", focused, the address cleaned, the hint dropped, no call to the owner route.
