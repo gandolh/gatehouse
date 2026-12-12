@@ -244,3 +244,7 @@ Brief 15 built: the unslop findings from brief 14 applied to the owner footer, s
 ## [2026-12-11] done | Task 16: dependency install scripts run only when approved
 
 0ec4071. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: denied `better-sqlite3`, `esbuild`. See [the brief](briefs/done/16-house-style-1-7-0-install-scripts-run-only-when-approved.md).
+
+## [2026-12-12] todo | Task 19 filed: security updates: Node 24.24.0, SQLite and the lint tools
+
+The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. Gatehouse's image runs a Node two security releases old. [Task 19](briefs/todo/19-security-updates-node-24-24-0-sqlite-and-the-lint-tools.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.
