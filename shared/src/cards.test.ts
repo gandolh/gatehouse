@@ -12,21 +12,21 @@ const list = loadCards(cardsFile.pathname);
 const all = list.sections.flatMap((section) => section.cards);
 
 describe("the card list", () => {
-  it("validates and holds 37 cards in 5 sections", () => {
+  it("validates and holds 33 cards in 5 sections", () => {
     expect(list.sections).toHaveLength(5);
-    expect(all).toHaveLength(37);
+    expect(all).toHaveLength(33);
   });
 
   it("has unique ids", () => {
     expect(new Set(all.map((card) => card.id)).size).toBe(all.length);
   });
 
-  it("puts exactly brief-board and vault in the owner part, all in estate", () => {
+  it("puts exactly brief-board in the owner part, in estate", () => {
     const owner = ownerCards(list).map((card) => card.id);
-    expect(owner.toSorted()).toEqual(["brief-board", "vault"]);
+    expect(owner.toSorted()).toEqual(["brief-board"]);
     const estate = list.sections.find((section) => section.id === "estate");
-    expect(estate?.cards.filter((card) => card.part === "owner")).toHaveLength(2);
-    expect(publicCards(list).flatMap((section) => section.cards)).toHaveLength(35);
+    expect(estate?.cards.filter((card) => card.part === "owner")).toHaveLength(1);
+    expect(publicCards(list).flatMap((section) => section.cards)).toHaveLength(32);
   });
 
   it("uses every image file, and every image exists", () => {

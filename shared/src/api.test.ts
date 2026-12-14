@@ -9,20 +9,30 @@ describe("the owner answer", () => {
   const answer = ownerCardsAnswer(list, "https://example.org");
 
   it("holds the owner part only, in page order, and passes its own schema", () => {
-    expect(answer.cards.map((card) => card.id)).toEqual(["brief-board", "vault"]);
+    expect(answer.cards.map((card) => card.id)).toEqual(["brief-board"]);
     expect(ownerCardsSchema.safeParse(answer).success).toBe(true);
   });
 
-  it("resolves host links against the origin and shows the address as a card does", () => {
-    const vault = answer.cards.find((card) => card.id === "vault");
-    expect(vault).toMatchObject({
-      href: "https://vault.example.org/",
-      address: "vault.",
-      ownAddress: true,
-      image: null,
-    });
+  it("shows a path link as a card does", () => {
     const board = answer.cards.find((card) => card.id === "brief-board");
-    expect(board).toMatchObject({ href: "/brief-board/", address: "/brief-board/", ownAddress: false });
+    expect(board).toMatchObject({ href: "/brief-board/", address: "/brief-board/", ownAddress: false, image: null });
+  });
+
+  it("resolves a host link against the origin", () => {
+    const board = list.sections.flatMap((s) => s.cards).find((c) => c.id === "brief-board");
+    if (board === undefined) throw new Error("the list has no brief-board card");
+    const withHost: CardList = {
+      ...list,
+      sections: list.sections.map((s) => ({
+        ...s,
+        cards: s.cards.map((c) => (c.id === "brief-board" ? { ...board, href: "host:board" } : c)),
+      })),
+    };
+    expect(ownerCardsAnswer(withHost, "https://example.org").cards[0]).toMatchObject({
+      href: "https://board.example.org/",
+      address: "board.",
+      ownAddress: true,
+    });
   });
 
   it("refuses an answer with a picture or a missing field", () => {

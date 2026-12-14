@@ -160,18 +160,6 @@
           "source": "https://github.com/gandolh/lantern"
         },
         {
-          "id": "sports-app",
-          "name": "sports-app",
-          "href": "/sports-app/",
-          "access": "sign-in",
-          "part": "public",
-          "image": "sports-app.webp",
-          "blurb": "A calisthenics trainer for beginners at home. It picks today's session.",
-          "more": "No equipment needed. It plans the month, tracks progress against targets and opens offline once you have signed in.",
-          "docs": "/sports-app/docs/",
-          "source": "https://github.com/gandolh/sports-app"
-        },
-        {
           "id": "satchel",
           "name": "Satchel",
           "href": "host:satchel",
@@ -194,18 +182,6 @@
           "more": "Type the post on the left and the 1080 by 1080 slides update as you write. Export them as JPEGs.",
           "docs": "/newspapper/docs/",
           "source": "https://github.com/gandolh/newspapper"
-        },
-        {
-          "id": "ro-housing",
-          "name": "ro-housing",
-          "href": "/ro-housing/",
-          "access": "sign-in",
-          "part": "public",
-          "image": "ro-housing.webp",
-          "blurb": "A flat hunt in Timișoara. Nine listing sites in one table.",
-          "more": "Listings arrive with their price history, prices per square metre sit beside them, and a shortlist keeps the ones worth a visit.",
-          "docs": null,
-          "source": "https://github.com/gandolh/ro-housing"
         },
         {
           "id": "gazette",
@@ -311,18 +287,6 @@
           "source": "https://github.com/gandolh/presentation-sites"
         },
         {
-          "id": "prm",
-          "name": "CivicMap",
-          "href": "/prm/",
-          "access": "open",
-          "part": "public",
-          "image": "public-resource-map.webp",
-          "blurb": "Parks, libraries, clinics and museums in Timișoara and București, with what is on.",
-          "more": "A proof of concept. The places are real and the events are made up. Filter by kind of place and see the week's listings.",
-          "docs": "/prm/docs/",
-          "source": "https://github.com/gandolh/public-resource-map"
-        },
-        {
           "id": "piataro",
           "name": "Mercatus",
           "href": "/piataro/",
@@ -413,18 +377,6 @@
           "more": "It has no public invite, so its docs are what you can open here.",
           "docs": "/just-a-bot/docs/",
           "source": "https://github.com/gandolh/just-a-bot"
-        },
-        {
-          "id": "vault",
-          "name": "Vault",
-          "href": "host:vault",
-          "access": "owner",
-          "part": "owner",
-          "image": null,
-          "blurb": "The password vault, a Vaultwarden server.",
-          "more": "Bitwarden apps on the phone and laptop sync to it.",
-          "docs": null,
-          "source": null
         }
       ]
     },
