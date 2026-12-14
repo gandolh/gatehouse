@@ -16,7 +16,7 @@ _2026-11-24._ **The public page is built in Profile** (brief 03), on the skeleto
   a placeholder React page, prerendered at build time, whose files the path check holds under
   `/gatehouse/`. One question on the board: the vendored house-style LICENSE holds the account
   name.
-- **The card list**: done 2026-11-24 (brief 02). 39 cards in 5 sections (Gazette added by brief 12, Tavi by brief 11, both ready for deploy), 3 in the owner part, now
+- **The card list**: done 2026-11-24 (brief 02). 33 cards in 5 sections since brief 17 (CivicMap, vault, sports-app and ro-housing removed; Gazette was added by brief 12, Tavi by brief 11), 1 in the owner part (brief-board), now
   checked by a zod schema in `shared` (`loadCards` at `@gatehouse/shared/load`, `resolveLink`,
   `displayAddress`) and its tests. All 33 non-GitHub access labels were read live, logged out, and
   held; the Mercatus picture was retaken ([card-list.md](card-list.md)). Gazette added 2026-11-24 (brief 12), ready for deploy.
@@ -34,7 +34,7 @@ _2026-11-24._ **The public page is built in Profile** (brief 03), on the skeleto
   `npm run dev:fake -w @gatehouse/web` ([owner-part.md](owner-part.md)); the owner approved the screens and
   the stacked footer. The API's side built 2026-11-24 (brief 07): Sign in with
   Ward only (checked: no local sign-in, the grant's role copied at the first sign-in), `GET
-  /v1/owner/cards` for `admin` with the three owner cards, the vendored ward-auth (1.2.0 since brief 10), and the
+  /v1/owner/cards` for `admin` with the owner card (brief-board alone since brief 17), the vendored ward-auth (1.2.0 since brief 10), and the
   container (`docker compose ... config` parses; the image not built yet) ([sign-in.md](sign-in.md)).
   Walked end to end on 2026-11-24 (brief 08): the real API and the local Ward, an owner, a user with another grant
   and one with none, Ward down with and without a live session. Every state matched brief 06's screens; a 401 whose

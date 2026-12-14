@@ -17,7 +17,7 @@ anyone who arrives from a link and wants to find what they were sent to.
 - Filters the cards to those open to anyone or those that need sign-in, and draws them as Cards, with pictures, or
   Compact, without. The view is remembered.
 - Opens a longer text, the address and the source inside the card with See more.
-- Adds the owner's own cards (the vault, the mail admin, brief-board) after Sign in with Ward, from a small API.
+- Adds the owner's own cards (brief-board for now) after Sign in with Ward, from a small API.
 
 Visitors never call that API, and the owner's cards are never in the public HTML. It shows nothing live: no up or down
 label and no dates. English only.

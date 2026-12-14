@@ -81,10 +81,10 @@ What follows from it:
 `server/src/features/owner-cards/`: `GET /v1/owner/cards`, `preHandler: ownerOnly`
 (`requireRole("admin")`), response 200 declared as shared's `ownerCardsSchema`, `Cache-Control:
 no-store`. The answer is made once at start: `ownerCardsAnswer(loadCards(GATEHOUSE_CARDS_FILE),
-PUBLIC_ORIGIN)`. A bad or missing card list stops the start. Three cards, in page order: brief-board
-(its link a path, `/brief-board/`, as it is), the vault and the mail admin (`host:` links resolved to
-`https://vault.<host>/`). A changed card list reaches the API only with a restart, which on the VPS is
-the stack's `server` phase.
+PUBLIC_ORIGIN)`. A bad or missing card list stops the start. One card: brief-board (its link a path,
+`/brief-board/`, as it is). The vault and the mail admin left with the move to the home server on 2026-12-10; a
+`host:` card in the owner part would resolve to `https://<name>.<host>/`. A changed card list reaches the API only
+with a restart, which on the server is the stack's `server` phase.
 
 ## Settings added
 
@@ -155,8 +155,9 @@ matched brief 06's screens, word for word and in place; the one difference found
 - **The owner.** Owner sign-in posts the start (200) and the browser goes to Ward's `/oidc/auth` with
   `client_id=gatehouse`, the callback under `/gatehouse-api` and PKCE, then to Ward's "Continue to Gatehouse" form.
   After the password, Ward calls back and the browser lands on `/`; the owner route answers 200 and Behind the
-  scenes gains brief-board, the vault and the mail admin (7 cards), the footer reading "Signed in as the owner. 3
-  cards added to Behind the scenes." with Sign out.
+  scenes gains brief-board, the footer reading "Signed in as the owner. 1
+  card added to Behind the scenes." with Sign out. (When this was walked, on 2026-11-24, the vault and the mail
+  admin were there too; they left with the move on 2026-12-10.)
 - **Reload.** The session holds. On the dev server the owner route is called about 0.2 s after the first
   contentful paint and answers in 10 to 25 ms, so the checking line shows for a blink and the waking note never does
   (no sleeping container locally). Across two reloads past the first 30 s, Ward logged one `POST /session-status`
@@ -182,5 +183,5 @@ matched brief 06's screens, word for word and in place; the one difference found
   hint. Walked: Try again while Ward is down answers the same; with Ward back, Try again brings the cards with no new
   round trip; Sign out while Ward is down answers 204 (the library's logout runs no Ward check).
 
-In dev, the owner cards' `host:` links resolve against `PUBLIC_ORIGIN` (`vault.localhost:5182`) while the public
-cards use the build's default origin; in production both are the domain.
+In dev, an owner card's `host:` link would resolve against `PUBLIC_ORIGIN` while the public cards use the build's
+default origin; in production both are the domain.

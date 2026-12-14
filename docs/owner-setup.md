@@ -1,6 +1,6 @@
 # Owner setup
 
-Everything it takes to put Gatehouse on the VPS, and what the vps-deploy stack needs to know.
+Everything it takes to put Gatehouse on the server, and what the vps-deploy stack needs to know.
 Nothing in this repo deploys, registers a Ward client or writes a secret: those are the owner's
 steps, written down here. Commands run on your machine unless a step says otherwise.
 

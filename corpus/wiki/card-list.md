@@ -1,6 +1,6 @@
 ---
-summary: The card list in content/cards.json (schema in shared, live access check of 2026-11-24 in a table), as seeded on 2026-11-24 from the approved sketches' fixture. Its shape (site, access labels, five sections, 39 cards); each card's fields; the three link forms (/path/, host:<name>, an https address off the domain) and how each is resolved and shown; the access label against the part (36 public cards, 3 in the owner part); which filter takes which label; who reads the file (the page build, the API, vps-deploy's check); the rules the schema and its tests hold.
-updated: 2026-11-24
+summary: The card list in content/cards.json (schema in shared, live access check of 2026-11-24 in a table), as seeded on 2026-11-24 from the approved sketches' fixture. Its shape (site, access labels, five sections, 33 cards); each card's fields; the three link forms (/path/, host:<name>, an https address off the domain) and how each is resolved and shown; the access label against the part (32 public cards, 1 in the owner part); which filter takes which label; who reads the file (the page build, the API, vps-deploy's check); the rules the schema and its tests hold.
+updated: 2026-12-14
 ---
 
 # The card list
@@ -23,9 +23,9 @@ fields (`updated`, `expandedInSketch`, a note), plus `part`. The schema in `shar
 | Section | `id` | Cards | Public part |
 | --- | --- | --- | --- |
 | Games and toys | `play` | 6 | 6 |
-| Apps for home | `home` | 11 | 11 |
-| Sites for other people | `sites` | 10 | 10 |
-| Behind the scenes | `estate` | 8 | 4 |
+| Apps for home | `home` | 8 | 8 |
+| Sites for other people | `sites` | 9 | 9 |
+| Behind the scenes | `estate` | 5 | 4 |
 | On GitHub | `github` | 5 | 5 |
 
 ## A card
@@ -55,18 +55,18 @@ fields (`updated`, `expandedInSketch`, a note), plus `part`. The schema in `shar
 
 They answer two questions. The access label tells a visitor what happens when they open the card;
 the part decides whether a visitor sees the card at all. ImbatranimOS is labelled Owner only (a
-visitor gets its sign-in screen) but it is in the public part. The owner part is exactly three
-cards, all in Behind the scenes: `brief-board`, `vault`, `mail` (`grafana` was removed on
-2026-11-24, when monitoring left the box). Their names are public
+visitor gets its sign-in screen) but it is in the public part. The owner part is exactly one
+card, in Behind the scenes: `brief-board`. `grafana` was removed on 2026-11-24, when monitoring left the box,
+and `vault` and `mail` on 2026-12-10, with the move to the home server. The names are public
 anyway, in the certificate transparency logs; the split keeps them off the page, not secret.
 
 ## Filters
 
 | Chip | Labels it shows | Public cards |
 | --- | --- | --- |
-| All | every label | 36 |
-| Open to anyone | `open`, `docs`, `repo` | 23 |
-| Needs sign-in | `sign-in`, `owner` | 13, and 17 once the owner part is in |
+| All | every label | 32 |
+| Open to anyone | `open`, `docs`, `repo` | 22 |
+| Needs sign-in | `sign-in`, `owner` | 9, and 10 once the owner part is in |
 
 A section whose cards a filter hides drops out, and so does its link in the section row.
 
@@ -80,7 +80,7 @@ GitHub" on a `repo` card.
 ## The schema and its tests
 
 - Every card validates; ids are unique across the list.
-- `part: owner` on exactly the four cards above, all in `estate`.
+- `part: owner` on exactly the one card above, in `estate`.
 - Every `image` exists in `content/images/`, and every file there is used.
 - Compact sections have no images.
 - Every link is one of the three forms; no link names the domain.
@@ -122,11 +122,9 @@ their sign-in screen. No card answered with a 404 or an error.
 | `shelfmark` | `/shelfmark/` | Redirect to sign-in (account or Ward) | sign-in | sign-in |
 | `almanac` | `/almanac/` | Redirect to sign-in (account or Ward) | sign-in | sign-in |
 | `lantern` | `/lantern/` | Redirect to sign-in (account or Ward) | sign-in | sign-in |
-| `sports-app` | `/sports-app/` | Redirect to sign-in (account) | sign-in | sign-in |
 | `satchel` | `satchel.` | Sign-in (account or Ward) | sign-in | sign-in |
 | `postern` | `postern.` | Sign-in with a mail account | sign-in | sign-in |
 | `newspapper` | `/newspapper/` | Redirect to sign-in (account or Ward) | sign-in | sign-in |
-| `ro-housing` | `/ro-housing/` | Redirect to sign-in (account or Ward) | sign-in | sign-in |
 | `trips` | `/trips/` | The site | open | open |
 | `saloon` | `/saloon/` | The site | open | open |
 | `auto-service` | `/auto-service/` | The site | open | open |
@@ -134,15 +132,16 @@ their sign-in screen. No card answered with a 404 or an error.
 | `subcort` | `/subcort/` | The site | open | open |
 | `churchix` | `/churchix/` | The site | open | open |
 | `design-study` | `/design-study/` | The site | open | open |
-| `prm` | `/prm/` | The map, a city chosen by default, no sign-in | open | open |
 | `piataro` | `/piataro/` | The Mercatus front page, browsable; a Sign-in link in the header | open | open |
 | `ward` | `ward.` | Redirect to its sign-in | sign-in | sign-in |
 | `wicket` | `/wicket/` | Redirect to sign-in (account or Ward) | sign-in | sign-in |
 | `brief-board` | `/brief-board/` | Redirect to sign-in (account or Ward) | owner | owner |
 | `status` | `uptime.` | The health dashboard | open | open |
 | `just-a-bot` | `/just-a-bot/docs/` | The docs | docs | docs |
-| `vault` | `vault.` | Its log-in screen | owner | owner |
-| `mail` | `mail.` | The mail admin's sign-in | owner | owner |
+
+The rows of the cards that left the list are removed: `vault` and `mail` (2026-12-10, the move to the home
+server), and `prm`, `sports-app` and `ro-housing` (2026-12-14: CivicMap is off with the move, the other two are
+paused and switched off).
 
 The Mercatus picture was retaken the same day from `/piataro/`, logged out, light, at 1280 x 800.
 The page's cookie notice covers its bottom edge, so the picture is cropped above it (1280 x 714

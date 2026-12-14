@@ -1,5 +1,5 @@
 ---
-summary: What Gatehouse is and what its first version does, as planned on 2026-11-24. One page at the root of the domain listing every app, site and docs page as cards in five sections, in three looks (Profile by default, Terminal, Ninety-six) with a light, dark or system mode; See more inside each card; the owner's four hosts shown only after Sign in with Ward, from a small API; what is left out (nothing live, no dates); the nine briefs that build it and vps-deploy's brief 34.
+summary: What Gatehouse is and what its first version does, as planned on 2026-11-24. One page at the root of the domain listing every app, site and docs page as cards in five sections, in three looks (Profile by default, Terminal, Ninety-six) with a light, dark or system mode; See more inside each card; the owner's hosts shown only after Sign in with Ward, from a small API; what is left out (nothing live, no dates); the nine briefs that build it and vps-deploy's brief 34.
 updated: 2026-11-24
 ---
 
@@ -47,9 +47,9 @@ The approved sketches and their token tables are in the repo's `design/` folder.
 
 ## The owner part
 
-Three cards (the vault, the mail admin and brief-board) are for the owner alone. They are
-never in the public HTML. After the owner signs in with Ward from the footer, the page asks the API
-for them and adds them to Behind the scenes. How that works: [architecture.md](architecture.md).
+One card, brief-board, is for the owner alone (the vault and the mail admin left with the move to the home
+server on 2026-12-10). It is never in the public HTML. After the owner signs in with Ward from the footer, the
+page asks the API for it and adds it to Behind the scenes. How that works: [architecture.md](architecture.md).
 
 ## Left out on purpose
 

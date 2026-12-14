@@ -19,6 +19,8 @@ lists everything (it tells strangers what to aim at).
 Cost accepted: a service, a Ward client and a repo instead of a static file.
 Limit: the hosts' names are already public in the certificate transparency logs, since every Let's
 Encrypt certificate is logged. The split keeps them off the page; it does not make them secret.
+_2026-12-12._ The vault and the mail admin are gone with the move to the home server on 2026-12-10. The rule
+holds for brief-board and for any owner card that comes back.
 
 ## Gatehouse is its own repo, not a page inside vps-deploy
 _2026-11-23._ The sign-in split needs a service, and vps-deploy keeps a service's Dockerfile and
