@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node 24.2 or newer, with npm.
+- Node 26 or newer (`.nvmrc` has 26.15.0), with npm 11.21.3 or newer.
 - For the owner part against the real thing: a running Ward. Without one, use the fake API below.
 
 ## Install

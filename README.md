@@ -43,7 +43,7 @@ vps-deploy's check all read it. The API is a Fastify server with Sign in with Wa
 
 ## Run it locally
 
-Requires Node 24.2 or newer.
+Requires Node 26 or newer (`.nvmrc` has 26.15.0).
 
 ```bash
 npm install

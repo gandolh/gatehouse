@@ -137,7 +137,7 @@ check the sums, and read the library's CHANGELOG in the Ward repo (its shared li
 
 ## The container
 
-`infrastructure/Dockerfile` (every stage `node:24.24.0-alpine`, the server's scoped `npm ci`, a
+`infrastructure/Dockerfile` (every stage `node:26.15.0-alpine`, the server's scoped `npm ci`, a
 `prod` target running `server/dist/server.js`, `content/cards.json` copied in and the pictures left
 out) and `infrastructure/docker-compose.yml` (`gatehouse-api` on `127.0.0.1:8815`, the host's
 `GATEHOUSE_HOST_DATA_DIR` at `/data`, health on `/v1/health`, an optional `.env`). Brief 07 didn't
