@@ -70,3 +70,22 @@ still say "the VPS".
 
 - Settled 2026-12-11: remove both cards (rejected: rewording the site line, an "off for now" marker).
 - Settled 2026-12-14: sports-app and ro-housing are paused and switched off; their cards go too.
+
+## Outcome (2026-12-14)
+
+Built as written. `content/cards.json` holds 33 cards (32 public); the owner part is `brief-board` alone. The
+`prm`, `vault`, `sports-app` and `ro-housing` entries and their three pictures (CivicMap's, sports-app's, ro-housing's)
+are gone. The four tests that counted the list now expect 33, 32 and one owner card. The two tests that exercised a
+`host:` owner link (`shared/src/api.test.ts`, `server/src/features/owner-cards/routes.test.ts`) build their own
+fixture: the real list with brief-board's link changed to `host:board`. `web/scripts/check-owner-part.test.ts` already
+used its own fixture cards and is unchanged. Text: the README, `docs/`, and the wiki pages named in the brief; the
+live-check table in `card-list.md` lost the rows of all five removed cards (the brief named four; `prm` went too).
+
+Checks: `npm run check` exit 0 (12 test files, 84 tests, Node 24.22.1). `npm run build` with an example origin: exit 0,
+the built page holds 32 cards and none of the four, the owner-part guard passes. The page on the dev server with the
+fake owner API: 33 cards, brief-board added alone, footer "Signed in as the owner. 1 card added to Behind the scenes."
+Not done: a walk against the real Ward (no test credential). The README's `owner-part.webp` still shows the 2026-12-07
+state with the vault and the mail card (no image retakes in this brief); its alt text describes that picture.
+The design sketches under `design/` still link the three deleted pictures (read only).
+
+Deploy: from vps-deploy, `node cli.ts gatehouse all` (the page prerenders the list, the API reads it).

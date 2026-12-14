@@ -252,3 +252,7 @@ The owner asked for an audit of every dependency, not only npm's, with upgrades 
 ## [2026-12-12] todo | Task 20 filed: Node 26.15.0 and npm 11.21.3
 
 The owner asked to move every repo to Node 26, and npm with it. [Task 20](briefs/todo/20-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md) has the files and the versions; it comes after Task 19. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. In a trial run in a container, 14 web tests failed over Node's own `localStorage`; the brief has the cure. No code or version changed here.
+
+## [2026-12-14] done | Task 17: the CivicMap, Vault, sports-app and ro-housing cards go
+
+fe7416e, 3bfd398. `content/cards.json` is 33 cards, 32 public, the owner part brief-board alone; three pictures deleted; tests and text updated, "the VPS" is "the server". Ready for deploy: `node cli.ts gatehouse all` from vps-deploy. See [the brief](briefs/done/17-the-civicmap-and-vault-cards-go.md).
