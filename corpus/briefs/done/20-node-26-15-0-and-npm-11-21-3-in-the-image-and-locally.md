@@ -77,3 +77,15 @@ All settled. None is open.
 - The controller's image build passes, the container answers its health check, and `node --version` in it says v26.15.0.
 - The outcome names the owner step: deploy `gatehouse`, once for this and Task 19 together.
 - `bash corpus/lint.sh` is clean.
+
+## Outcome (2026-12-14)
+
+Built, commit de5d31c. `.nvmrc` 26.15.0; the image's three stages `node:26.15.0-alpine`; `engines` `node >=26` and `npm >=11.21.3`;
+`@types/node` 26.6.12 (its `undici-types` moved to 8.9.0 in the lockfile); `execArgv: ["--no-experimental-webstorage"]` under `test`
+in the root `vitest.config.ts`. README and `docs/getting-started.md` and one wiki line now say Node 26. No app source or test changed.
+
+Checks: `npm ci` and `npm run check` on Node 26.15.0 (npm 11.21.3) exit 0: 12 test files, 84 tests, the same as Brief 19 on Node 24.22.1.
+`nvm exec` at the root runs 26.15.0. `npm audit`: 0. No build run on Node 26 here. Image build, health check and `node --version`
+in it (v26.15.0): the controller's step.
+
+Deploy: from vps-deploy, `node cli.ts gatehouse server`, once for Brief 19 and 20 together (one `all` also covers Brief 17).

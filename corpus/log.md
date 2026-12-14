@@ -251,7 +251,7 @@ The owner asked for an audit of every dependency, not only npm's, with upgrades 
 
 ## [2026-12-12] todo | Task 20 filed: Node 26.15.0 and npm 11.21.3
 
-The owner asked to move every repo to Node 26, and npm with it. [Task 20](briefs/todo/20-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md) has the files and the versions; it comes after Task 19. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. In a trial run in a container, 14 web tests failed over Node's own `localStorage`; the brief has the cure. No code or version changed here.
+The owner asked to move every repo to Node 26, and npm with it. [Task 20](briefs/done/20-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md) has the files and the versions; it comes after Task 19. npm 11.21.3 comes with Node 26, and npm 12 waits for Node 27. In a trial run in a container, 14 web tests failed over Node's own `localStorage`; the brief has the cure. No code or version changed here.
 
 ## [2026-12-14] done | Task 17: the CivicMap, Vault, sports-app and ro-housing cards go
 
@@ -260,3 +260,7 @@ fe7416e, 3bfd398. `content/cards.json` is 33 cards, 32 public, the owner part br
 ## [2026-12-14] done | Task 19: security updates
 
 House-style 1.9.0 (`eslint` 10.17.0, `typescript-eslint` 8.75.0), `better-sqlite3` 13.2.0, image on Node 24.24.0; `npm audit` 0, 84 tests. Ready for deploy with Task 20: `node cli.ts gatehouse server`. See [the brief](briefs/done/19-security-updates-node-24-24-0-sqlite-and-the-lint-tools.md).
+
+## [2026-12-14] done | Task 20: Node 26.15.0 and npm 11.21.3
+
+de5d31c. Image, `.nvmrc`, engines, `@types/node` 26.6.12, and Vitest's `execArgv` that turns off Node's own `localStorage`; 84 tests on Node 26.15.0. Ready for deploy with Task 19: `node cli.ts gatehouse server`. See [the brief](briefs/done/20-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md).
