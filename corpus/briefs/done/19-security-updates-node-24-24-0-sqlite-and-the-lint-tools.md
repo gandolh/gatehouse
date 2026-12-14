@@ -70,3 +70,16 @@ All settled. None is open.
 - The controller's image build passes, its container answers its health check, and `node --version` in it says v24.24.0.
 - The outcome names the owner step: deploy `gatehouse`.
 - `bash corpus/lint.sh` is clean.
+
+## Outcome (2026-12-14)
+
+Built. House-style 1.9.0 synced; `eslint` 10.17.0 and `typescript-eslint` 8.75.0; `better-sqlite3` 13.2.0 (the sync-reported pins
+and the lockfile share a commit); the lockfile's `cross-spawn` and `minimatch` moved through `npm update`; the image's three stages
+are `node:24.24.0-alpine`; the one wiki line naming the old tag was updated. `npm audit`: 0 (root, was 9). `npm ci` passes with
+`strict-allow-scripts=true`; `npm install-scripts ls` lists nothing unreviewed, and `allowScripts` already held `better-sqlite3: false`
+(no old `true` line to delete). No app source changed; the newer lint found nothing new (the same 6 warnings in `shared/src/cards.test.ts`).
+
+Checks: `npm run check` exit 0 on Node 24.22.1 (default): 12 test files, 84 tests. The image build, its health check and
+`node --version` in it are the controller's step.
+
+Deploy: from vps-deploy, `node cli.ts gatehouse server`, once for Brief 19 and 20 together (Brief 17 waits for `all`; one `all` covers 17, 19 and 20).
