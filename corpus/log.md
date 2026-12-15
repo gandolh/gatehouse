@@ -267,4 +267,8 @@ de5d31c. Image, `.nvmrc`, engines, `@types/node` 26.6.12, and Vitest's `execArgv
 
 ## [2026-12-15] todo | Task 21 filed: the README's owner-part picture shows brief-board alone
 
-Promoted from the todo of 2026-12-14: the README's owner picture still shows Vault and Mail, which brief 17 removed. The fake owner API reads `content/cards.json`, so a retake shows today's list. Nothing deploys. See [the brief](briefs/todo/21-the-owner-part-picture-shows-brief-board-alone.md).
+Promoted from the todo of 2026-12-14: the README's owner picture still shows Vault and Mail, which brief 17 removed. The fake owner API reads `content/cards.json`, so a retake shows today's list. Nothing deploys. See [the brief](briefs/done/21-the-owner-part-picture-shows-brief-board-alone.md).
+
+## [2026-12-15] done | Task 21: the README's owner-part picture shows brief-board alone
+
+47ec674. The picture was retaken from the fake owner API: Behind the scenes counts five cards, brief-board the one owner card. README alt text and the `shots.md` row updated. Nothing deploys. See [the brief](briefs/done/21-the-owner-part-picture-shows-brief-board-alone.md).

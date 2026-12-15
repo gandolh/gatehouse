@@ -60,3 +60,7 @@ All settled. None is open.
 
 - The sketches under `design/sketches/` stay as they are. They still name the three deleted card pictures, but they
   are a read-only record of the 2026-12 redesign (the todo's own call, 2026-12-14).
+
+## Outcome (2026-12-15)
+
+Retook `docs/images/owner-part.webp` (commit 47ec674) the way the `shots.md` row says: fake API `owner` scenario, Profile, light, 1280 x 800 @2x, Playwright's Chromium, `ffmpeg -c:v libwebp -quality 80`. Behind the scenes shows five cards, brief-board the only owner one; nothing names Vault, Mail or CivicMap. The README alt text and the `shots.md` row ("Shows" cell, date) now describe it. `npm run check` exit 0. Nothing deploys.
