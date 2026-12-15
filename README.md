@@ -30,7 +30,7 @@ label and no dates. English only.
 
 | The Compact view | The owner signed in |
 |---|---|
-| ![Profile, light, in the Compact view: the same cards without pictures, two rows of Games and toys and the start of Apps for home on one screen](docs/images/compact.webp) | ![The owner signed in: Behind the scenes now counts seven cards, Ward, Wicket, Status, just-a-bot and the owner-only brief-board, Vault and Mail](docs/images/owner-part.webp) |
+| ![Profile, light, in the Compact view: the same cards without pictures, two rows of Games and toys and the start of Apps for home on one screen](docs/images/compact.webp) | ![The owner signed in: Behind the scenes counts five cards, Ward, Wicket, Status, just-a-bot and the owner-only brief-board](docs/images/owner-part.webp) |
 
 The signed-in shot comes from the fake API. How each image was taken: [docs/images/shots.md](docs/images/shots.md).
 
