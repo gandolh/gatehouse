@@ -264,3 +264,7 @@ House-style 1.9.0 (`eslint` 10.17.0, `typescript-eslint` 8.75.0), `better-sqlite
 ## [2026-12-14] done | Task 20: Node 26.15.0 and npm 11.21.3
 
 de5d31c. Image, `.nvmrc`, engines, `@types/node` 26.6.12, and Vitest's `execArgv` that turns off Node's own `localStorage`; 84 tests on Node 26.15.0. Ready for deploy with Task 19: `node cli.ts gatehouse server`. See [the brief](briefs/done/20-node-26-15-0-and-npm-11-21-3-in-the-image-and-locally.md).
+
+## [2026-12-15] todo | Task 21 filed: the README's owner-part picture shows brief-board alone
+
+Promoted from the todo of 2026-12-14: the README's owner picture still shows Vault and Mail, which brief 17 removed. The fake owner API reads `content/cards.json`, so a retake shows today's list. Nothing deploys. See [the brief](briefs/todo/21-the-owner-part-picture-shows-brief-board-alone.md).

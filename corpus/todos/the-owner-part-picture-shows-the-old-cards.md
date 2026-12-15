@@ -1,8 +1,10 @@
 ---
 title: The owner-part picture shows the cards that went in brief 17
 created: 2026-12-14
-status: open
+status: promoted
 ---
+
+Promoted 2026-12-15 to [task 21](../briefs/todo/21-the-owner-part-picture-shows-brief-board-alone.md).
 
 The README's "The owner signed in" picture (`docs/images/owner-part.webp`, taken 2026-12-07) and its alt text
 still show seven cards in Behind the scenes, Vault and Mail among them. Since
