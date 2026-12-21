@@ -272,3 +272,7 @@ Promoted from the todo of 2026-12-14: the README's owner picture still shows Vau
 ## [2026-12-15] done | Task 21: the README's owner-part picture shows brief-board alone
 
 47ec674. The picture was retaken from the fake owner API: Behind the scenes counts five cards, brief-board the one owner card. README alt text and the `shots.md` row updated. Nothing deploys. See [the brief](briefs/done/21-the-owner-part-picture-shows-brief-board-alone.md).
+
+## [2026-12-21] done | Task 22: house-style 1.10.0, the vendored check and fast check
+
+d49351f. Synced house-style 1.10.0; `check` and `check:fast` call the vendored runners and the repo's own `scripts/check.mjs` and `scripts/check-fast.mjs` are gone. The step list and the gate's result are unchanged. Nothing deploys. See [the brief](briefs/done/22-house-style-1-10-0-the-vendored-check-and-fast-check.md).

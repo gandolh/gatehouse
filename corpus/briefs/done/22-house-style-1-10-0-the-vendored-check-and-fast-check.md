@@ -68,3 +68,7 @@ All settled. None is open.
 ## Owner decisions
 
 - 2026-12-21, owner: write all the briefs. A brief per repo replaces the plan to let the next sweep carry the switch.
+
+## Outcome
+
+Done 2026-12-21, d49351f. `vendor/house-style/` is 1.10.0 (8cfc8f9). `check` calls `node vendor/house-style/bin/check.mjs` with the same five steps, `check:fast` runs the typecheck then `node vendor/house-style/bin/check-fast.mjs`; `scripts/check.mjs` and `scripts/check-fast.mjs` are deleted. `scripts/conventions.json` keeps the folder, and knip's config never listed `scripts/*`, so it needed no change. `npm run check` exits 0; `check:fast` with one file changed exits 0. Nothing deploys.
