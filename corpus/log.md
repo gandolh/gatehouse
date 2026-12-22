@@ -276,3 +276,7 @@ Promoted from the todo of 2026-12-14: the README's owner picture still shows Vau
 ## [2026-12-21] done | Task 22: house-style 1.10.0, the vendored check and fast check
 
 d49351f. Synced house-style 1.10.0; `check` and `check:fast` call the vendored runners and the repo's own `scripts/check.mjs` and `scripts/check-fast.mjs` are gone. The step list and the gate's result are unchanged. Nothing deploys. See [the brief](briefs/done/22-house-style-1-10-0-the-vendored-check-and-fast-check.md).
+
+## [2026-12-22] security | Vite 8.3.8
+
+From . GHSA-p4f5-76q4-ffq7 (critical): a dev server reachable from the network could be made to run code. Only the dev server and the build use Vite, so nothing needs a deploy. `npm run check` and the build pass.
