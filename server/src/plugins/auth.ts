@@ -1,4 +1,4 @@
-import type { FastifyPluginAsync } from "fastify";
+import type { FastifyPluginAsync, FastifyRequest } from "fastify";
 import fp from "fastify-plugin";
 import {
   createWardClient,
@@ -15,6 +15,14 @@ export const SESSION_COOKIE = "gatehouse_session";
 export const OWNER_ROLE = "admin";
 
 export const ownerOnly = requireRole(OWNER_ROLE);
+
+const GUARDED_PREFIXES: readonly string[] = ["/v1", AUTH_ROUTE_PREFIX];
+
+function guardedPath(request: FastifyRequest): string {
+  const route = request.routeOptions.url;
+  if (route !== undefined && GUARDED_PREFIXES.some((prefix) => isUnder(route, prefix))) return route;
+  return pathOf(request.url);
+}
 
 export function keepWardRole(wardRole: string): string {
   return wardRole;
@@ -39,8 +47,8 @@ const authPlugin: FastifyPluginAsync<AuthOptions> = async (app, options) => {
     publicRoutes: ["GET /v1/health"],
     allowRename: false,
     isPublic: (request) => {
-      const path = pathOf(request.url);
-      return !isUnder(path, "/v1") && !isUnder(path, AUTH_ROUTE_PREFIX);
+      const path = guardedPath(request);
+      return !GUARDED_PREFIXES.some((prefix) => isUnder(path, prefix));
     },
     trustedProxies: options.trustedProxies,
     ...(ward && {

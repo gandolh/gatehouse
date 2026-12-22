@@ -156,3 +156,57 @@ describe("Sign in with Ward and nothing else", () => {
     expect(flow).toContain("HttpOnly");
   });
 });
+
+describe("the guard follows the matched route", () => {
+  const encoded = (path: string) => path.replace(/[^/]/g, (char) => `%${char.charCodeAt(0).toString(16)}`);
+  const upperHex = (path: string) => encoded(path).replace(/%../g, (hex) => hex.toUpperCase());
+  const firstLetter = (path: string) => `/${encoded(path.slice(1, 2))}${path.slice(2)}`;
+  const PATH = "/v1/owner/cards";
+
+  it("answers the owner route's own 401 however its path is written", async () => {
+    for (const method of ["GET", "HEAD"] as const) {
+      const plain = await app.inject({ method, url: PATH });
+      expect(plain.statusCode, method).toBe(401);
+      for (const written of [firstLetter(PATH), encoded(PATH), upperHex(PATH), `${firstLetter(PATH)}?x=1`]) {
+        for (const url of [written, `/gatehouse-api${written}`]) {
+          const res = await app.inject({ method, url });
+          expect(res.statusCode, `${method} ${url}`).toBe(401);
+          expect(res.body, `${method} ${url}`).toBe(plain.body);
+        }
+      }
+    }
+  });
+
+  it("opens nothing for a path that is only close to the owner route's", async () => {
+    const letter = firstLetter(PATH);
+    for (const [method, url] of [
+      ["GET", "/v1/owner%2fcards"],
+      ["GET", `${firstLetter("/v1/owner")}%2Fcards`],
+      ["GET", letter.replace("%", "%25")],
+      ["GET", `${letter}/`],
+      ["GET", `/${letter}`],
+      ["GET", `${firstLetter("/v1/owner")}//cards`],
+      ["POST", letter],
+      ["OPTIONS", letter],
+    ] as const) {
+      const res = await app.inject({ method, url });
+      expect([401, 404], `${method} ${url} answered ${res.statusCode}`).toContain(res.statusCode);
+    }
+  });
+
+  it("gives the owner the cards and another role a 403 however the path is written", async () => {
+    const owner = await sessionCookie(accounts, OWNER_ROLE);
+    const cards = await app.inject({ url: encoded(PATH), headers: { cookie: owner } });
+    expect(cards.statusCode).toBe(200);
+    const member = await sessionCookie(accounts, "member");
+    expect((await app.inject({ url: encoded(PATH), headers: { cookie: member } })).statusCode).toBe(403);
+  });
+
+  it("keeps health open and an unknown API path closed", async () => {
+    for (const url of ["/v1/health", encoded("/v1/health")]) {
+      expect((await app.inject({ url })).statusCode, url).toBe(200);
+    }
+    expect((await app.inject({ url: "/v1/nothing-here" })).statusCode).toBe(401);
+    expect((await app.inject({ method: "DELETE", url: PATH })).statusCode).toBe(401);
+  });
+});

@@ -280,3 +280,7 @@ d49351f. Synced house-style 1.10.0; `check` and `check:fast` call the vendored r
 ## [2026-12-22] security | Vite 8.3.8
 
 From 8.3.5. GHSA-p4f5-76q4-ffq7 (critical): a dev server reachable from the network could be made to run code. Only the dev server and the build use Vite, so nothing needs a deploy. `npm run check` and the build pass.
+
+## [2026-12-22] maintenance | The guard reads the matched route
+
+`guardedPath` in `server/src/plugins/auth.ts` answers with the route the server matched when that route is under `/v1` or `/auth`, and with the request's own path otherwise; the session guard asks it. 88 tests, up from 84. Owner step: `node cli.ts gatehouse server` from vps-deploy.
