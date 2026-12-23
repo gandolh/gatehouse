@@ -284,3 +284,12 @@ From 8.3.5. GHSA-p4f5-76q4-ffq7 (critical): a dev server reachable from the netw
 ## [2026-12-22] maintenance | The guard reads the matched route
 
 `guardedPath` in `server/src/plugins/auth.ts` answers with the route the server matched when that route is under `/v1` or `/auth`, and with the request's own path otherwise; the session guard asks it. 88 tests, up from 84. Owner step: `node cli.ts gatehouse server` from vps-deploy.
+
+## [2026-12-23] todo | Tasks 23 and 24 filed: the page's name, and cards that show the apps as they are
+
+The owner asked for Gatehouse to be refreshed and for its name on the page, in a bar at the top that stays. No code changed.
+
+- [Task 23](briefs/blocked/23-the-page-says-gatehouse.md), The page says Gatehouse: a thin line across the top with a tag that
+  carries the name, drawn in each look. It is in `blocked/` until the owner says yes to its drawing on the design board.
+- [Task 24](briefs/todo/24-the-cards-show-the-apps-as-they-are.md), The cards show the apps as they are: old pictures retaken,
+  cards for Orangery, Lectern and Oriel, and the texts read against the apps. It takes in task 18, whose condition is met.
