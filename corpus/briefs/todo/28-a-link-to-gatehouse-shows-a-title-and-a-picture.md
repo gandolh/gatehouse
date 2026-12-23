@@ -1,6 +1,7 @@
 # Task 28: A link to Gatehouse shows a title and a picture in a chat
 
-**Blocked by:** the owner's yes to its drawing on the design board
+**Drawing:** design/28-a-link-to-gatehouse-shows-a-title-and-a-picture/, approved 2026-12-23. Where a number here and
+the drawing differ, the drawing wins.
 
 **Depends on:** none.
 
@@ -19,10 +20,10 @@ head has a title and a description (`head()` in `web/src/entry-server.tsx:13-15`
 show the bare address and others a small card of text. That is how the Open Graph tags work, and it was not run
 against a chat app.
 
-The owner's call of 2026-12-23: yes to a preview, drawn first.
+The owner's calls of 2026-12-23: yes to a preview, drawn first, and then yes to the drawing.
 
-**To draw:** the picture itself at 1200 by 630, and a chat message with the link as it looks today and with the card.
-A chat app can't be run in a copy, so the message is rebuilt.
+**Drawn:** the picture itself at 1200 by 630 (`share.jpg` in the drawing's folder), and a chat message with the link as
+it looks today and with the card. A chat app can't be run in a copy, so the message is rebuilt.
 
 ## Decisions
 

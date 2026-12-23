@@ -337,6 +337,14 @@ the home server is back. [Brief](briefs/done/24-the-cards-show-the-apps-as-they-
 The owner's yes of 2026-12-23 to a link preview, written as a brief. The page's head and the build step were read
 in the checkout; no chat app was asked. Nothing was built. It waits in `blocked/` for the owner's yes to its drawing.
 
-- [Task 28](briefs/blocked/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md), waits for its drawing, A link to
+- [Task 28](briefs/todo/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md), waits for its drawing, A link to
   Gatehouse shows a title and a picture in a chat: a link to the page pasted into a chat shows the page's name, one
   sentence and a picture.
+
+## [2026-12-23] unblocked | Task 28: the drawing is approved
+
+The owner saw the card's picture and a chat message with and without the card on the design board and approved them
+as drawn: the Profile look, light, with the page's own title and sentence. The pictures, the card's picture itself
+(`share.jpg`) and their README are in `design/28-a-link-to-gatehouse-shows-a-title-and-a-picture/`.
+[Task 28](briefs/todo/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md) moved from `blocked/` to `todo/` and
+names the drawing.
