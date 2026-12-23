@@ -332,3 +332,11 @@ against each README: Design study counts 19 styles, Mercatus no longer claims e-
 every trip is a week or has a guide. Task 18 is superseded. The live check of each public card is still to be done once
 the home server is back. [Brief](briefs/done/24-the-cards-show-the-apps-as-they-are.md). Committed, not pushed.
 
+## [2026-12-23] todo | Task 28 filed: the third improvements sweep
+
+The owner's yes of 2026-12-23 to a link preview, written as a brief. The page's head and the build step were read
+in the checkout; no chat app was asked. Nothing was built. It waits in `blocked/` for the owner's yes to its drawing.
+
+- [Task 28](briefs/blocked/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md), waits for its drawing, A link to
+  Gatehouse shows a title and a picture in a chat: a link to the page pasted into a chat shows the page's name, one
+  sentence and a picture.
