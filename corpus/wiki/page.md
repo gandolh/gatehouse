@@ -1,6 +1,6 @@
 ---
 summary: The page as built on 2026-11-24 (briefs 03 to 05), with the View control added on 2026-11-26 (brief 13), its structure and behaviour in every look; the look switcher, Terminal and Ninety-six are on looks.md, the owner part on owner-part.md. Its components and where they live; the public card module (a Vite plugin, picture sizes from the webp header); the head script, data-look, data-theme, data-view and data-scripted; the compact variant; hydration (nothing read in render, a jsdom test that runs the real head script); See more with scripting off (Base UI's Collapsible can't, so a hand-built disclosure); the filters, the View (Cards or Compact), the two-line section row, row levelling and the phone's sticky row; fonts; the prerender's title; the build guard; how each acceptance check was run; what still differs from sketches A, B and C; Ninety-six's tokens, bevels and traps.
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 # The page
@@ -19,8 +19,9 @@ React 19 on Vite, rendered to HTML at build time and hydrated
 web/src/
   main.tsx, entry-server.tsx   the two entries; the only importers of the card module
   page.tsx                     the tree both entries render (StrictMode + App); the tests render it too
-  App.tsx                      skip link, Header (with the mode control), CardListing, Footer
+  App.tsx                      skip link, NameBar, Header (with the mode control), CardListing, Footer
   card-module.d.ts             types `virtual:gatehouse-cards` as PageData, so a fresh clone typechecks
+  components/NameBar.tsx       the line and tag with the app's name (a slim bar on a phone); exports APP_NAME
   components/Header.tsx, Footer.tsx   the footer's slots hold the look switcher and Owner sign-in
   components/ui/               RadioGroup (the one Base UI wrapper), icons, looks.ts (button looks, page width)
   features/cards/              CardListing (filter state, live region), SectionNav, CardSection, Card,
@@ -113,12 +114,16 @@ opened, without them it shows. The button, the filters and View (one wrapper) an
   tallest in its row, after mount, on a filter change, a width change, a view change (a MutationObserver on
   `data-view`) and when the fonts load. See more sits below them, so an opened card grows alone. Without scripts the
   rows are unlevelled.
-- **Phone:** below 640 px the section row's wrappers are `display: contents`, so only the links stick (`top: 0`,
-  48 px links); the filters and View scroll away, View on its own line with its words. Sections set
-  `scroll-margin-top` 60 px (92 from 900 px, where the row sticks as a whole: at 84 a jump left Profile's two-line row
-  5 px over the title). There is no phone navigation panel, so base-ui rule 15 has nothing to apply to.
+- **Phone:** below 640 px the section row's wrappers are `display: contents`, so only the links stick (`top: 20px`,
+  under the name bar, 48 px links); the filters and View scroll away, View on its own line with its words. Sections set
+  `scroll-margin-top` 80 px (60 between 640 and 900 px; from 900, where the row sticks as a whole, 104 in Profile,
+  95 in Terminal and 108 in Ninety-six). There is no phone navigation panel, so base-ui rule 15 has nothing to apply to.
 - **Pictures:** the first section's first three load eagerly (React preloads them); the rest are lazy. A fresh
   visit in Compact fetches those three and no other, scrolled to the end.
+
+- **The name bar:** `NameBar`, a `<p>` before the header, fixed at the top from 640 px and `sticky` in the flow below
+  that. It sits over the section row (`z-name-bar`, 15) and under the skip link (20), and takes no clicks. From 900 px
+  the row sticks at 24 px (Terminal 3 px), so the tag covers no corner of it.
 
 ## Fonts
 
@@ -135,7 +140,7 @@ that adds the `<link rel=preload>` only when `data-look` is profile; a static li
 
 ## The prerender's head
 
-`entry-server.tsx` also exports `head()`, the wordmark as `<title>` and the header's line as the description;
+`entry-server.tsx` also exports `head()`, `Gatehouse | <wordmark>` as `<title>` and the header's line as the description;
 `web/scripts/prerender.ts` puts them in place of index.html's `<title>Gatehouse</title>`, which must be there
 exactly once. The dev server keeps "Gatehouse".
 
@@ -183,5 +188,5 @@ stop), so it is the `RadioGroup` wrapper's, left as it is.
 - Pictures after the first three load lazily; the sketch loaded all of them at once.
 - A skip link ("Skip to the cards", from sketch B), off screen until focused. sloplint failed it as `sr-only`
   (text under the header), so it sits above the page instead.
-- The title is the wordmark and the description the header's line, as in the sketch; the favicon is emitted as a build asset.
+- The title was the wordmark (now `Gatehouse | <wordmark>`) and the description the header's line, as in the sketch; the favicon is emitted as a build asset.
 - The mode control and filters are radio groups: one tab stop each, arrows move and choose.

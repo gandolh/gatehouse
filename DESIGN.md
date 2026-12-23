@@ -23,6 +23,12 @@ decisions in `corpus/wiki/decisions.md`, which win over the sketches where they 
 
 From `design/directions.md` and the critique. A look changes tokens and skin rules, never the markup or the navigation.
 
+0. **Name bar:** a 3 px line across the top of the window with a tag hanging from its right end that says Gatehouse
+   (18 px high, the control font at 12 px medium, 24 px in from the edge); on a phone a slim bar 20 px high, the name at
+   its right end, in the page's flow and sticky. Profile: `accent` with `ground` text, the tag's lower corners 6 px.
+   Terminal: `button` with `on-button`, square. Ninety-six: `bar` with `on-bar`, bold, square, with the raised bevel. No
+   link, no animation, `pointer-events: none`. It is a real `<p>` before the header. Drawn in
+   `design/23-the-page-says-gatehouse/`.
 1. **Header:** the wordmark, the card list's `line` and `sub`, a GitHub link, and the mode control (Light, Dark,
    System). No hero image, no headline competing with the cards: at 1280 x 800 the first row of cards shows.
 2. **Section row:** links to the five sections with their card counts on the first line; on the second, the filters
@@ -46,9 +52,12 @@ From `design/directions.md` and the critique. A look changes tokens and skin rul
 ### The critique's fixes (in every look)
 
 - **R1, the picture is a link:** `<a href tabindex="-1" aria-hidden="true">` around the `<img>`, no extra tab stop.
-- **R2, the phone keeps a way between sections:** at 390 px only the row of section links sticks (`top: 0`, the
-  look's surface behind it); the filters and the View control scroll away; sections set `scroll-margin-top` so a jump
+- **R2, the phone keeps a way between sections:** at 390 px only the row of section links sticks (`top: 20px`,
+  under the name bar, the look's surface behind it); the filters and the View control scroll away; sections set `scroll-margin-top` so a jump
   clears the row.
+- **What sticks clears the name bar:** from 900 px the section row sticks at 24 px in Profile and Ninety-six and at
+  3 px in Terminal, whose row is as wide as the window; each section's `scroll-margin-top` grew by as much. Terminal's
+  header has 24 px above it from 640 px, so the tag doesn't touch the mode control.
 - **R3, a sign-in card is not as inviting as a public one:** on `sign-in` and `owner` cards Open is drawn as the
   look's secondary button. The filled primary means the card opens for anyone (`open`, `docs`, `repo`).
 

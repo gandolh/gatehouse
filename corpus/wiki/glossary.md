@@ -1,6 +1,6 @@
 ---
 summary: Gatehouse's vocabulary, settled in the grill of 2026-11-23 and the plan of 2026-11-24, with View added on 2026-11-26. Look (Profile, Terminal, Ninety-six) and mode (light, dark, system), never "theme"; view (Cards, Compact), never layout or density; access label (Public, Sign-in, Owner only, Docs only, On GitHub), never status or badge; part (public, owner) and the owner part; owner hint; card, section and compact section; See more.
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 # Glossary
@@ -46,3 +46,7 @@ GitHub.
 
 **See more:** the toggle that opens a card's longer text and facts inside the card.
 _Avoid:_ details, expand.
+
+**Name bar:** the line across the top of the page with the tag that says Gatehouse; on a phone, a slim bar with the
+name at its right end. It says which app this is and does nothing else.
+_Avoid:_ banner, navbar, header (that is the block with the wordmark).

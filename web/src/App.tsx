@@ -1,5 +1,6 @@
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { NameBar } from "./components/NameBar";
 import { CardListing, type PageData } from "./features/cards";
 import { LookSwitcher } from "./features/look";
 import { ModeControl } from "./features/mode";
@@ -17,6 +18,7 @@ export function App({ site, access, sections, ownerSection }: PageData) {
       >
         Skip to the cards
       </a>
+      <NameBar />
       <Header site={site}>
         <ModeControl />
       </Header>

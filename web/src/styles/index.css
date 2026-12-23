@@ -178,6 +178,8 @@
   --shadow-panel:
     inset -1px -1px var(--color-bevel-2), inset 1px 1px var(--color-bevel-1), inset -2px -2px var(--color-bevel-4),
     inset 2px 2px var(--color-bevel-3), 4px 4px 0 var(--color-drop);
+  --shadow-tag:
+    inset -1px -1px var(--color-bevel-2), inset 1px 0 var(--color-bevel-1), inset -2px -2px var(--color-bevel-4);
   --shadow-field: inset 1px 1px var(--color-bevel-4), inset -1px -1px var(--color-bevel-1);
   --shadow-field-ok: inset 1px 1px var(--color-bevel-2), inset -1px -1px var(--color-bevel-3);
 
@@ -194,6 +196,7 @@
   --text-shadow-wordmark: 3px 3px 0 var(--color-wordmark-shadow);
 
   --z-index-sticky: 10;
+  --z-index-name-bar: 15;
   --z-index-skip: 20;
 }
 

@@ -495,6 +495,17 @@ describe("the page", () => {
     expect(cards.getAttribute("aria-checked")).toBe("true");
   });
 
+  it("names the app once in the HTML, in a paragraph before the h1", () => {
+    document.body.innerHTML = renderToString(page(DATA));
+    const names = [...document.querySelectorAll("body *")].filter((node) => node.textContent === "Gatehouse");
+
+    expect(names.map((node) => node.tagName)).toEqual(["P", "SPAN"]);
+    expect(names[0]?.contains(names[1] ?? null)).toBe(true);
+    const heading = document.querySelector("h1");
+    if (heading === null) throw new Error("no h1");
+    expect(names[0]?.compareDocumentPosition(heading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it("puts every card's See more text in the HTML, and no live text", () => {
     const html = renderToString(page(DATA));
     expect(html).toContain("Each opens on its own page.");

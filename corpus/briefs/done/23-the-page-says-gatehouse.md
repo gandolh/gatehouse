@@ -69,11 +69,11 @@ styles in `bar.css`. Where a number here and the drawing differ, the drawing win
 ## Acceptance
 
 - [x] The owner said yes to the drawing, and its copy is in the repo.
-- [ ] Shots of the three looks at 1280 x 800 light and 390 x 844 dark, at the top and scrolled to the third section, beside
+- [x] Shots of the three looks at 1280 x 800 light and 390 x 844 dark, at the top and scrolled to the third section, beside
       the drawing. Nothing overlaps the tag, and no link in the section row is covered.
-- [ ] The tag's text has at least 4.5:1 in the three looks, light and dark. Quote the six numbers.
-- [ ] With scripting off the name is there. A test finds it once in the prerendered HTML, before the `<h1>`.
-- [ ] `npm run check` exits 0, and so does `npm run build` with `GATEHOUSE_ORIGIN` set. `bash corpus/lint.sh` passes.
+- [x] The tag's text has at least 4.5:1 in the three looks, light and dark. Quote the six numbers.
+- [x] With scripting off the name is there. A test finds it once in the prerendered HTML, before the `<h1>`.
+- [x] `npm run check` exits 0, and so does `npm run build` with `GATEHOUSE_ORIGIN` set. `bash corpus/lint.sh` passes.
 
 ## Owner steps
 
@@ -85,3 +85,20 @@ styles in `bar.css`. Where a number here and the drawing differ, the drawing win
 - Settled 2026-12-23 (owner): the name on the page, in a bar at the top that stays; the style is ours to fit to the page.
   The same day they said yes to the drawing.
 - The line with a tag, the slim bar on a phone, the title and the colours are the planner's.
+
+## Outcome
+
+Done 2026-12-23, the commit ending in "(brief 23)". `web/src/components/NameBar.tsx` draws the bar; the title is
+`Gatehouse | <wordmark>`. `npm run check` and the build with a made-up `GATEHOUSE_ORIGIN` exit 0.
+
+- **Contrast** of the name on the built page, light and dark: Profile 5.26 and 8.73, Terminal 17.12 and 10.98,
+  Ninety-six 15.09 and 6.97: the drawing's numbers.
+- **Shots:** headless Chromium on the preview, twelve (three looks, both sizes, top and third section), compared with
+  the drawing and kept out of the repo. No control sits under the tag at the top; the section row's links are all
+  uncovered. On a phone the cards scroll under the slim bar, as they do under any bar that stays.
+- **Differences from the drawing:** the bar's layer is 15, not 60, so the focused skip link stays above it. The offsets
+  apply where the row sticks (from 900 px) rather than from 768, and Terminal's header room from 640. In the Terminal
+  picture the first section starts 24 px lower than on the built page, which keeps the distance the page had before,
+  plus the header's 8 px.
+- **Outside the files listed:** `web/src/features/cards/CardSection.tsx`, where the sections' scroll margin lives.
+- The title has no test: `head()` reads the card module, which the test run can't load. It was read in the built HTML.

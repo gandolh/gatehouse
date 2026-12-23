@@ -1,7 +1,7 @@
 # The name bar: the approved drawing
 
 The owner said yes to this drawing on 2026-12-23. It is the spec for
-[brief 23](../../corpus/briefs/todo/23-the-page-says-gatehouse.md). Nobody edits these files; they record what was approved.
+[brief 23](../../corpus/briefs/done/23-the-page-says-gatehouse.md). Nobody edits these files; they record what was approved.
 
 | Path | What it is |
 | --- | --- |

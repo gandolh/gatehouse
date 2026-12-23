@@ -25,14 +25,14 @@ export function SectionNav({ sections, counts, filter, onFilterChange, filterLab
     <div
       className={cn(
         pageWidth,
-        "relative z-sticky max-sm:contents md:sticky md:top-3 terminal:max-w-none terminal:px-0 terminal:md:top-0 terminal:lg:px-0 ninety-six:md:top-2",
+        "relative z-sticky max-sm:contents md:sticky md:top-6 terminal:max-w-none terminal:px-0 terminal:md:top-0.75 terminal:lg:px-0",
       )}
     >
       <nav
         aria-label="Sections and filters"
         className="flex flex-col rounded-card border border-edge bg-surface p-1 shadow-card max-sm:contents terminal:border-x-0 terminal:bg-ground terminal:px-[max(1.5rem,calc((100%-var(--container-page))/2+1.5rem))] terminal:py-0 terminal:shadow-none ninety-six:border-0 ninety-six:p-1.5 ninety-six:shadow-panel"
       >
-        <div className="flex [scrollbar-width:thin] gap-1 overflow-x-auto p-0.5 max-sm:sticky max-sm:top-0 max-sm:z-sticky max-sm:scroll-px-2 max-sm:border-y max-sm:border-edge max-sm:bg-surface max-sm:px-4 max-sm:py-0 terminal:max-sm:bg-ground ninety-six:max-sm:mx-3 ninety-six:max-sm:mt-2 ninety-six:max-sm:[scrollbar-color:var(--color-bevel-4)_var(--color-surface)] ninety-six:max-sm:gap-1.5 ninety-six:max-sm:border-0 ninety-six:max-sm:p-1.5 ninety-six:max-sm:shadow-panel">
+        <div className="flex [scrollbar-width:thin] gap-1 overflow-x-auto p-0.5 max-sm:sticky max-sm:top-5 max-sm:z-sticky max-sm:scroll-px-2 max-sm:border-y max-sm:border-edge max-sm:bg-surface max-sm:px-4 max-sm:py-0 terminal:max-sm:bg-ground ninety-six:max-sm:mx-3 ninety-six:max-sm:mt-2 ninety-six:max-sm:[scrollbar-color:var(--color-bevel-4)_var(--color-surface)] ninety-six:max-sm:gap-1.5 ninety-six:max-sm:border-0 ninety-six:max-sm:p-1.5 ninety-six:max-sm:shadow-panel">
           {sections.map((section, index) => (
             <a
               key={section.id}

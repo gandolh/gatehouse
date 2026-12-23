@@ -6,7 +6,7 @@ import { button, pageWidth } from "./ui/looks";
 
 export function Header({ site, children }: { site: CardList["site"]; children?: ReactNode }) {
   return (
-    <header className="pt-4 pb-3 max-sm:pb-4 lg:pt-5 terminal:max-sm:pt-2 terminal:lg:pt-4 ninety-six:max-sm:pt-3 ninety-six:max-sm:pb-2 ninety-six:lg:pt-3.5">
+    <header className="pt-4 pb-3 max-sm:pb-4 lg:pt-5 terminal:pt-6 terminal:max-sm:pt-2 terminal:lg:pt-6 ninety-six:max-sm:pt-3 ninety-six:max-sm:pb-2 ninety-six:lg:pt-3.5">
       <div
         className={cn(
           pageWidth,

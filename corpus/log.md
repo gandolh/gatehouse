@@ -289,13 +289,20 @@ From 8.3.5. GHSA-p4f5-76q4-ffq7 (critical): a dev server reachable from the netw
 
 The owner asked for Gatehouse to be refreshed and for its name on the page, in a bar at the top that stays. No code changed.
 
-- [Task 23](briefs/todo/23-the-page-says-gatehouse.md), The page says Gatehouse: a thin line across the top with a tag that
+- [Task 23](briefs/done/23-the-page-says-gatehouse.md), The page says Gatehouse: a thin line across the top with a tag that
   carries the name, drawn in each look. It is in `blocked/` until the owner says yes to its drawing on the design board.
 - [Task 24](briefs/todo/24-the-cards-show-the-apps-as-they-are.md), The cards show the apps as they are: old pictures retaken,
   cards for Orangery, Lectern and Oriel, and the texts read against the apps. It takes in task 18, whose condition is met.
 
 ## [2026-12-23] decision | The name bar is approved as drawn (task 23)
 
-The owner said yes to the drawing of the bar in the three looks, so [task 23](briefs/todo/23-the-page-says-gatehouse.md) is
+The owner said yes to the drawing of the bar in the three looks, so [task 23](briefs/done/23-the-page-says-gatehouse.md) is
 free to build. The drawing is in `design/23-the-page-says-gatehouse/`. It moved two numbers: the section row sticks at 24 px in
 Profile and Ninety-six, and Terminal's header gets 8 px more room above.
+
+## [2026-12-23] done | The page says Gatehouse (task 23)
+
+A 3 px line across the top with a tag that says Gatehouse, drawn in each look as approved; on a phone a slim sticky bar.
+The section row, the phone's section links, the sections' scroll margin and Terminal's header moved to make room. The
+title is now `Gatehouse | <wordmark>`. Contrast on the built page, light and dark: Profile 5.26 and 8.73, Terminal 17.12
+and 10.98, Ninety-six 15.09 and 6.97. [Brief](briefs/done/23-the-page-says-gatehouse.md). Committed, not pushed.

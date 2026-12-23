@@ -1,6 +1,6 @@
 ---
 summary: The look switcher and the two looks beside Profile, as built on 2026-11-24 (briefs 04 and 05) and corrected after the design critic's pass (with brief 06); the Compact view in each look (brief 13, 2026-11-26). The switcher (a RadioGroup in the footer, gatehouse.look); Terminal's and Ninety-six's tokens, skins and traps (inlined theme shadows, bevels from colour tokens, pressed variants after the base ones, fonts per look); how each was checked against sketches B and C, and what still differs; the critic's fixes (compact sections through the compact variant, the 44 px target kept off coarse pointers, Terminal's full-bleed row, Ninety-six's inline label and bold primary); the View control and Compact in each look; the footer layout left for the owner.
-updated: 2026-11-26
+updated: 2026-12-23
 ---
 
 # The look switcher, Terminal and Ninety-six
@@ -95,3 +95,11 @@ the name at 18 px, the blurb at 15, 34 px buttons). Checked in the preview, head
 for pixel at eight widths from 390 to 1440 in every look and mode, the section row aside. Where the taller row moved
 the page, the capture differed by rasterising noise only: single rows inside pictures (up to 42 levels), Terminal's
 wordmark glow and footer key icon (1 to 6 levels); the old build against itself differed nowhere.
+
+## The name bar in each look (2026-12-23)
+
+`NameBar` draws from each look's own tokens: Profile `accent` and `ground`, Terminal `button` and `on-button`,
+Ninety-six `bar` and `on-bar` in Arimo bold with `shadow-tag` (the raised bevel without its innermost top edge).
+Contrast of the name on its tag, read from the built page, light and dark: Profile 5.26 and 8.73, Terminal 17.12 and
+10.98, Ninety-six 15.09 and 6.97. Checked in the preview, headless Chromium, at 1280 x 800 light and 390 x 844 dark, at
+the top and at the third section, and for overlaps at 700, 800 and 960 px.
