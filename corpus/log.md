@@ -312,7 +312,7 @@ and 10.98, Ninety-six 15.09 and 6.97. [Brief](briefs/done/23-the-page-says-gateh
 This repo was read and run on made-up data, and each finding was checked again in the code before it became a brief.
 Nothing was built.
 
-- [Task 25](briefs/todo/25-keyboard-jumps-stop-below-the-section-row.md), Keyboard jumps stop below the section row:
+- [Task 25](briefs/done/25-keyboard-jumps-stop-below-the-section-row.md), Keyboard jumps stop below the section row:
   the skip link and tabbing backwards no longer land behind the section row.
 - [Task 26](briefs/todo/26-the-wordmark-stays-clear-of-the-buttons-on-a-narrow-phone.md), The wordmark stays clear of
   the buttons on a narrow phone: on narrow phones and with large text, the GitHub button no longer covers the name in
@@ -348,3 +348,9 @@ as drawn: the Profile look, light, with the page's own title and sentence. The p
 (`share.jpg`) and their README are in `design/28-a-link-to-gatehouse-shows-a-title-and-a-picture/`.
 [Task 28](briefs/todo/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md) moved from `blocked/` to `todo/` and
 names the drawing.
+
+## [2026-12-24] done | Task 25: keyboard jumps stop below the section row
+
+The skip link and Shift+Tab no longer put a title or a button under the stuck section row, in any look at 1280 or
+390 px. One variable, `--jump-margin`, holds the heights; `main` and its controls read it beside the sections.
+[Task 25](briefs/done/25-keyboard-jumps-stop-below-the-section-row.md). Ready for deploy (the page only).

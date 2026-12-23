@@ -66,3 +66,16 @@ All settled. None is open.
 - With the page scrolled to 2500 px, focusing a section link or a View option in the stuck row leaves it at 2500 px.
 - A section link stops at the same height as before.
 - `npm run check` exits 0. Deploy step: web only, the owner's.
+
+## Outcome (2026-12-24)
+
+Built as written. The four numbers are `--jump-margin` in `web/src/styles/index.css`; the sections and `main` read it,
+and the links and buttons in `main` read it plus 32 px. No unit test: the behaviour is layout, which the test DOM does
+not do. It was checked with a headless Chromium walk of the built page, in the three looks at 1280 x 800 and
+390 x 844, run on the build before the change (every skip link hid the title, and 10 to 39 of the 88 stops were
+covered in five of the six cases) and after it (title whole below the row, no stop covered). With the 32 px taken out
+again, 23 to 25 stops were covered at 1280 px. A section link stops at the same height as before. At 2500 px a focused
+section link does not move the page, nor does a View option at 1280 px; at 390 px the View control is not in the stuck
+row (it scrolls away, as before), so focusing it scrolls to it, the same as before.
+
+Commit: the one ending in `(brief 25)`. Deploy: the page only.

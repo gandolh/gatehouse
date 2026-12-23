@@ -1,6 +1,6 @@
 ---
 summary: The page as built on 2026-11-24 (briefs 03 to 05), with the View control added on 2026-11-26 (brief 13), its structure and behaviour in every look; the look switcher, Terminal and Ninety-six are on looks.md, the owner part on owner-part.md. Its components and where they live; the public card module (a Vite plugin, picture sizes from the webp header); the head script, data-look, data-theme, data-view and data-scripted; the compact variant; hydration (nothing read in render, a jsdom test that runs the real head script); See more with scripting off (Base UI's Collapsible can't, so a hand-built disclosure); the filters, the View (Cards or Compact), the two-line section row, row levelling and the phone's sticky row; fonts; the prerender's title; the build guard; how each acceptance check was run; what still differs from sketches A, B and C; Ninety-six's tokens, bevels and traps.
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # The page
@@ -115,9 +115,13 @@ opened, without them it shows. The button, the filters and View (one wrapper) an
   `data-view`) and when the fonts load. See more sits below them, so an opened card grows alone. Without scripts the
   rows are unlevelled.
 - **Phone:** below 640 px the section row's wrappers are `display: contents`, so only the links stick (`top: 20px`,
-  under the name bar, 48 px links); the filters and View scroll away, View on its own line with its words. Sections set
-  `scroll-margin-top` 80 px (60 between 640 and 900 px; from 900, where the row sticks as a whole, 104 in Profile,
-  95 in Terminal and 108 in Ninety-six). There is no phone navigation panel, so base-ui rule 15 has nothing to apply to.
+  under the name bar, 48 px links); the filters and View scroll away, View on its own line with its words. There is no
+  phone navigation panel, so base-ui rule 15 has nothing to apply to.
+- **Jumps:** `--jump-margin` in `index.css` is what clears the stuck row: 80 px (60 between 640 and 900 px; from 900,
+  where the row sticks as a whole, 104 in Profile, 95 in Terminal and 108 in Ninety-six). The sections and `main` (the
+  skip link's target) set it as `scroll-margin-top`; the links and buttons inside `main` set it plus 32 px, more than
+  the 28 px of padding above a section's title, so keyboard focus never lands under the row. A `scroll-padding-top` on
+  the page was tried and rejected: focusing a filter or link in the stuck row then moves the page.
 - **Pictures:** the first section's first three load eagerly (React preloads them); the rest are lazy. A fresh
   visit in Compact fetches those three and no other, scrolled to the end.
 

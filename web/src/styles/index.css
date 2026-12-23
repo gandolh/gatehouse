@@ -211,6 +211,27 @@
     color-scheme: light dark;
   }
 
+  /* How far a jump stops below the top of the window, so what stays stuck there covers none of the target. */
+  :root {
+    --jump-margin: 5rem;
+  }
+  @media (min-width: 40rem) {
+    :root {
+      --jump-margin: 3.75rem;
+    }
+  }
+  @media (min-width: 56.25rem) {
+    :root {
+      --jump-margin: 6.5rem;
+    }
+    :root[data-look="terminal"] {
+      --jump-margin: 5.9375rem;
+    }
+    :root[data-look="ninety-six"] {
+      --jump-margin: 6.75rem;
+    }
+  }
+
   :root[data-look="terminal"] {
     --color-ground: light-dark(#f4eee0, #0e0905);
     --color-surface: light-dark(#fffcf5, #1d1509);

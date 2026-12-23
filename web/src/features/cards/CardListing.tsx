@@ -1,6 +1,7 @@
 import type { CardList } from "@gatehouse/shared";
 import { useRef, useState, type ReactNode } from "react";
 import { pageWidth } from "../../components/ui/looks";
+import { cn } from "../../lib/cn";
 import { CardSection } from "./CardSection";
 import { shows, type Filter } from "./filters";
 import { SectionNav } from "./SectionNav";
@@ -54,7 +55,14 @@ export function CardListing({
         filterLabels={filterLabels}
         view={view}
       />
-      <main ref={main} id="cards" className={pageWidth}>
+      <main
+        ref={main}
+        id="cards"
+        className={cn(
+          pageWidth,
+          "scroll-mt-(--jump-margin) [&_:is(a,button)]:scroll-mt-[calc(var(--jump-margin)+2rem)]",
+        )}
+      >
         {sections.map((section, index) => (
           <CardSection
             key={section.id}
