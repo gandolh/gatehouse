@@ -18,7 +18,7 @@
     {
       "id": "play",
       "title": "Games and toys",
-      "line": "Play in the browser, no account needed.",
+      "line": "Play or learn in the browser, no account needed.",
       "cards": [
         {
           "id": "games",
@@ -91,6 +91,18 @@
           "more": "A browser editor and path tracer. Set a place and a date and the light falls where the sun would put it. This copy has no server, so Save downloads the scene file.",
           "docs": null,
           "source": "https://github.com/gandolh/3D-sandbox"
+        },
+        {
+          "id": "lectern",
+          "name": "Lectern",
+          "href": "host:lectern",
+          "access": "open",
+          "part": "public",
+          "image": "lectern.webp",
+          "blurb": "Learn Python by doing: short lessons, and exercises checked in your browser.",
+          "more": "Eight modules in Romanian or English, from conditionals to generators, each with lessons, quizzes and a practice test. Your progress stays in your browser.",
+          "docs": null,
+          "source": null
         }
       ]
     },
@@ -106,7 +118,7 @@
           "access": "owner",
           "part": "public",
           "image": "imbatranimos.webp",
-          "blurb": "Alpine Linux in a container, used through a Windows 7-style desktop in the browser.",
+          "blurb": "Alpine Linux in a container, used through a Windows-style desktop in the browser.",
           "more": "It has one owner, so a visitor sees only the sign-in screen. Its office suite, games and tools install from its Marketplace. The README starts your own copy with Docker Compose.",
           "docs": "/imbatranim-os/docs/",
           "source": "https://github.com/gandolh/ImbatranimOS"
@@ -146,6 +158,18 @@
           "more": "Day, week, month and year views, repeating events, and a calendar of your own that nobody else sees.",
           "docs": null,
           "source": "https://github.com/gandolh/almanac"
+        },
+        {
+          "id": "orangery",
+          "name": "Orangery",
+          "href": "/orangery/",
+          "access": "sign-in",
+          "part": "public",
+          "image": "orangery.webp",
+          "blurb": "A water tracker where a plant grows on days with four bottles.",
+          "more": "Four boxes a day, one for each half-litre bottle. A streak of full days earns coins that buy new plants, and one reminder comes in the evening.",
+          "docs": null,
+          "source": "https://github.com/gandolh/orangery"
         },
         {
           "id": "lantern",
@@ -209,8 +233,8 @@
           "access": "open",
           "part": "public",
           "image": "trips.webp",
-          "blurb": "Week-long trips from Timișoara, planned day by day for a small group.",
-          "more": "Each destination has a day-by-day plan, a map, the costs, a reading guide and a printable poster.",
+          "blurb": "Trips from Timișoara, planned day by day for a small group.",
+          "more": "Each destination has a day-by-day plan, a map and a printable poster, with costs and a guide where they are written.",
           "docs": "/trips/docs/",
           "source": null
         },
@@ -222,7 +246,7 @@
           "part": "public",
           "image": "saloon.webp",
           "blurb": "A nail salon in Târgu-Jiu: services, prices and WhatsApp booking.",
-          "more": "A static Astro site in Romanian. Prices start at 80 lei and the booking button opens WhatsApp.",
+          "more": "A static Astro site in Romanian. A manicure starts at 80 lei and the booking button opens WhatsApp.",
           "docs": "/saloon/docs/",
           "source": "https://github.com/gandolh/presentation-sites"
         },
@@ -276,13 +300,13 @@
         },
         {
           "id": "design-study",
-          "name": "Fourteen Renderings",
+          "name": "Nineteen Renderings",
           "href": "/design-study/",
           "access": "open",
           "part": "public",
           "image": "design-study.webp",
-          "blurb": "One blog drawn in 14 different design styles.",
-          "more": "The same blog, rendered fourteen times in styles such as Minimalism, Swiss Design and Brutalism, to compare how type, colour and layout change one page.",
+          "blurb": "One blog drawn in 19 different design styles.",
+          "more": "The same blog, rendered nineteen times in styles such as Minimalism, Swiss Design and Brutalism, to compare how type, colour and layout change one page.",
           "docs": "/design-study/docs/",
           "source": "https://github.com/gandolh/presentation-sites"
         },
@@ -294,7 +318,7 @@
           "part": "public",
           "image": "piataro.webp",
           "blurb": "A demo marketplace for digital files, priced in lei.",
-          "more": "Templates, fonts, graphics and e-books with e-Factura invoices. Browsing is open and payments are simulated.",
+          "more": "Templates, fonts, graphics and e-books to download. Browsing is open and payments are simulated.",
           "docs": null,
           "source": "https://github.com/gandolh/comercial-website"
         },
@@ -306,7 +330,7 @@
           "part": "public",
           "image": "tavi.webp",
           "blurb": "An interactive wristwatch movement you can wind, slow down and take apart.",
-          "more": "A personal site about clocks and watches, in English. Seven steps follow the energy from the mainspring to the balance, and a workbench lets you take the movement apart.",
+          "more": "A personal site about clocks and watches, in English. Four chapters follow the energy from the mainspring to the balance, then the whole movement comes apart in 3D in seven steps.",
           "docs": "/tavi/docs/",
           "source": "https://github.com/gandolh/presentation-sites"
         }
@@ -393,7 +417,7 @@
           "access": "repo",
           "part": "public",
           "image": null,
-          "blurb": "Docs, Sheets, Slides, PDF and CAD apps for ImbatranimOS.",
+          "blurb": "Office, games, accessory and developer apps for ImbatranimOS.",
           "more": "They install from the OS's Marketplace and run only inside it, so the repo is where you can see them.",
           "docs": null,
           "source": "https://github.com/gandolh/imbatranim-apps"
@@ -409,6 +433,18 @@
           "more": "Each project keeps a corpus wiki and written briefs. These skills plan, split and review the work.",
           "docs": null,
           "source": "https://github.com/gandolh/my-personal-skills"
+        },
+        {
+          "id": "oriel",
+          "name": "Oriel",
+          "href": "https://github.com/gandolh/oriel",
+          "access": "repo",
+          "part": "public",
+          "image": null,
+          "blurb": "A terminal in the browser for sessions that keep running.",
+          "more": "It runs on my computer, beside the Rex server that keeps the sessions. The rewrite isn't finished, and its repo is public.",
+          "docs": null,
+          "source": "https://github.com/gandolh/oriel"
         },
         {
           "id": "socialevents",

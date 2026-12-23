@@ -291,7 +291,7 @@ The owner asked for Gatehouse to be refreshed and for its name on the page, in a
 
 - [Task 23](briefs/done/23-the-page-says-gatehouse.md), The page says Gatehouse: a thin line across the top with a tag that
   carries the name, drawn in each look. It is in `blocked/` until the owner says yes to its drawing on the design board.
-- [Task 24](briefs/todo/24-the-cards-show-the-apps-as-they-are.md), The cards show the apps as they are: old pictures retaken,
+- [Task 24](briefs/done/24-the-cards-show-the-apps-as-they-are.md), The cards show the apps as they are: old pictures retaken,
   cards for Orangery, Lectern and Oriel, and the texts read against the apps. It takes in task 18, whose condition is met.
 
 ## [2026-12-23] decision | The name bar is approved as drawn (task 23)
@@ -322,6 +322,13 @@ Nothing was built.
 
 ## [2026-12-23] todo | Task 24 gets two more counts
 
-The same sweep found two counts that [task 24](briefs/todo/24-the-cards-show-the-apps-as-they-are.md) didn't name: the
+The same sweep found two counts that [task 24](briefs/done/24-the-cards-show-the-apps-as-they-are.md) didn't name: the
 README says 39 cards and `status.md`'s owner step says three owner cards. Its step 3 now names both.
+
+## [2026-12-23] done | The cards show the apps as they are (task 24)
+
+Orangery, Lectern and Oriel have cards (36, 35 public), the pictures show the apps as they are, and the texts were read
+against each README: Design study counts 19 styles, Mercatus no longer claims e-Factura invoices, Trips no longer says
+every trip is a week or has a guide. Task 18 is superseded. The live check of each public card is still to be done once
+the home server is back. [Brief](briefs/done/24-the-cards-show-the-apps-as-they-are.md). Committed, not pushed.
 

@@ -1,6 +1,6 @@
 ---
-summary: The card list in content/cards.json (schema in shared, live access check of 2026-11-24 in a table), as seeded on 2026-11-24 from the approved sketches' fixture. Its shape (site, access labels, five sections, 33 cards); each card's fields; the three link forms (/path/, host:<name>, an https address off the domain) and how each is resolved and shown; the access label against the part (32 public cards, 1 in the owner part); which filter takes which label; who reads the file (the page build, the API, vps-deploy's check); the rules the schema and its tests hold.
-updated: 2026-12-14
+summary: The card list in content/cards.json (schema in shared, live access check of 2026-11-24 in a table), as seeded on 2026-11-24 from the approved sketches' fixture. Its shape (site, access labels, five sections, 36 cards); each card's fields; the three link forms (/path/, host:<name>, an https address off the domain) and how each is resolved and shown; the access label against the part (35 public cards, 1 in the owner part); which filter takes which label; who reads the file (the page build, the API, vps-deploy's check); the rules the schema and its tests hold.
+updated: 2026-12-23
 ---
 
 # The card list
@@ -22,11 +22,11 @@ fields (`updated`, `expandedInSketch`, a note), plus `part`. The schema in `shar
 
 | Section | `id` | Cards | Public part |
 | --- | --- | --- | --- |
-| Games and toys | `play` | 6 | 6 |
-| Apps for home | `home` | 8 | 8 |
+| Games and toys | `play` | 7 | 7 |
+| Apps for home | `home` | 9 | 9 |
 | Sites for other people | `sites` | 9 | 9 |
 | Behind the scenes | `estate` | 5 | 4 |
-| On GitHub | `github` | 5 | 5 |
+| On GitHub | `github` | 6 | 6 |
 
 ## A card
 
@@ -64,9 +64,9 @@ anyway, in the certificate transparency logs; the split keeps them off the page,
 
 | Chip | Labels it shows | Public cards |
 | --- | --- | --- |
-| All | every label | 32 |
-| Open to anyone | `open`, `docs`, `repo` | 22 |
-| Needs sign-in | `sign-in`, `owner` | 9, and 10 once the owner part is in |
+| All | every label | 35 |
+| Open to anyone | `open`, `docs`, `repo` | 24 |
+| Needs sign-in | `sign-in`, `owner` | 11, and 12 once the owner part is in |
 
 A section whose cards a filter hides drops out, and so does its link in the section row.
 
@@ -102,6 +102,9 @@ Where it lives, in `shared/src/`:
 on one row) and left `.prettierignore`; the parsed list is the same 38 cards (39 since Tavi was added).
 
 ## The live check, 2026-11-24
+
+The cards added on 2026-12-23 (`orangery`, `lectern`, and the On GitHub card `oriel`) are not in the table: the
+server was down that day, so opening each public card once, logged out, is still to be done.
 
 Each card that isn't On GitHub was opened once, logged out, in a real browser at 1280 x 800, and
 read: what the visitor gets. Nothing was signed in to or submitted. All 33 labels held, so none
@@ -151,3 +154,10 @@ scaled to 800 px wide) rather than answered.
 Tavi's picture (`tavi.webp`) is the hero of the site's first screen at 1280 x 800, paused after the fonts loaded,
 cropped to 1250 x 781 (the strip of the next section at the bottom is out) and scaled to 800 x 500, WebP at
 quality 82. It shows the site's own name in the header, which is the card's name.
+
+## The pictures, 2026-12-23
+
+Every picture was held against the app as it stood that day and 23 were retaken or added: 800 x 500, WebP at quality
+82, from each app's own demo data. Tractari's and Subcort's still matched and stayed. Trips shows a trip's Days page,
+since the overview's photograph carries its author's credit. Gazette's picture has the store chain's name under the
+name on each thumbnail painted out.

@@ -7,11 +7,11 @@ anyone who arrives from a link and wants to find what they were sent to.
   <img src="docs/images/hero.webp" width="100%" alt="Gatehouse in its Profile look: a header with the wordmark, a GitHub link and the light, dark and system mode control, a row of section links with their counts, the access filters and a Cards or Compact view switch, and the first section, Games and toys, as cards with a picture, an access label and Open, Docs and See more buttons">
 </p>
 
-**Status:** personal project, built and checked locally; waiting for its first deploy, which vps-deploy's brief 34 sets up. The Compact view joined on 2026-11-26. The images show `main` on 2026-12-07.
+**Status:** personal project, built and checked locally; waiting for its first deploy, which vps-deploy's brief 34 sets up. The Compact view joined on 2026-11-26. The images show `main` on 2026-12-23.
 
 ## What it does
 
-- Lists 39 cards in five sections (Games and toys, Apps for home, Sites for other people, Behind the scenes, On GitHub),
+- Lists 36 cards in five sections (Games and toys, Apps for home, Sites for other people, Behind the scenes, On GitHub),
   each with an access label that says what a visitor gets when they open it.
 - Shows the page in three looks, Profile, Terminal and Ninety-six, each in light, dark or system mode.
 - Filters the cards to those open to anyone or those that need sign-in, and draws them as Cards, with pictures, or
@@ -30,7 +30,7 @@ label and no dates. English only.
 
 | The Compact view | The owner signed in |
 |---|---|
-| ![Profile, light, in the Compact view: the same cards without pictures, two rows of Games and toys and the start of Apps for home on one screen](docs/images/compact.webp) | ![The owner signed in: Behind the scenes counts five cards, Ward, Wicket, Status, just-a-bot and the owner-only brief-board](docs/images/owner-part.webp) |
+| ![Profile, light, in the Compact view: the same cards without pictures, three to a row, with Games and toys filling the screen](docs/images/compact.webp) | ![The owner signed in: Behind the scenes counts five cards, Ward, Wicket, Status, just-a-bot and the owner-only brief-board](docs/images/owner-part.webp) |
 
 The signed-in shot comes from the fake API. How each image was taken: [docs/images/shots.md](docs/images/shots.md).
 

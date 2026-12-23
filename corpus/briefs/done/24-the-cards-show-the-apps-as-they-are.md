@@ -7,7 +7,7 @@ starting every app a second time. Not beside 23, which changes the same docs.
 **Before you start:** run `brief-board guide`.
 
 Filed 2026-12-23, when the owner asked for Gatehouse to be refreshed. It takes in
-[task 18](../blocked/18-an-orangery-card.md), the Orangery card, whose condition is met: Orangery went out on 2026-12-22
+[task 18](../superseded/18-an-orangery-card.md), the Orangery card, whose condition is met: Orangery went out on 2026-12-22
 and its art is in.
 
 ## Context
@@ -73,3 +73,44 @@ All settled. None is open.
 
 - Settled 2026-12-23 (owner): refresh Gatehouse. Which cards join and where they go are the planner's calls. Moving a card
   is one line in `content/cards.json`.
+
+## Outcome (2026-12-23)
+
+Built: Orangery, Lectern and the Oriel repo card (36 cards, 35 public), 23 pictures retaken or added, the texts
+checked against each app's README, the five README pictures retaken. Task 18 moved to `superseded/`.
+
+**Still to be done once the home server is back:** step 5, open each public card once, logged out, and correct the
+live check's table and its date in [card-list.md](../../wiki/card-list.md). The server was down on the day, so the
+table and its date are as they were.
+
+| Picture | Kept or retaken | Reason |
+| --- | --- | --- |
+| `game-engine` | retaken | new game sprites |
+| `farm-valley` | retaken | new hotbar icons |
+| `citadel` | retaken | label says Villagers |
+| `hollow` | retaken | chronicle has dots |
+| `mathquest` | retaken | new knight sprites |
+| `solstice` | retaken | new toolbar controls |
+| `imbatranimos` | retaken | coloured app icons |
+| `atrium` | retaken | covers, Continue row |
+| `shelfmark` | retaken | table is main |
+| `almanac` | retaken | week view, bell |
+| `lantern` | retaken | grid, not list |
+| `satchel` | retaken | AI tag shows |
+| `newspapper` | retaken | editor layout changed |
+| `gazette` | retaken | gallery, new toolbar |
+| `trips` | retaken | pages redesigned since |
+| `saloon` | retaken | shorter hero texts |
+| `auto-service` | retaken | open-now line added |
+| `tractari` | kept | still matches screen |
+| `subcort` | kept | still matches screen |
+| `churchix` | retaken | home page redesigned |
+| `design-study` | retaken | nineteen styles now |
+| `piataro` | retaken | home text changed |
+| `tavi` | retaken | Sound button added |
+| `orangery` | added | new card |
+| `lectern` | added | new card |
+
+The pictures come from each app's demo data. Trips shows the Days page, because the overview's photograph carries its
+author's credit, a real person's name. On Gazette's thumbnails the store chain's name is painted out.
+

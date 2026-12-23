@@ -1,3 +1,5 @@
+Superseded on 2026-12-23 by [task 24](../done/24-the-cards-show-the-apps-as-they-are.md), which added the Orangery card.
+
 # Task 18: An Orangery card
 
 **Blocked by:** Orangery is deployed (vps-deploy's `orangery` stack has gone out) and its plant

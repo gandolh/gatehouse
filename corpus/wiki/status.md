@@ -16,10 +16,13 @@ _2026-11-24._ **The public page is built in Profile** (brief 03), on the skeleto
   a placeholder React page, prerendered at build time, whose files the path check holds under
   `/gatehouse/`. One question on the board: the vendored house-style LICENSE holds the account
   name.
-- **The card list**: done 2026-11-24 (brief 02). 33 cards in 5 sections since brief 17 (CivicMap, vault, sports-app and ro-housing removed; Gazette was added by brief 12, Tavi by brief 11), 1 in the owner part (brief-board), now
+- **The card list**: done 2026-11-24 (brief 02). 36 cards in 5 sections since brief 24 (Orangery, Lectern and Oriel added; the pictures and texts brought up to date on 2026-12-23), 1 in the owner part (brief-board),
   checked by a zod schema in `shared` (`loadCards` at `@gatehouse/shared/load`, `resolveLink`,
   `displayAddress`) and its tests. All 33 non-GitHub access labels were read live, logged out, and
   held; the Mercatus picture was retaken ([card-list.md](card-list.md)). Gazette added 2026-11-24 (brief 12), ready for deploy.
+- **The cards' refresh**: done 2026-12-23 (brief 24), ready for deploy. Still to be done once the home server is back:
+  open each public card once, logged out, and correct the live check's table and its date
+  ([card-list.md](card-list.md)).
 - **The page**: Profile done 2026-11-24 (brief 03): every public card in the prerendered HTML, hydrated; the mode
   control, filters, See more (which shows with scripting off), the phone's sticky section row, Geist self-hosted,
   and a build guard that fails on any owner card in `web/dist/`. `DESIGN.md` locks all three looks' tokens; the
@@ -59,4 +62,4 @@ _2026-11-24._ **The public page is built in Profile** (brief 03), on the skeleto
    client, grants the owner `admin`, builds the page with the origin and starts the API. Grant
    `admin` itself, never another role first: the role is copied once, at the first Owner sign-in
    (`docs/owner-setup.md`, section 6). Then open the root of the domain, press Owner sign-in in the
-   footer, and check the three owner cards join Behind the scenes.
+   footer, and check the owner card (brief-board) joins Behind the scenes.

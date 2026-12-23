@@ -1,6 +1,6 @@
 ---
 summary: What Gatehouse is and what its first version does, as planned on 2026-11-24. One page at the root of the domain listing every app, site and docs page as cards in five sections, in three looks (Profile by default, Terminal, Ninety-six) with a light, dark or system mode; See more inside each card; the owner's hosts shown only after Sign in with Ward, from a small API; what is left out (nothing live, no dates); the nine briefs that build it and vps-deploy's brief 34.
-updated: 2026-11-24
+updated: 2026-12-23
 ---
 
 # Overview
@@ -56,7 +56,7 @@ page asks the API for it and adds it to Behind the scenes. How that works: [arch
 - Nothing live: no up or down label, no Updated date.
 - English only.
 - Older GitHub repos stay off; On GitHub lists five.
-- No search: 39 cards fit the section links and the filters.
+- No search: 36 cards fit the section links and the filters.
 
 ## The work
 
