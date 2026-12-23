@@ -52,7 +52,8 @@ All settled. None is open.
 1. Lay each picture beside the app's current main screen, from my-personal-skills 111's run, and list which differ. For an
    app that run didn't cover, take the shot yourself, the way `card-list.md` says.
 2. Replace those, add the two cards and the repo card, and correct the texts.
-3. The counts in the tests, `card-list.md` and `status.md`.
+3. The counts in the tests, `card-list.md`, `status.md` (its owner step still says three owner cards) and the README
+   ("Lists 39 cards"; added 2026-12-23 by the third improvements sweep).
 4. Retake the five README pictures by `shots.md`.
 5. Open each public card once, logged out, and correct the live check's table and its date.
 

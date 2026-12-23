@@ -306,3 +306,22 @@ A 3 px line across the top with a tag that says Gatehouse, drawn in each look as
 The section row, the phone's section links, the sections' scroll margin and Terminal's header moved to make room. The
 title is now `Gatehouse | <wordmark>`. Contrast on the built page, light and dark: Profile 5.26 and 8.73, Terminal 17.12
 and 10.98, Ninety-six 15.09 and 6.97. [Brief](briefs/done/23-the-page-says-gatehouse.md). Committed, not pushed.
+
+## [2026-12-23] todo | Tasks 25 to 27 filed: the third improvements sweep
+
+This repo was read and run on made-up data, and each finding was checked again in the code before it became a brief.
+Nothing was built.
+
+- [Task 25](briefs/todo/25-keyboard-jumps-stop-below-the-section-row.md), Keyboard jumps stop below the section row:
+  the skip link and tabbing backwards no longer land behind the section row.
+- [Task 26](briefs/todo/26-the-wordmark-stays-clear-of-the-buttons-on-a-narrow-phone.md), The wordmark stays clear of
+  the buttons on a narrow phone: on narrow phones and with large text, the GitHub button no longer covers the name in
+  the header.
+- [Task 27](briefs/todo/27-the-rows-level-again-after-a-look-switch.md), The rows level again after a look switch:
+  switching the look measures the card rows again, also after the new look's fonts arrive.
+
+## [2026-12-23] todo | Task 24 gets two more counts
+
+The same sweep found two counts that [task 24](briefs/todo/24-the-cards-show-the-apps-as-they-are.md) didn't name: the
+README says 39 cards and `status.md`'s owner step says three owner cards. Its step 3 now names both.
+
