@@ -34,6 +34,8 @@ time and hydrated, and a Fastify API: three npm workspaces (`shared`, `server`, 
   production answers `/` and 404s `/gatehouse/`.
 - The page's HTML comes from the prerender, so a render that reads localStorage or the address
   breaks hydration. Read those after mount.
+- The name bar covers the top 20 px on a phone, and from 640 px its tag covers 18 px at the right.
+  Anything that sticks, and each section's `scroll-margin-top`, must clear it.
 - The API answers `/v1/health` and `/gatehouse-api/v1/health` alike: it strips its own prefix, since
   Caddy strips it and the dev proxy doesn't.
 - `content/cards.json` is the one card list. The page build, the API and vps-deploy's check all read
