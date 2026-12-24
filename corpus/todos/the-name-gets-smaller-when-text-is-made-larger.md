@@ -1,8 +1,11 @@
 ---
 title: The name gets smaller when text is made larger
 created: 2026-12-24
-status: open
+status: promoted
 ---
+
+Promoted on 2026-12-24 to [task 29](../briefs/blocked/29-larger-text-never-makes-the-name-smaller.md) (waits for its
+drawing).
 
 Seen by the builder of [task 26](../briefs/done/26-the-wordmark-stays-clear-of-the-buttons-on-a-narrow-phone.md) and
 left as that task was written.

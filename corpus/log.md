@@ -377,3 +377,13 @@ The built page's head now carries the tags chat apps make a preview card from, w
 and `content/share.jpg`, the drawn picture. The path check fails a build whose `og:image` is missing, points elsewhere
 or is the wrong size. No chat app was tried: the owner does that after the deploy.
 [Task 28](briefs/done/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md). Ready for deploy (the page only).
+
+## [2026-12-24] todo | Task 29 filed: the open todos become briefs
+
+The owner had the Backlog's open todos read on 2026-12-24 and asked for every item to be built, with two rules: stored
+data stays as it is, and a person sees no difference without an approved drawing. Each item was checked again in the
+code before it became a brief. Nothing was built.
+
+- [Task 29](briefs/blocked/29-larger-text-never-makes-the-name-smaller.md), waits for its drawing, Larger text never
+  makes the name smaller: on a phone with larger text, the Ninety-six look's name is never smaller than at the normal
+  size.
