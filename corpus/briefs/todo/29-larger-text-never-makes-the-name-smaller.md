@@ -1,6 +1,7 @@
 # Task 29: Larger text never makes the name smaller
 
-**Blocked by:** the owner's yes to its drawing on the design board
+**Drawing:** design/29-larger-text-never-makes-the-name-smaller/, approved 2026-12-25. The owner chose A: the name
+grows with the text. Where a number here and the drawing differ, the drawing wins.
 
 **Depends on:** none.
 
@@ -80,6 +81,8 @@ All settled. None is open.
 
 ## Acceptance
 
+- The built page or window is captured beside the pictures in `design/29-larger-text-never-makes-the-name-smaller/`,
+  and the outcome names every difference.
 - At every width the name in Ninety-six is at no text size smaller than at 100%.
 - At 100% the name's size and the header's height are the same as before at every width, in the three looks.
 - In every case of step 1 the name and the buttons don't overlap, no button is cut at the window's edge, and the page

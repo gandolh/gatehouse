@@ -384,6 +384,12 @@ The owner had the Backlog's open todos read on 2026-12-24 and asked for every it
 data stays as it is, and a person sees no difference without an approved drawing. Each item was checked again in the
 code before it became a brief. Nothing was built.
 
-- [Task 29](briefs/blocked/29-larger-text-never-makes-the-name-smaller.md), waits for its drawing, Larger text never
+- [Task 29](briefs/todo/29-larger-text-never-makes-the-name-smaller.md), waits for its drawing, Larger text never
   makes the name smaller: on a phone with larger text, the Ninety-six look's name is never smaller than at the normal
   size.
+
+## [2026-12-25] unblocked | Task 29: the owner's yes to the drawing
+
+[Task 29](briefs/todo/29-larger-text-never-makes-the-name-smaller.md) is free to build. The owner chose A: the name
+grows with the text. The pictures and their README are in `design/29-larger-text-never-makes-the-name-smaller/`. Moved
+from `blocked/` to `todo/`.
