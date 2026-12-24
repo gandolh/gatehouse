@@ -68,3 +68,18 @@ All settled. None is open.
 - From 390 px up, at the normal text size, the header has the same height and the same wordmark size as before in the
   three looks.
 - `npm run check` exits 0. Deploy step: web only, the owner's.
+
+## Outcome (2026-12-24)
+
+Built as written. A headless Chromium walk of the built page covered the three looks, light and dark, at the ten widths
+and at 390 px with the root size at 130%, 150% and 200%. Before the change, the wordmark ran under a button in 26 of
+the 78 cases; after it, in none, and no button is cut. At 360 px Ninety-six keeps the name and the four buttons on one
+line. From 390 px up, header height and wordmark size are the same as before. At 320 px Profile's header grew by 41 px
+and Terminal's by 33 px, as expected. Each wrap was taken out once in the running page: without the line's, 10 cases
+overlapped, without the button group's, 6 cut a button; without the 8 px gap, Ninety-six broke onto two lines at 320 px.
+No unit test: the behaviour is layout, which the test DOM does not do.
+
+One thing to look at: with large text at 390 px, Ninety-six's wordmark is smaller than at the normal size (26 px at
+130%, 40 px at 100%), because the middle term of the size subtracts a length in `rem`.
+
+Commit: the one ending in `(brief 26)`. Deploy: the page only.

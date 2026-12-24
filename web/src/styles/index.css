@@ -302,7 +302,7 @@
     --font-mono: "Cousine", "Courier New", monospace;
     --font-display: "Pixelify Sans", "Arial Black", Impact, sans-serif;
 
-    --text-wordmark: clamp(2.5rem, 6vw, 3.75rem);
+    --text-wordmark: clamp(1.25rem, min(26vw - 3.8rem, max(2.5rem, 6vw)), 3.75rem);
     --text-wordmark--line-height: 1;
     --text-section: clamp(1.5rem, 3.4vw, 1.875rem);
     --text-section--line-height: 1.15;

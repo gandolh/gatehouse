@@ -33,6 +33,8 @@ _2026-11-24._ **The public page is built in Profile** (brief 03), on the skeleto
   its 12 shots comes before Ready for deploy (the page only).
 - **Keyboard jumps**: done 2026-12-24 (brief 25): the skip link and keyboard focus stop below the section row in
   every look. Ready for deploy (the page only).
+- **The header on a narrow phone**: done 2026-12-24 (brief 26): the wordmark and the buttons no longer overlap, at any
+  width from 320 px or with large text. Ready for deploy (the page only).
 - **The page's name**: done 2026-12-23 (brief 23): a name bar at the top that stays, in each look, and the title
   `Gatehouse | <wordmark>`. Ready for deploy (the page only); committed, not pushed.
 - **The owner part**: the page's side built 2026-11-24 against a fake API (brief 06): Owner sign-in

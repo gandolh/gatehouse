@@ -13,7 +13,7 @@ export function Header({ site, children }: { site: CardList["site"]; children?: 
           "ninety-six:lg:grid ninety-six:lg:grid-cols-[auto_minmax(0,1fr)_auto] ninety-six:lg:grid-rows-[auto_auto] ninety-six:lg:items-center ninety-six:lg:gap-x-7",
         )}
       >
-        <div className="flex min-h-11 items-center justify-between gap-3 sm:min-h-11.5 ninety-six:lg:contents">
+        <div className="flex min-h-11 flex-wrap items-center justify-between gap-3 sm:min-h-11.5 ninety-six:max-sm:gap-2 ninety-six:lg:contents">
           <h1 className="min-w-0 font-display text-wordmark font-bold tracking-wordmark text-ink terminal:text-shadow-glow terminal:max-sm:text-[1.3rem] ninety-six:text-on-ground ninety-six:text-shadow-wordmark ninety-six:lg:col-1 ninety-six:lg:row-span-2 ninety-six:lg:row-start-1">
             {site.wordmark}
             <span
@@ -21,7 +21,7 @@ export function Header({ site, children }: { site: CardList["site"]; children?: 
               className="ml-1 hidden h-[1.05em] w-[0.6em] bg-accent align-middle terminal:inline-block"
             />
           </h1>
-          <div className="flex items-center gap-2 ninety-six:max-sm:gap-1 ninety-six:lg:col-3 ninety-six:lg:row-span-2 ninety-six:lg:row-start-1">
+          <div className="flex flex-wrap items-center gap-2 ninety-six:max-sm:gap-1 ninety-six:lg:col-3 ninety-six:lg:row-span-2 ninety-six:lg:row-start-1">
             <a
               href={site.github}
               className={cn(button("secondary"), "w-11 px-0 sm:w-auto sm:px-3 terminal:border-transparent")}

@@ -314,7 +314,7 @@ Nothing was built.
 
 - [Task 25](briefs/done/25-keyboard-jumps-stop-below-the-section-row.md), Keyboard jumps stop below the section row:
   the skip link and tabbing backwards no longer land behind the section row.
-- [Task 26](briefs/todo/26-the-wordmark-stays-clear-of-the-buttons-on-a-narrow-phone.md), The wordmark stays clear of
+- [Task 26](briefs/done/26-the-wordmark-stays-clear-of-the-buttons-on-a-narrow-phone.md), The wordmark stays clear of
   the buttons on a narrow phone: on narrow phones and with large text, the GitHub button no longer covers the name in
   the header.
 - [Task 27](briefs/todo/27-the-rows-level-again-after-a-look-switch.md), The rows level again after a look switch:
@@ -354,3 +354,9 @@ names the drawing.
 The skip link and Shift+Tab no longer put a title or a button under the stuck section row, in any look at 1280 or
 390 px. One variable, `--jump-margin`, holds the heights; `main` and its controls read it beside the sections.
 [Task 25](briefs/done/25-keyboard-jumps-stop-below-the-section-row.md). Ready for deploy (the page only).
+
+## [2026-12-24] done | Task 26: the wordmark stays clear of the buttons on a narrow phone
+
+Below 390 px Ninety-six's wordmark takes the size that fits, and the header's first line and button group may wrap in
+every look, so large text no longer puts a button over the name or off the window.
+[Task 26](briefs/done/26-the-wordmark-stays-clear-of-the-buttons-on-a-narrow-phone.md). Ready for deploy (the page only).

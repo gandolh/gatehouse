@@ -1,6 +1,6 @@
 ---
 summary: The look switcher and the two looks beside Profile, as built on 2026-11-24 (briefs 04 and 05) and corrected after the design critic's pass (with brief 06); the Compact view in each look (brief 13, 2026-11-26). The switcher (a RadioGroup in the footer, gatehouse.look); Terminal's and Ninety-six's tokens, skins and traps (inlined theme shadows, bevels from colour tokens, pressed variants after the base ones, fonts per look); how each was checked against sketches B and C, and what still differs; the critic's fixes (compact sections through the compact variant, the 44 px target kept off coarse pointers, Terminal's full-bleed row, Ninety-six's inline label and bold primary); the View control and Compact in each look; the footer layout left for the owner.
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # The look switcher, Terminal and Ninety-six
@@ -80,6 +80,9 @@ Made with brief 06, from the critic's pass on Terminal and Ninety-six; Profile's
   44 px, chips 36 px; the phone's wordmark 1.3rem and titles 1.4rem; the section line 16 px.
 - Ninety-six: the access label follows the name (no `justify-between`); filled buttons at 700, the others at 400; no
   blurb minimum; the first section 12 px under the row on a phone; the row's links 14 px from 1240 px.
+- Ninety-six below 390 px: the wordmark takes the size that fits beside the four buttons (32.8 px at 360, 22.4 px at
+  320) and the gap is 8 px below 640 px. In every look the header's first line and its button group may wrap, for large
+  text and for a longer word.
 - Left for the owner: the footer stacks its text, GitHub and the look row in every look, where sketches B and C put
   GitHub on the right.
 
