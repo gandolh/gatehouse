@@ -365,3 +365,8 @@ every look, so large text no longer puts a button over the name or off the windo
 
 Cards no longer keep the heights of the look before: the hook measures again when the look changes and when its fonts
 arrive. [Task 27](briefs/done/27-the-rows-level-again-after-a-look-switch.md). Ready for deploy (the page only).
+
+## [2026-12-24] todo | The name gets smaller when text is made larger
+
+At 390 px in Ninety-six the wordmark shrinks when text is enlarged, because its size subtracts a length in `rem`. Left as
+task 26 was written. [Todo](todos/the-name-gets-smaller-when-text-is-made-larger.md).
