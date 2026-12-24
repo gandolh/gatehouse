@@ -69,3 +69,13 @@ All settled. None is open.
   row is uneven.
 - A filter, a view change and a resize still level the rows.
 - `npm run check` exits 0. Deploy step: web only, the owner's.
+
+## Outcome (2026-12-24)
+
+Built as written. `useLevelRows.test.tsx` holds the two tests; both failed on the old hook. Taking out `data-look`,
+the font listener or its removal each makes one of them fail. A headless Chromium walk of the built page, with every
+font file held for a second, compared the six switches at 1280 and 800 px with a reload. Before the change, 7 of the
+12 differed in height or had a stale row; after it, all 12 match with no uneven row. A filter, a view change and a
+resize still level the rows.
+
+Commit: the one ending in `(brief 27)`. Deploy: the page only.

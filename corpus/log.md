@@ -317,7 +317,7 @@ Nothing was built.
 - [Task 26](briefs/done/26-the-wordmark-stays-clear-of-the-buttons-on-a-narrow-phone.md), The wordmark stays clear of
   the buttons on a narrow phone: on narrow phones and with large text, the GitHub button no longer covers the name in
   the header.
-- [Task 27](briefs/todo/27-the-rows-level-again-after-a-look-switch.md), The rows level again after a look switch:
+- [Task 27](briefs/done/27-the-rows-level-again-after-a-look-switch.md), The rows level again after a look switch:
   switching the look measures the card rows again, also after the new look's fonts arrive.
 
 ## [2026-12-23] todo | Task 24 gets two more counts
@@ -360,3 +360,8 @@ The skip link and Shift+Tab no longer put a title or a button under the stuck se
 Below 390 px Ninety-six's wordmark takes the size that fits, and the header's first line and button group may wrap in
 every look, so large text no longer puts a button over the name or off the window.
 [Task 26](briefs/done/26-the-wordmark-stays-clear-of-the-buttons-on-a-narrow-phone.md). Ready for deploy (the page only).
+
+## [2026-12-24] done | Task 27: the rows level again after a look switch
+
+Cards no longer keep the heights of the look before: the hook measures again when the look changes and when its fonts
+arrive. [Task 27](briefs/done/27-the-rows-level-again-after-a-look-switch.md). Ready for deploy (the page only).

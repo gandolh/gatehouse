@@ -45,12 +45,16 @@ export function useLevelRows(root: RefObject<HTMLElement | null>, cards: string)
             later();
           });
     resize?.observe(element);
-    const view = new MutationObserver(later);
-    view.observe(document.documentElement, { attributeFilter: ["data-view"] });
-    if ("fonts" in document) void document.fonts.ready.then(later);
+    const attributes = new MutationObserver(later);
+    attributes.observe(document.documentElement, { attributeFilter: ["data-view", "data-look"] });
+    // A look's own fonts are fetched at the switch, long after `ready` has resolved.
+    const fonts = "fonts" in document ? document.fonts : undefined;
+    void fonts?.ready.then(later);
+    fonts?.addEventListener("loadingdone", later);
     return () => {
       resize?.disconnect();
-      view.disconnect();
+      attributes.disconnect();
+      fonts?.removeEventListener("loadingdone", later);
       cancelAnimationFrame(frame);
     };
   }, [root, cards]);

@@ -111,9 +111,9 @@ opened, without them it shows. The button, the filters and View (one wrapper) an
   `justify-between`, wrapping to a line of its own where the two don't fit: a phone, Terminal at 640 px). It was one
   line from 1240 px until View joined it; that line had 23 to 76 px left, so the row is two lines at every width.
 - **Levelled rows:** `useLevelRows` gives each card's head, blurb and actions (`data-level`) the height of the
-  tallest in its row, after mount, on a filter change, a width change, a view change (a MutationObserver on
-  `data-view`) and when the fonts load. See more sits below them, so an opened card grows alone. Without scripts the
-  rows are unlevelled.
+  tallest in its row, after mount, on a filter change, a width change, a view or a look change (a MutationObserver on
+  `data-view` and `data-look`) and when fonts finish loading, at first and after a switch. See more sits below them, so
+  an opened card grows alone. Without scripts the rows are unlevelled.
 - **Phone:** below 640 px the section row's wrappers are `display: contents`, so only the links stick (`top: 20px`,
   under the name bar, 48 px links); the filters and View scroll away, View on its own line with its words. There is no
   phone navigation panel, so base-ui rule 15 has nothing to apply to.
