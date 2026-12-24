@@ -37,6 +37,8 @@ _2026-11-24._ **The public page is built in Profile** (brief 03), on the skeleto
   width from 320 px or with large text. Ready for deploy (the page only).
 - **Level rows after a look switch**: done 2026-12-24 (brief 27): the cards' heights are measured again when the look
   or its fonts change. Ready for deploy (the page only).
+- **A shared link's card**: done 2026-12-24 (brief 28): a title, the page's sentence and a picture, from tags in the
+  built head. Ready for deploy (the page only); the owner then pastes the link into one chat.
 - **The page's name**: done 2026-12-23 (brief 23): a name bar at the top that stays, in each look, and the title
   `Gatehouse | <wordmark>`. Ready for deploy (the page only); committed, not pushed.
 - **The owner part**: the page's side built 2026-11-24 against a fake API (brief 06): Owner sign-in

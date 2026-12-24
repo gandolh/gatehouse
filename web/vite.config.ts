@@ -5,30 +5,16 @@ import { loadCards } from "@gatehouse/shared/load";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin, type ProxyOptions } from "vite";
+import { DEV_ORIGIN, gatehouseOrigin } from "./scripts/origin.ts";
 
 const BASE = "/gatehouse/";
 
-const DEV_ORIGIN = "https://example.org";
-
 const CARD_LIST = fileURLToPath(new URL("../content/cards.json", import.meta.url));
 const PICTURES = fileURLToPath(new URL("../content/images/", import.meta.url));
+const SHARE_PICTURE = fileURLToPath(new URL("../content/share.jpg", import.meta.url));
 
 const CARD_MODULE = "virtual:gatehouse-cards";
 const CARD_MODULE_ID = `\0${CARD_MODULE}`;
-
-function gatehouseOrigin(building: boolean): string {
-  const value = process.env.GATEHOUSE_ORIGIN?.trim() || undefined;
-  if (value === undefined) {
-    if (building) {
-      throw new Error("GATEHOUSE_ORIGIN is not set: the build needs the domain's origin, such as https://example.org.");
-    }
-    return DEV_ORIGIN;
-  }
-  if (!URL.canParse(value) || new URL(value).origin !== value) {
-    throw new Error("GATEHOUSE_ORIGIN must be a bare origin such as https://example.org: no path, no trailing slash.");
-  }
-  return value;
-}
 
 function webpSize(file: string): { width: number; height: number } {
   const bytes = readFileSync(file);
@@ -104,13 +90,20 @@ const FAVICON = [
 function headAssets(): Plugin {
   let base = "/";
   let icon: string | undefined;
+  let share = "";
+  let origin = DEV_ORIGIN;
   return {
     name: "gatehouse-head",
+    config(_config, { command, isPreview }) {
+      origin = gatehouseOrigin(command === "build" && isPreview !== true);
+    },
     configResolved(config) {
       base = config.base;
     },
     generateBundle() {
       icon = this.getFileName(this.emitFile({ type: "asset", name: "favicon.svg", source: FAVICON }));
+      const picture = readFileSync(SHARE_PICTURE);
+      share = this.getFileName(this.emitFile({ type: "asset", name: "share.jpg", source: picture }));
     },
     transformIndexHtml: {
       order: "post",
@@ -137,6 +130,18 @@ function headAssets(): Plugin {
             injectTo: "head",
           });
         }
+        const card = [
+          ["og:type", "website"],
+          ["og:url", `${origin}/`],
+          ["og:image", `${origin}${base}${share}`],
+          ["og:image:width", "1200"],
+          ["og:image:height", "630"],
+          ["og:image:alt", "The Gatehouse page: one card for each app, in sections"],
+        ] as const;
+        for (const [property, content] of card) {
+          tags.push({ tag: "meta", attrs: { property, content }, injectTo: "head" });
+        }
+        tags.push({ tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" }, injectTo: "head" });
         return tags;
       },
     },

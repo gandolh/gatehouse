@@ -11,5 +11,12 @@ const escape = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
 export function head(): string {
-  return `<title>${escape(`${APP_NAME} | ${cards.site.wordmark}`)}</title>\n    <meta name="description" content="${escape(cards.site.line)}" />`;
+  const title = escape(`${APP_NAME} | ${cards.site.wordmark}`);
+  const description = escape(cards.site.line);
+  return [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${description}" />`,
+    `<meta property="og:title" content="${title}" />`,
+    `<meta property="og:description" content="${description}" />`,
+  ].join("\n    ");
 }

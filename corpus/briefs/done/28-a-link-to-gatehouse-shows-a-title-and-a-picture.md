@@ -86,3 +86,17 @@ All settled. None is open.
 - The picture is the one in the drawing, retaken if the top of the page changed since.
 - After the deploy the owner pastes the link into one chat and sees the card. No test can ask a chat app.
 - `npm run check` exits 0. Deploy step: the page's, the owner's.
+
+## Outcome (2026-12-24)
+
+Built as drawn, in the commit ending "(brief 28)".
+
+- The head of a build with `GATEHOUSE_ORIGIN=https://example.org` holds each tag once, and the path check passes.
+  `content/share.jpg`, retaken from that build, is byte for byte the drawing's picture: 127,252 bytes.
+- `gatehouseOrigin` moved from `web/vite.config.ts` to `web/scripts/origin.ts`, a file this task did not list, so the
+  build and the path check read the origin the same way. `checkPaths` now takes the origin as its second argument.
+- "Under 300 KB" is checked as at most 300,000 bytes.
+- The path check's tests cover `og:image`. No unit test covers the tags `head()` and the build step write; they were
+  read in the built page.
+- Not run: any chat app. After the deploy (the page only) the owner pastes the link into one chat and sees the card.
+

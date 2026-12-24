@@ -337,7 +337,7 @@ the home server is back. [Brief](briefs/done/24-the-cards-show-the-apps-as-they-
 The owner's yes of 2026-12-23 to a link preview, written as a brief. The page's head and the build step were read
 in the checkout; no chat app was asked. Nothing was built. It waits in `blocked/` for the owner's yes to its drawing.
 
-- [Task 28](briefs/todo/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md), waits for its drawing, A link to
+- [Task 28](briefs/done/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md), waits for its drawing, A link to
   Gatehouse shows a title and a picture in a chat: a link to the page pasted into a chat shows the page's name, one
   sentence and a picture.
 
@@ -346,7 +346,7 @@ in the checkout; no chat app was asked. Nothing was built. It waits in `blocked/
 The owner saw the card's picture and a chat message with and without the card on the design board and approved them
 as drawn: the Profile look, light, with the page's own title and sentence. The pictures, the card's picture itself
 (`share.jpg`) and their README are in `design/28-a-link-to-gatehouse-shows-a-title-and-a-picture/`.
-[Task 28](briefs/todo/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md) moved from `blocked/` to `todo/` and
+[Task 28](briefs/done/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md) moved from `blocked/` to `todo/` and
 names the drawing.
 
 ## [2026-12-24] done | Task 25: keyboard jumps stop below the section row
@@ -370,3 +370,10 @@ arrive. [Task 27](briefs/done/27-the-rows-level-again-after-a-look-switch.md). R
 
 At 390 px in Ninety-six the wordmark shrinks when text is enlarged, because its size subtracts a length in `rem`. Left as
 task 26 was written. [Todo](todos/the-name-gets-smaller-when-text-is-made-larger.md).
+
+## [2026-12-24] done | Task 28: a link to Gatehouse shows a title and a picture in a chat
+
+The built page's head now carries the tags chat apps make a preview card from, with the page's own title and sentence
+and `content/share.jpg`, the drawn picture. The path check fails a build whose `og:image` is missing, points elsewhere
+or is the wrong size. No chat app was tried: the owner does that after the deploy.
+[Task 28](briefs/done/28-a-link-to-gatehouse-shows-a-title-and-a-picture.md). Ready for deploy (the page only).

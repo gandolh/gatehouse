@@ -148,6 +148,12 @@ that adds the `<link rel=preload>` only when `data-look` is profile; a static li
 `web/scripts/prerender.ts` puts them in place of index.html's `<title>Gatehouse</title>`, which must be there
 exactly once. The dev server keeps "Gatehouse".
 
+A chat app's card for a shared link comes from the head too. `head()` also writes `og:title` and `og:description`, the
+same two strings. The `gatehouse-head` build step writes `og:type`, `og:url`, `og:image` with its width, height and alt
+text, and `twitter:card`, taking the origin from `GATEHOUSE_ORIGIN` as the card module does, and emits
+`content/share.jpg` as a fingerprinted asset, so a retaken picture gets a new address. One picture serves all three
+looks. The dev server adds none of these tags.
+
 ## The build guard
 
 `web/scripts/check-owner-part.ts` runs last in the page's build. For each owner card it looks in every text file in

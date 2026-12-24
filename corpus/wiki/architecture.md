@@ -48,7 +48,9 @@ chunk, preload and dynamic-import references in the scripts. Each must start wit
 (a relative reference counts by where it resolves) and name a file that exists in `web/dist/`.
 Links a visitor follows (`<a href>`: `/trips/`, hosts, GitHub) and the API's paths
 (`/gatehouse-api/...`) are out of its scope. It is `web/scripts/check-paths.ts`; it also fails
-anything at the top of `web/dist/` but `index.html` and `assets/`. Brief 03 runs it again once the
+anything at the top of `web/dist/` but `index.html` and `assets/`. It reads one `<meta>` too: `og:image` must be
+there, start with `GATEHOUSE_ORIGIN` (the one reference with an origin) and `/gatehouse/`, and name a JPEG in
+`web/dist/` of 1200 by 630, at most 300,000 bytes. `web/scripts/origin.ts` reads that variable for it and for the build. Brief 03 runs it again once the
 page has fonts and pictures.
 
 **What settles the paths** (checked 2026-11-24 on a scratch app with React 19.2.8, Vite 8.3.5,
