@@ -1,6 +1,6 @@
 ---
 summary: Where Gatehouse stands, per area, as of 2026-11-26. The skeleton (brief 01), the card list with its schema and live check (brief 02) and the public page in Profile with DESIGN.md, the card module and the build guard (brief 03), Terminal with the look switcher (brief 04) and Ninety-six (brief 05) are built, and the View control (Cards or Compact) joined the section row on 2026-11-26 (brief 13); the owner part's page side, built against a fake API, was approved by the owner (brief 06); the owner API with Sign in with Ward only, the owner route, its container and docs/owner-setup.md are built (brief 07); the page and the API were walked together against the local Ward, every state matching, and wait at Ready for deploy (brief 08); the README and docs are written (brief 09). Each area with the brief that builds it; what waits outside the repo (vps-deploy's brief 34 for the first deploy); the owner's steps in order.
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Status
@@ -35,6 +35,8 @@ _2026-11-24._ **The public page is built in Profile** (brief 03), on the skeleto
   every look. Ready for deploy (the page only).
 - **The header on a narrow phone**: done 2026-12-24 (brief 26): the wordmark and the buttons no longer overlap, at any
   width from 320 px or with large text. Ready for deploy (the page only).
+- **The name with larger text**: done 2026-12-25 (brief 29): in Ninety-six it grows with the text instead of shrinking.
+  Ready for deploy (the page only).
 - **Level rows after a look switch**: done 2026-12-24 (brief 27): the cards' heights are measured again when the look
   or its fonts change. Ready for deploy (the page only).
 - **A shared link's card**: done 2026-12-24 (brief 28): a title, the page's sentence and a picture, from tags in the

@@ -4,7 +4,7 @@ created: 2026-12-24
 status: promoted
 ---
 
-Promoted on 2026-12-24 to [task 29](../briefs/todo/29-larger-text-never-makes-the-name-smaller.md) (drawing approved).
+Promoted on 2026-12-24 to [task 29](../briefs/done/29-larger-text-never-makes-the-name-smaller.md) (drawing approved).
 
 Seen by the builder of [task 26](../briefs/done/26-the-wordmark-stays-clear-of-the-buttons-on-a-narrow-phone.md) and
 left as that task was written.
