@@ -1,6 +1,6 @@
-// ward-auth 1.2.0 — built from https://github.com/gandolh/ward-auth (shared-library/).
+// ward-auth 1.4.0 — built from https://github.com/gandolh/ward-auth (shared-library/).
 // MIT licensed; see LICENSE beside this file. Do not edit a vendored copy: copy a newer build in.
-import { useState, useCallback, useSyncExternalStore, useEffect } from 'react';
+import { useState, useCallback, useSyncExternalStore, useEffect, useRef } from 'react';
 
 /**
  * The one rule for a path the library sends a browser to: the configured
@@ -24,15 +24,6 @@ function isLocalPath(value) {
         !/[\u0000-\u001f\u007f]/.test(value));
 }
 
-/**
- * The browser half, without React: a small client for the plugin's routes and
- * an observable session state the hooks subscribe to.
- *
- * Kept free of React so it can be tested in Node with a fake `fetch`, and so
- * the hooks stay thin enough to read at a glance. Nothing here imports the
- * server bundle: `ward-auth-react.js` must load in a browser. `core/paths.ts`
- * is framework-free, so the rule it holds is bundled in here too.
- */
 const NO_WARD = { enabled: false, linked: false };
 /**
  * Read `?ward_error=` / `?ward=` / `?ward_return_to=` from a URL. Returns the
@@ -98,9 +89,6 @@ function createAuthClient(options) {
     let state = { status: "loading" };
     let loaded = false;
     let inflight;
-    // A Ward round trip ends with a redirect to one of the app's pages carrying
-    // the outcome in the query. Read it once, here, and take it out of the
-    // address bar so a reload or a shared link does not replay it.
     const location = options.location ?? browserLocation();
     let wardResult = {};
     if (location !== undefined) {
@@ -124,16 +112,10 @@ function createAuthClient(options) {
             ? { status: "signed_out", ward }
             : { status: "signed_out", reason: body.reason, ward };
     }
-    /** What signing out here leaves: signed out, and Ward still offered if it was. */
     function signedOut() {
         const enabled = state.status === "signed_in" || state.status === "signed_out" ? state.ward.enabled : false;
         return { status: "signed_out", ward: { enabled, linked: false } };
     }
-    /**
-     * One request. `credentials: "same-origin"` so the cookie goes with it; a
-     * JSON body only when there is one, because Fastify refuses an empty body
-     * sent as `application/json`.
-     */
     async function request(method, path, body) {
         try {
             return await doFetch(`${basePath}${path}`, {
@@ -149,15 +131,17 @@ function createAuthClient(options) {
             return { code: "network" };
         }
     }
-    async function errorFrom(response) {
-        let payload;
+    async function readObject(response) {
         try {
-            payload = await response.json();
+            const payload = await response.json();
+            return typeof payload === "object" && payload !== null ? payload : undefined;
         }
         catch {
-            payload = undefined;
+            return undefined;
         }
-        const record = typeof payload === "object" && payload !== null ? payload : {};
+    }
+    async function errorFrom(response) {
+        const record = (await readObject(response)) ?? {};
         const error = {
             code: typeof record.error === "string" ? record.error : "unknown",
             status: response.status,
@@ -165,6 +149,13 @@ function createAuthClient(options) {
         if (typeof record.retryAfterSeconds === "number")
             error.retryAfterSeconds = record.retryAfterSeconds;
         return error;
+    }
+    /** A success that carries no JSON object, such as a proxy's own page, is an error like any unreadable answer. */
+    async function bodyFrom(response) {
+        const body = await readObject(response);
+        if (body === undefined)
+            return { ok: false, error: { code: "unknown", status: response.status } };
+        return { ok: true, body: body };
     }
     async function refresh() {
         inflight ??= (async () => {
@@ -177,7 +168,8 @@ function createAuthClient(options) {
                     setState({ status: "error", error: await errorFrom(response) });
                 }
                 else {
-                    setState(stateFromBody((await response.json())));
+                    const read = await bodyFrom(response);
+                    setState(read.ok ? stateFromBody(read.body) : { status: "error", error: read.error });
                 }
                 return state;
             }
@@ -187,7 +179,6 @@ function createAuthClient(options) {
         })();
         return inflight;
     }
-    /** Ask the server for a Ward URL and send the browser there. */
     async function goToWard(path, body) {
         const response = await request("POST", path, body);
         if (!(response instanceof Response))
@@ -198,11 +189,12 @@ function createAuthClient(options) {
                 setState(signedOut());
             return { ok: false, error };
         }
-        const { url } = (await response.json());
-        navigate(url);
+        const read = await bodyFrom(response);
+        if (!read.ok)
+            return read;
+        navigate(read.body.url);
         return { ok: true };
     }
-    /** A guarded action answered with no session body; refresh to pick up its effect. */
     async function act(path, body) {
         const response = await request("POST", path, body);
         if (!(response instanceof Response))
@@ -215,14 +207,16 @@ function createAuthClient(options) {
         }
         return { ok: true, response };
     }
-    /** A credential action that, on success, answers with the new session. */
     async function signIn(path, body) {
         const response = await request("POST", path, body);
         if (!(response instanceof Response))
             return { ok: false, error: response };
         if (!response.ok)
             return { ok: false, error: await errorFrom(response) };
-        setState(stateFromBody((await response.json())));
+        const read = await bodyFrom(response);
+        if (!read.ok)
+            return read;
+        setState(stateFromBody(read.body));
         return { ok: true };
     }
     return {
@@ -254,7 +248,6 @@ function createAuthClient(options) {
                 return { ok: false, error: response };
             if (!response.ok) {
                 const error = await errorFrom(response);
-                // The session ended under us (expired, or ended elsewhere): say so.
                 if (response.status === 401 && error.code === "unauthorized")
                     setState(signedOut());
                 return { ok: false, error };
@@ -265,8 +258,10 @@ function createAuthClient(options) {
             const result = await act("/username", { username });
             if (!result.ok)
                 return result;
-            // The answer is the session under the new name: no second request.
-            setState(stateFromBody((await result.response.json())));
+            const read = await bodyFrom(result.response);
+            if (!read.ok)
+                return read;
+            setState(stateFromBody(read.body));
             return { ok: true };
         },
         startWardSignIn: (startOptions = {}) => goToWard("/ward/start", startOptions.returnTo === undefined ? {} : { returnTo: startOptions.returnTo }),
@@ -276,8 +271,10 @@ function createAuthClient(options) {
             const result = await act("/ward/unlink", { currentPassword });
             if (!result.ok)
                 return result;
-            const { signedOut: ended } = (await result.response.json());
-            if (ended)
+            const read = await bodyFrom(result.response);
+            if (!read.ok)
+                return read;
+            if (read.body.signedOut)
                 setState(signedOut());
             else
                 await refresh();
@@ -287,7 +284,6 @@ function createAuthClient(options) {
             const result = await act("/ward/set-password", currentPassword === undefined ? { newPassword } : { newPassword, currentPassword });
             if (!result.ok)
                 return result;
-            // `hasPassword` is now true; ask so every `useSession` sees it.
             await refresh();
             return { ok: true };
         },
@@ -295,10 +291,12 @@ function createAuthClient(options) {
             const result = await act("/ward/logout");
             if (!result.ok)
                 return result;
-            const { url } = (await result.response.json());
+            const read = await bodyFrom(result.response);
+            if (!read.ok)
+                return read;
             setState(signedOut());
-            if (url !== null)
-                navigate(url);
+            if (read.body.url !== null)
+                navigate(read.body.url);
             return { ok: true };
         },
         getWardResult: () => wardResult,
@@ -434,9 +432,6 @@ function useRegister(options) {
     const { perform, ...state } = useAction(run);
     return { ...state, register: perform };
 }
-// ---------------------------------------------------------------------------
-// Sign in with Ward
-// ---------------------------------------------------------------------------
 /**
  * The Ward result the page was loaded with (`?ward_error=` / `?ward=`), and a
  * way to dismiss it. `returnTo` survives `clear()`.
@@ -585,4 +580,163 @@ function useWardSignOut(options) {
     return { ...state, signOut: perform };
 }
 
-export { configureAuth, createAuthClient, getAuthClient, useChangePassword, useLogin, useLogout, useRegister, useRenameUser, useSession, useSetLocalPassword, useWardLink, useWardResult, useWardSignIn, useWardSignOut, useWardUnlink };
+/**
+ * The shared sign-in words for the app called `appName` (1.3.0). A code a
+ * function does not list gets that function's own fallback, so a code a
+ * later version adds still reads as something.
+ */
+function authMessages(appName) {
+    const unreachable = `${appName} can't be reached. Check your connection and try again.`;
+    function waitText(seconds) {
+        if (seconds < 90) {
+            const whole = Math.max(1, Math.ceil(seconds));
+            return `${whole} ${whole === 1 ? "second" : "seconds"}`;
+        }
+        return `${Math.ceil(seconds / 60)} minutes`;
+    }
+    function tooManyTries(error) {
+        return error.retryAfterSeconds === undefined
+            ? "Too many tries. Wait a few minutes, then try again."
+            : `Too many tries. Wait ${waitText(error.retryAfterSeconds)}, then try again.`;
+    }
+    function loginMessage(error) {
+        switch (error.code) {
+            case "invalid_credentials":
+                return "Wrong username or password.";
+            case "too_many_attempts":
+                return tooManyTries(error);
+            case "cross_site":
+                return `Open ${appName} from its own address to sign in.`;
+            case "network":
+                return unreachable;
+            default:
+                return "Couldn't sign in. Try again.";
+        }
+    }
+    function wardSignInMessage(error) {
+        switch (error.code) {
+            case "access_denied":
+                return `Ward didn't let you in to ${appName}. Sign in with your password, or ask the owner to allow ${appName} for your account in Ward.`;
+            case "cancelled":
+                return "Sign-in cancelled.";
+            case "ward_unavailable":
+                return "Ward isn't answering. Sign in with your password instead.";
+            case "ward_misconfigured":
+                return "Sign in with Ward isn't set up right on this server. Sign in with your password.";
+            case "invalid_callback":
+                return "That Ward sign-in expired. Try again.";
+            case "network":
+                return unreachable;
+            default:
+                return "Couldn't sign in with Ward. Try again, or sign in with your password.";
+        }
+    }
+    function sessionReasonMessage(reason) {
+        switch (reason) {
+            case "ward_unavailable":
+                return "Ward is unreachable right now, so your Ward sign-in has paused. Sign in with your password.";
+            case "ward_session_ended":
+                return "Your Ward session ended. Sign in again.";
+            case "ward_misconfigured":
+                return "Sign in with Ward isn't set up right on this server. Sign in with your password.";
+            default:
+                return null;
+        }
+    }
+    function accountMessage(error) {
+        switch (error.code) {
+            case "invalid_credentials":
+                return "That isn't your current password.";
+            case "username_taken":
+                return "That username is taken, or looks too much like one that is. Pick another.";
+            case "invalid_username":
+                return "Use 1 to 256 characters for a username.";
+            case "invalid_request":
+                return "Enter your current password.";
+            case "password_too_short":
+                return "Use at least 8 characters.";
+            case "password_too_long":
+                return "That password is too long. Use at most 1,024 characters.";
+            case "too_many_attempts":
+                return tooManyTries(error);
+            case "already_linked":
+                return "A Ward account is already linked.";
+            case "ward_account_in_use":
+                return `That Ward account is linked to another ${appName} user.`;
+            case "ward_account_mismatch":
+                return "That was a different Ward account. Use the one you linked.";
+            case "access_denied":
+                return `Ward didn't let you in to ${appName}. Allow ${appName} for your account in Ward, then try again.`;
+            case "cancelled":
+                return "Sign-in cancelled.";
+            case "invalid_callback":
+                return "That Ward sign-in expired. Try again.";
+            case "ward_unavailable":
+                return "Ward isn't answering right now. Try again later.";
+            case "ward_misconfigured":
+                return "Ward isn't set up right on this server. Check the WARD_OIDC settings.";
+            case "no_local_password":
+                return `Set your ${appName} password first (Change password), so you can still sign in without Ward.`;
+            case "not_linked":
+                return "No Ward account is linked.";
+            case "reauthentication_required":
+                return "Confirm it's you with Ward first, then set the password.";
+            case "unauthorized":
+                return "Your session ended. Sign in again.";
+            case "network":
+                return unreachable;
+            default:
+                return "That didn't work. Try again.";
+        }
+    }
+    return { waitText, loginMessage, wardSignInMessage, sessionReasonMessage, accountMessage };
+}
+
+/**
+ * The library is typed without the DOM, where React's `HTMLInputElement` is
+ * an empty interface; in an app it is the browser's input, which has `focus()`.
+ */
+function focus(ref) {
+    ref.current?.focus();
+}
+/** The sign-in form's state and its submit (1.3.0). See `SignInForm`. */
+function useSignInForm({ pending, login, onSignedIn }) {
+    const [username, setUsernameState] = useState("");
+    const [password, setPasswordState] = useState("");
+    const [missing, setMissing] = useState(null);
+    const usernameRef = useRef(null);
+    const passwordRef = useRef(null);
+    const setUsername = useCallback((value) => {
+        setUsernameState(value);
+        setMissing((current) => (current === "username" ? null : current));
+    }, []);
+    const setPassword = useCallback((value) => {
+        setPasswordState(value);
+        setMissing((current) => (current === "password" ? null : current));
+    }, []);
+    const submit = (event) => {
+        event.preventDefault();
+        if (pending)
+            return;
+        const name = username.trim();
+        const empty = name === "" ? "username" : password === "" ? "password" : null;
+        setMissing(empty);
+        if (empty !== null) {
+            focus(empty === "username" ? usernameRef : passwordRef);
+            return;
+        }
+        if (login === undefined)
+            return;
+        void login(name, password).then((signedIn) => {
+            if (signedIn) {
+                onSignedIn?.();
+                return;
+            }
+            setPasswordState("");
+            focus(passwordRef);
+        });
+    };
+    return { username, password, setUsername, setPassword, missing, usernameRef, passwordRef, submit };
+}
+
+export { authMessages, configureAuth, createAuthClient, getAuthClient, useChangePassword, useLogin, useLogout, useRegister, useRenameUser, useSession, useSetLocalPassword, useSignInForm, useWardLink, useWardResult, useWardSignIn, useWardSignOut, useWardUnlink };

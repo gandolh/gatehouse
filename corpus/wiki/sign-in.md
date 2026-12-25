@@ -1,5 +1,5 @@
 ---
-summary: Sign in with Ward on Gatehouse's API, as built on 2026-11-24 (brief 07). Ward only, checked first - the API starts with no user, local sign-in fails for any name, and a first Ward sign-in takes the grant's role (read in ward-auth 1.1.0's userForSignIn, tested through it), copied once and never refreshed (Ward refuses a user with no grant, so the stuck case is a first sign-in under another role). The wiring (plugins/auth.ts, db/accounts.ts, the gatehouse_session cookie on /gatehouse-api, the library's routes under /auth, the guard over /v1 and /auth, the library's 401 and 403 bodies kept, cross-site POSTs refused, Ward sessions rechecked every 30 s); the owner route (GET /v1/owner/cards, admin, the card list read once, three cards); the settings (five WARD_OIDC_*, AUTH_TRUSTED_PROXIES, GATEHOUSE_CARDS_FILE); the data file; the vendored copy and its sums (ward-auth 1.2.0 since brief 10, where a cancel at Ward arrives as cancelled); the tests; the container, not built here; and the walk against the local Ward on 2026-11-24 (brief 08): what the owner, a user with another grant and one with none saw, Ward down with and without a live session, and the 401 reason the page now reads.
+summary: Sign in with Ward on Gatehouse's API, as built on 2026-11-24 (brief 07). Ward only, checked first - the API starts with no user, local sign-in fails for any name, and a first Ward sign-in takes the grant's role (read in ward-auth 1.1.0's userForSignIn, tested through it), copied once and never refreshed (Ward refuses a user with no grant, so the stuck case is a first sign-in under another role). The wiring (plugins/auth.ts, db/accounts.ts, the gatehouse_session cookie on /gatehouse-api, the library's routes under /auth, the guard over /v1 and /auth, the library's 401 and 403 bodies kept, cross-site POSTs refused, Ward sessions rechecked every 30 s); the owner route (GET /v1/owner/cards, admin, the card list read once, three cards); the settings (five WARD_OIDC_*, AUTH_TRUSTED_PROXIES, GATEHOUSE_CARDS_FILE); the data file; the vendored copy (ward-auth 1.4.0; a cancel at Ward arrives as cancelled since 1.2.0, brief 10); the tests; the container, not built here; and the walk against the local Ward on 2026-11-24 (brief 08): what the owner, a user with another grant and one with none saw, Ward down with and without a live session, and the 401 reason the page now reads.
 updated: 2026-11-24
 ---
 
@@ -53,8 +53,8 @@ What follows from it:
   accounts on it. The library migrates its own tables (`auth_users`, `auth_sessions`,
   `auth_ward_links`, `auth_migrations`); Gatehouse keeps no data of its own.
 - **The guard** covers every path under `/v1` and `/auth`, except `GET /v1/health` and the library's
-  own public routes (login, logout, session, the Ward start and callback). Anything else answers 404
-  to anyone. So an unknown path under `/v1` answers 401 without a session and 404 with one.
+  own public routes (login, logout, session, the Ward start and callback). `isPublic` decides on the
+  matched route, or on the path when no route matched. Anything else answers 404 to anyone. So an unknown path under `/v1` answers 401 without a session and 404 with one.
 - **401 and 403 keep the library's bodies**: `{ error: "unauthorized" }` (with a `reason` when a
   session check refused it) and `{ error: "forbidden" }` from `requireRole("admin")`. The API's own
   errors carry a `message` too; shared's `errorBodySchema` (`{ error, message?, reason? }`) takes both, and
@@ -106,8 +106,9 @@ visitor's address.
 
 ## The vendored copy
 
-`server/vendor/ward/` holds the six files of a ward-auth 1.2.0 copy: the two bundles, their types,
-the README and the LICENSE. Brief 07 vendored 1.1.0 from a staged copy of Ward's vendor script's output.
+`server/vendor/ward/` holds the six files of a ward-auth 1.4.0 copy: the two bundles, their types,
+the README and the LICENSE, vendored on 2026-12-25 with the libraries repository's vendor script and byte for byte
+its copy. Brief 07 vendored 1.1.0 from a staged copy of Ward's vendor script's output.
 Brief 10 made 1.2.0 in Ward (its commit "ward-auth 1.2.0: a sign-in cancelled at Ward comes back as
 cancelled"), ran Ward's vendor script from that commit into a staging folder outside both repos, wrote the
 six files' `SHA256SUMS` there, copied the six here and checked them with `sha256sum -c`: all six OK. Ward
@@ -120,8 +121,8 @@ Prettier skips the folder; ESLint, knip and dependency-cruiser skip any `vendor/
 and the LICENSE name the library's source account, which the root `CLAUDE.md` allows in only two
 files; the copies can't be edited without breaking the sums (asked on the board, 2026-11-24).
 
-To upgrade: run Ward's `npm run vendor -- <this repo>/server/vendor/ward` (or copy a staged build),
-check the sums, and read the library's CHANGELOG in the Ward repo (its shared library folder) from 1.2.0 on.
+To upgrade: run `npm run vendor -- ward gatehouse/server` in the libraries repository, and read the library's
+CHANGELOG in the Ward repo (its shared library folder) from 1.4.0 on.
 
 ## The tests
 

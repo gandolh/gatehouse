@@ -49,7 +49,7 @@ _2026-11-24._ **The public page is built in Profile** (brief 03), on the skeleto
   `npm run dev:fake -w @gatehouse/web` ([owner-part.md](owner-part.md)); the owner approved the screens and
   the stacked footer. The API's side built 2026-11-24 (brief 07): Sign in with
   Ward only (checked: no local sign-in, the grant's role copied at the first sign-in), `GET
-  /v1/owner/cards` for `admin` with the owner card (brief-board alone since brief 17), the vendored ward-auth (1.2.0 since brief 10), and the
+  /v1/owner/cards` for `admin` with the owner card (brief-board alone since brief 17), the vendored ward-auth (1.4.0 since 2026-12-25), and the
   container (`docker compose ... config` parses; the image not built yet) ([sign-in.md](sign-in.md)).
   Walked end to end on 2026-11-24 (brief 08): the real API and the local Ward, an owner, a user with another grant
   and one with none, Ward down with and without a live session. Every state matched brief 06's screens; a 401 whose

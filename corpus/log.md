@@ -399,3 +399,10 @@ from `blocked/` to `todo/`.
 In Ninety-six the wordmark now grows with the text on a phone, as in the other two looks, and the header's buttons go
 under it sooner. At the normal text size nothing changed. A new test works the size out from the stylesheet.
 [Task 29](briefs/done/29-larger-text-never-makes-the-name-smaller.md). Ready for deploy (the page only).
+
+## [2026-12-25] maintenance | ward-auth 1.4.0; the guard reads the matched route
+
+`server/vendor/ward/` holds ward-auth 1.4.0, byte for byte the libraries repository's copy. `isPublic` decides on the
+path the library hands it: the matched route, or the address without its query when no route matched. The same routes
+are open and closed as before ([sign-in.md](wiki/sign-in.md)). Nothing changes for a visitor. It deploys with the next
+change of the server.

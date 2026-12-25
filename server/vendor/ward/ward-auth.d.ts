@@ -1,4 +1,4 @@
-// ward-auth 1.2.0 — built from https://github.com/gandolh/ward-auth (shared-library/).
+// ward-auth 1.4.0 — built from https://github.com/gandolh/ward-auth (shared-library/).
 // MIT licensed; see LICENSE beside this file. Do not edit a vendored copy: copy a newer build in.
 import { FastifyRequest, preHandlerAsyncHookHandler, FastifyPluginAsync } from 'fastify';
 
@@ -262,6 +262,12 @@ interface StartSessionOptions {
     /** Required exactly when `origin` is `"ward"`. The Ward sign-in passes it. */
     wardSid?: string | null;
 }
+/** What `signIn` opened (1.4.0). `token` is the cookie value and is not stored. */
+interface SignedIn {
+    user: AuthUser;
+    token: string;
+    session: SessionRecord;
+}
 interface Accounts {
     readonly store: AuthStore;
     /**
@@ -308,6 +314,17 @@ interface Accounts {
      */
     verifyCredentials(username: string, password: string): Promise<AuthUser | undefined>;
     /**
+     * The password check and the session it opens, in one call (1.4.0).
+     * `undefined` for everything `verifyCredentials` refuses, at the same cost,
+     * and for a password that was replaced, or a user who was disabled, while it
+     * ran. The session is stored first and the user read again after it, so a
+     * password change at the same moment always ends it: either the change finds
+     * the session, or this call finds the new hash. An app that opens its own
+     * local sessions uses this rather than `verifyCredentials` and
+     * `startSession`.
+     */
+    signIn(username: string, password: string): Promise<SignedIn | undefined>;
+    /**
      * The password check by user id, for a signed-in user asked for their
      * password again before a change that is not a password change: linking or
      * unlinking Ward (1.0.0). Changes nothing: no session ends, nothing is
@@ -318,9 +335,11 @@ interface Accounts {
     checkPassword(userId: string, password: string): Promise<boolean>;
     /**
      * Change a password given the current one. Returns `false` for a wrong
-     * current password (including a user with none). On success **ends every
-     * other session the user holds** — the point of changing a password after a
-     * leak — and keeps `keepSessionIdHash`, the one the change came from.
+     * current password (including a user with none), and when the password was
+     * set or the user disabled while this ran: the newer password stays. On
+     * success **ends every other session the user holds** — the point of
+     * changing a password after a leak — and keeps `keepSessionIdHash`, the one
+     * the change came from.
      * Throws `PasswordPolicyError` for a bad new password, before any hashing.
      */
     changePassword(userId: string, currentPassword: string, newPassword: string, keepSessionIdHash?: string): Promise<boolean>;
@@ -570,66 +589,6 @@ declare function hashSessionToken(token: string): string;
  */
 declare function usernameSkeleton(username: string): string;
 
-/**
- * Failed-attempt lockout, keyed on the client address.
- *
- * Ported from Ward's `api/src/auth/lockout.ts`. The rules are Ward's and each
- * one was paid for by a finding there; the only structural change is that the
- * state lives in an **instance** (`createLockout()`) rather than in module
- * scope, so a test needs no reset function and two plugins in one process do
- * not share counters by accident.
- *
- * ## Keyed on the address, never on the username
- *
- * A username-keyed lockout hands any stranger a way to lock a real person out
- * of their own account, for free, by submitting wrong passwords for a name they
- * read off the page. The measure that was supposed to protect the account
- * becomes the attack. An address-keyed counter costs the attacker their own
- * connectivity instead, and the people using these apps are the owner plus a
- * few known people, so a shared address being throttled together is a cost
- * worth paying.
- *
- * ## The decision is on the address; the *forgiveness* is on the account
- *
- * The counter that trips a `429` is keyed on `(surface, address)` and nothing
- * else. But `clearFailures` may only forgive the failures **attributable to
- * the account that just authenticated**, which is why an entry carries a
- * per-account breakdown. Without that split one valid account buys unlimited
- * guessing: interleave four wrong guesses at somebody else with one correct
- * login as yourself and the address never reaches the limit. Ward measured
- * that at ~35 guesses a second before fixing it.
- *
- * ## Attempts still in flight count
- *
- * The budget is recorded failures **plus attempts still running**. A route
- * whose verdict waits on a password hash or a store call takes one of the
- * address's five slots at the gate (`reserveAttempt`) and holds it until the
- * attempt ends, so twenty requests sent at once from one address get five
- * verdicts and fifteen `429`s, not twenty verdicts.
- *
- * ## Per-surface budgets
- *
- * Login, registration, password change and rename hold **independent**
- * budgets. Spending the password-change budget (which needs a session first)
- * must never lock the same address out of login, which is how the person would
- * recover, and a registration flood must not stop existing users signing in.
- *
- * ## No artificial delay
- *
- * There is no `sleep` anywhere here or in the callers. Holding a connection
- * open per failed attempt **is** the denial of service the lockout exists to
- * prevent. Refuse immediately with a `429` and a `Retry-After`.
- *
- * ## In-memory, and it resets on restart
- *
- * A restart forgives every counter, which is fine: the window is 15 minutes
- * and a restart is not something an attacker can cause. Do not grow this into
- * a table without thinking — a write per failed login on an app's only
- * anonymous endpoint is a better amplification target than a bounded map.
- *
- * Its two imports, `node:net`'s `isIP` and `node:crypto`'s `createHash`, have
- * no side effects.
- */
 /**
  * Failures tolerated before the next attempt is refused. Attempts 1–5 get a
  * `401`; the **sixth** request earns the `429`, because the check runs before
@@ -1125,7 +1084,7 @@ declare class WardSignInError extends Error {
  *   against Ward's published keys and not only trusted because it arrived over
  *   the authenticated token request.
  */
-/** Answers are cached this long per Ward session: the revoke-everywhere bound. */
+/** Answers are cached this long per Ward session, counted from the question: the revoke-everywhere bound. */
 declare const SESSION_STATUS_CACHE_SECONDS = 30;
 /** Default timeout for discovery, the code exchange and the session check. */
 declare const DEFAULT_WARD_TIMEOUT_MS = 5000;
@@ -1390,6 +1349,24 @@ declare function createWardIdentities(options: WardIdentitiesOptions): WardIdent
 declare class InvalidClientKeyError extends Error {
     constructor(detail: string);
 }
+
+/**
+ * Whether the request is same-origin enough to act on the session cookie.
+ *
+ * **Absent headers pass**: a server-side caller or a script sends neither, and
+ * refusing them would break every non-browser caller to defend against a
+ * browser-only attack. What this catches is a browser that *did* send them and
+ * said the request came from elsewhere. `Sec-Fetch-Site` must be exactly
+ * `same-origin`; an unparseable `Origin` (including the literal `null`) is a
+ * mismatch.
+ *
+ * The server bundle exports it (1.3.0) for an app's own routes: refuse a
+ * write when the method is not `GET`, `HEAD` or `OPTIONS` and
+ * `!sameOrigin(request, publicOrigin)`, with the bare origin given to
+ * `wardAuth` (`https://example.com`), and answer with the app's own error
+ * body. The plugin's own routes already run this check.
+ */
+declare function sameOrigin(request: FastifyRequest, publicOrigin: string): boolean;
 
 /** A session check's answer. */
 type SessionVerdict = {
@@ -1673,8 +1650,20 @@ interface WardAuthOptions {
      * public routes and every `OPTIONS` preflight are added automatically.
      */
     publicRoutes?: readonly string[];
-    /** For anything `publicRoutes` cannot say, such as a static-file wildcard. */
-    isPublic?: (request: FastifyRequest) => boolean;
+    /**
+     * For anything `publicRoutes` cannot say, such as a static-file wildcard.
+     *
+     * Decide on **`path`** (1.4.0), not on `request.url`. `path` is the pattern
+     * of the route Fastify matched (`/api/board`, `/api/items/:id`, `/*`), or,
+     * when none matched, the address without its query. `request.url` is the
+     * address as it was typed: it is not decoded, so `/%61pi/board` reaches the
+     * route `/api/board` and does not start with `/api/`.
+     *
+     * ```ts
+     * isPublic: (_request, path) => !path.startsWith("/api/"),
+     * ```
+     */
+    isPublic?: (request: FastifyRequest, path: string) => boolean;
     /**
      * Session checks, run in order, after the library's own Ward check. See
      * `SessionValidator`.
@@ -1717,5 +1706,5 @@ declare const wardAuth: FastifyPluginAsync<WardAuthOptions>;
  */
 declare function requireRole(...roles: string[]): preHandlerAsyncHookHandler;
 
-export { AlreadyLinkedError, DEFAULT_NOTIFY_TIMEOUT_MS, DEFAULT_WARD_TIMEOUT_MS, FRESH_SIGN_IN_SECONDS, InvalidClientKeyError, InvalidUserIdError, LOCKOUT_MAX_FAILURES, LOCKOUT_WINDOW_SECONDS, MAX_PASSWORD_LENGTH, MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, NoLocalPasswordError, NotLinkedError, PasswordPolicyError, SESSION_ABSOLUTE_SECONDS, SESSION_IDLE_SECONDS, SESSION_RENEW_INTERVAL_SECONDS, SESSION_STATUS_CACHE_SECONDS, SQLITE_MIGRATIONS, SchemaTooNewError, UserDisabledError, UserIdTakenError, UsernamePolicyError, UsernameTakenError, WardConfigurationError, WardSignInError, WardSubjectTakenError, WardUnavailableError, clearedCookie, createAccounts, createLockout, createSqliteStore, createWardClient, createWardIdentities, foldUsername, generateSessionToken, hashPassword, hashSessionToken, isUsernameMaxLength, isWardAuthStore, lockoutKeyFor, migrateSqlite, normaliseUsername, parseTrustedProxies, readCookie, requireRole, secureCookiesFor, seedUsers, serializeCookie, spendDummyHash, toAuthUser, usernameSkeleton, verifyPassword, wardAuth, wardClientOptionsFromEnv };
-export type { Accounts, AccountsOptions, AuthContext, AuthStore, AuthUser, Awaitable, CookieOptions, Lockout, LockoutAttempt, LockoutDecision, LockoutGate, LockoutKeyOptions, LockoutOptions, LockoutSurface, LockoutTarget, Migration, NewLinkedUserInput, NewUserInput, NewUserRecord, ResolvedSession, SeedResult, SeedUser, SessionOrigin, SessionRecord, SessionValidator, SessionVerdict, SqlValue, SqliteAuthStore, SqliteHandle, SqliteStatement, SqliteStoreOptions, StartSessionOptions, SyncStore, TrustedProxies, TrustedProxyRange, UserRecord, UsernameFor, WardAuthOptions, WardAuthStore, WardClient, WardClientOptions, WardFlowSecrets, WardIdentities, WardIdentitiesOptions, WardIdentity, WardLinkRecord, WardNotification, WardSessionStatus, WardSignInOptions };
+export { AlreadyLinkedError, DEFAULT_NOTIFY_TIMEOUT_MS, DEFAULT_WARD_TIMEOUT_MS, FRESH_SIGN_IN_SECONDS, InvalidClientKeyError, InvalidUserIdError, LOCKOUT_MAX_FAILURES, LOCKOUT_WINDOW_SECONDS, MAX_PASSWORD_LENGTH, MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, NoLocalPasswordError, NotLinkedError, PasswordPolicyError, SESSION_ABSOLUTE_SECONDS, SESSION_IDLE_SECONDS, SESSION_RENEW_INTERVAL_SECONDS, SESSION_STATUS_CACHE_SECONDS, SQLITE_MIGRATIONS, SchemaTooNewError, UserDisabledError, UserIdTakenError, UsernamePolicyError, UsernameTakenError, WardConfigurationError, WardSignInError, WardSubjectTakenError, WardUnavailableError, clearedCookie, createAccounts, createLockout, createSqliteStore, createWardClient, createWardIdentities, foldUsername, generateSessionToken, hashPassword, hashSessionToken, isUsernameMaxLength, isWardAuthStore, lockoutKeyFor, migrateSqlite, normaliseUsername, parseTrustedProxies, readCookie, requireRole, sameOrigin, secureCookiesFor, seedUsers, serializeCookie, spendDummyHash, toAuthUser, usernameSkeleton, verifyPassword, wardAuth, wardClientOptionsFromEnv };
+export type { Accounts, AccountsOptions, AuthContext, AuthStore, AuthUser, Awaitable, CookieOptions, Lockout, LockoutAttempt, LockoutDecision, LockoutGate, LockoutKeyOptions, LockoutOptions, LockoutSurface, LockoutTarget, Migration, NewLinkedUserInput, NewUserInput, NewUserRecord, ResolvedSession, SeedResult, SeedUser, SessionOrigin, SessionRecord, SessionValidator, SessionVerdict, SignedIn, SqlValue, SqliteAuthStore, SqliteHandle, SqliteStatement, SqliteStoreOptions, StartSessionOptions, SyncStore, TrustedProxies, TrustedProxyRange, UserRecord, UsernameFor, WardAuthOptions, WardAuthStore, WardClient, WardClientOptions, WardFlowSecrets, WardIdentities, WardIdentitiesOptions, WardIdentity, WardLinkRecord, WardNotification, WardSessionStatus, WardSignInOptions };
