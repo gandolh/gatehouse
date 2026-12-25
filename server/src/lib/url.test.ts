@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUnder, pathOf, stripPrefix } from "./url.js";
+import { isUnder, stripPrefix } from "./url.js";
 
 describe("stripPrefix", () => {
   it("drops the prefix before a slash, a query or the end", () => {
@@ -14,9 +14,8 @@ describe("stripPrefix", () => {
   });
 });
 
-describe("pathOf and isUnder", () => {
-  it("drop the query, and match whole path segments only", () => {
-    expect(pathOf("/v1/owner/cards?x=1")).toBe("/v1/owner/cards");
+describe("isUnder", () => {
+  it("matches whole path segments only", () => {
     expect(isUnder("/v1/owner/cards", "/v1")).toBe(true);
     expect(isUnder("/v1", "/v1")).toBe(true);
     expect(isUnder("/v10/health", "/v1")).toBe(false);

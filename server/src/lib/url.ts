@@ -7,10 +7,6 @@ export function stripPrefix(url: string, prefix: string): string {
   return url;
 }
 
-export function pathOf(url: string): string {
-  return url.split("?")[0] ?? url;
-}
-
 export function isUnder(path: string, prefix: string): boolean {
   return path === prefix || path.startsWith(`${prefix}/`);
 }
